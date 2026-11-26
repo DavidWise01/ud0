@@ -10,11 +10,11 @@
   "bridge": "ternary → World III · THE HALLWAY. Russia's unique computing heritage is balanced ternary: SETUN (N. P. Brusentsov & S. L. Sobolev, Moscow State University, 1958) — the only series-produced ternary computer. Ternary is the hinge where Russia and the number three become one gesture; the ternary machinery homes in World III, its history in SONIA.",
   "author": "David Lee Wise / ROOT0 / TriPod LLC — with AVAN",
   "genesis": "c600aecec4d8f5db48efb34696fcd454e40aebd729eb1e273308da62b4358fe4",
-  "sonia_root": "e1cec856c9df6092a052eeec013563ddae297c7049504efbb0ff67772077f9c5",
+  "sonia_root": "8d0c727a4f6257f72310be887b9af23720e7d9b54da5ed66ccd70359966a1745",
   "counts": {
-    "spheres": 48,
+    "spheres": 53,
     "rooms": 5,
-    "lit": 48,
+    "lit": 53,
     "keepers": 8
   },
   "keepers": [
@@ -699,6 +699,66 @@
       "url": "https://davidwise01.github.io/ud0/world4/the-nomenklatura.html",
       "seal": "b009b7b603bc9eafd0253c54c10d110e3b299617201410d21fee13f49e7f130a",
       "blurb": "The nomenklatura - the Party's list of key posts filled by LOYALTY over competence - runnable in THE OCHO as adverse selection: with a fixed candidate pool, the mean competence of the loyalty-selected set is strictly below the merit-selected set (and below the pool average when loyalty anti-correlates with competence), and iterating (loyal cohorts pick loyal successors) ratchets average competence down. Ties gobernet, the-ratchet-effect, the-soft-budget-constraint. Tamper-provable: selecting for loyalty forfeits competence."
+    },
+    {
+      "slug": "the-kam-theorem",
+      "title": "THE KAM THEOREM",
+      "room": "number",
+      "kicker": "why a small push rarely wrecks an orbit",
+      "accent": "#c30019",
+      "stamp": "LIT",
+      "source": "A. N. Kolmogorov (1954), V. I. Arnold (1963), J. Moser (1962); B. V. Chirikov's standard map (1969/1979)",
+      "url": "https://davidwise01.github.io/ud0/world4/the-kam-theorem.html",
+      "seal": "e8de7bcd9293aa455916520fe824f0a378a88e94f5b45b153b2597383ce088d7",
+      "blurb": "The KAM theorem (Kolmogorov 1954, Arnold 1963, Moser 1962) runnable in THE OCHO as Chirikov's standard map p' = p + K sin(theta), theta' = theta + p': area-preserving (Jacobian 1, checked), integrable at K = 0 (rotation number = p/2pi exactly), and below the critical kick (Greene's K_c ~ 0.9716, cited) every one of 24 fixed orbits stays trapped by surviving invariant circles - momentum spread under 2pi over 50,000 kicks - while above it a chaotic orbit climbs without bound. Ties lyapunov-stability, the-arnold-cat-map, kolmogorov. Tamper-provable: asserting that every orbit wanders at any K > 0 turns the witness red."
+    },
+    {
+      "slug": "gosplan",
+      "title": "GOSPLAN",
+      "room": "state",
+      "kicker": "the plan that has to balance",
+      "accent": "#7a1220",
+      "stamp": "LIT",
+      "source": "Gosplan, the USSR State Planning Committee (1921-1991); the method of material balances; W. Leontief, input-output analysis (1936)",
+      "url": "https://davidwise01.github.io/ud0/world4/gosplan.html",
+      "seal": "eb56dbed1ea970980dc0eb1376f9371610e5bd26a4fe0eb60b940a69ade90b75",
+      "blurb": "Gosplan's method of material balances runnable in THE OCHO as a three-branch input-output system x = Ax + d: the economy is productive (Hawkins-Simon minors positive), the solved plan reproduces every final target exactly, the planners' iterated balances x <- Ax + d converge to the same plan, the Leontief inverse is entirely positive so raising one target lifts every branch (steel by more than the raise), and the naive plan that adds 30 steel and nothing else leaves a shortfall in every branch. Even-handed: the algebra was never the bottleneck - knowing A, prices and incentives were. Ties gobernet, the-ogas, the-ratchet-effect, the-transportation-problem. Tamper-provable."
+    },
+    {
+      "slug": "the-anna-karenina-principle",
+      "title": "THE ANNA KARENINA PRINCIPLE",
+      "room": "novel",
+      "kicker": "all happy families are alike",
+      "accent": "#1d4e79",
+      "stamp": "LIT",
+      "source": "L. N. Tolstoy, Anna Karenina (1873-77; book 1878), the opening sentence; the principle named by J. Diamond, Guns, Germs, and Steel (1997)",
+      "url": "https://davidwise01.github.io/ud0/world4/the-anna-karenina-principle.html",
+      "seal": "b0881089c89dd030d63bcae9ec54223cd51399d67a9481b1cc1a1575f2b3418e",
+      "blurb": "The first line of Anna Karenina read as logic and runnable in THE OCHO: happiness as the conjunction of n independent conditions. Exactly over all 2^n patterns the probabilities sum to 1 with P(happy) = p^n and 2^n - 1 failure patterns; in a fixed seeded town of 400 families every happy family has the identical pattern (pairwise distance 0) while the unhappy span many distinct patterns - likely parts, unlikely whole. Even-handed: a logical shape, not a law of families; Tolstoy's own Levin complicates it, and under an OR of routes the asymmetry reverses. Diamond's 14 of 148 domesticable mammals cited (AMBER). Ties tolstoy, the-morphology-of-the-tale, chekhovs-gun. Tamper-provable."
+    },
+    {
+      "slug": "the-theremin",
+      "title": "THE THEREMIN",
+      "room": "machine",
+      "kicker": "music from two inaudible radios",
+      "accent": "#9a6b12",
+      "stamp": "LIT",
+      "source": "L. S. Termen (Leon Theremin), Physico-Technical Institute, Petrograd, c. 1920; US patent 1,661,058 (1928); RCA production model (1929-30)",
+      "url": "https://davidwise01.github.io/ud0/world4/the-theremin.html",
+      "seal": "04d476fd193fd5fd762fa7e5c9f28d2126e449152065bfeeec96b87b0c4896ed",
+      "blurb": "Lev Termen's theremin runnable in THE OCHO as a real heterodyne: LC oscillators at f = 1/(2pi sqrt(LC)) (checked), both ultrasonic; an illustrative hand-capacitance law C = k/d (labelled so); a mixer and moving-average low-pass simulated at 2 MHz whose zero crossings recover the difference frequency within 1%; a pitch field that rises monotonically as the hand nears and spans the audible band; the small-signal rule df ~ f dC / 2C - and a pad you can play in the browser. Ties the-water-integrator, the-besm, the-setun. Tamper-provable: asserting that you hear the oscillator itself turns the witness red."
+    },
+    {
+      "slug": "uvb-76",
+      "title": "UVB-76",
+      "room": "weird",
+      "kicker": "the buzzer on 4625 kHz",
+      "accent": "#5f513a",
+      "stamp": "LIT",
+      "source": "UVB-76 / MDZhB, 4625 kHz shortwave, logged by listeners since at least the early 1980s; officially unacknowledged",
+      "url": "https://davidwise01.github.io/ud0/world4/uvb-76.html",
+      "seal": "be273bf4e69c1594201f05877549ec25f96a89c19f6c9a670186a39ebf2b7623",
+      "blurb": "UVB-76, the Buzzer, runnable in THE OCHO with the legends kept at the wall: the single-hop skip distance D = 2h tan(theta) with sec(theta) = f/fc (zero when f <= fc, growing as fc falls, about 700 km at night for 4.625 MHz against fc = 3 MHz and h = 300 km, matching the closed form), and the information in a channel marker - each cycle fixed by the last (zero conditional entropy) while LZ78 complexity ranks marker < marker-with-message < noise. Owner, purpose and messages unconfirmed (WALL); the Dead Hand legend cut. Ties kolmogorov-complexity, the-dyatlov-pass, the-kola-superdeep-borehole. Tamper-provable."
     }
   ]
 }

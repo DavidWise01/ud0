@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE ANNA KARENINA PRINCIPLE &middot; THE NOVEL &middot; WORLD IV — SONIA &middot; THE OCHO</title>
+<style>
+:root{ --paper:#efe6cd; --paper2:#e6dbba; --panel:#f6efda; --ink:#241d12; --dim:#7c6c4c; --line:#cbb98d; --line2:#b29a68; --red:#c30019; --blue:#1d4e79; --gold:#9a6b12; --lit:#2f6d33; --amber:#9a6b12; --wall:#8c1c13; --cy:#0f6b6b; --grn:#2f6d33; }
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:var(--paper);color:var(--ink);}
+body{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;line-height:1.5;max-width:1160px;margin:0 auto;padding:16px 16px 60px;font-size:14px;background-image:radial-gradient(circle at 8% 0,rgba(195,0,25,.06),transparent 46%),radial-gradient(circle at 94% 100%,rgba(29,78,121,.06),transparent 46%);}
+a{color:var(--red);}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;border-bottom:2px solid var(--line2);padding-bottom:8px;}
+.top a{color:var(--red);text-decoration:none;font-weight:700;} .top a:hover{color:var(--blue);}
+header{border:2px solid var(--red);border-radius:8px;padding:14px 16px;margin:12px 0;background:linear-gradient(180deg,rgba(195,0,25,.05),transparent);}
+h1{font-size:22px;letter-spacing:3px;color:var(--red);}
+.sub{color:var(--ink);font-size:12.5px;margin-top:6px;} .sub b{color:var(--red);}
+.src{font-size:12px;color:var(--dim);margin-top:6px;} .src a{color:var(--blue);}
+.fail{display:none;background:var(--wall);color:#fff;padding:11px 14px;border-radius:6px;font-weight:700;margin:10px 0;}
+.ocho{display:grid;grid-template-columns:0.9fr 1.6fr 0.9fr;gap:12px;margin-top:12px;align-items:start;}
+.col{display:flex;flex-direction:column;gap:12px;}
+.teamhdr{font-size:10.5px;letter-spacing:2px;text-transform:uppercase;font-weight:700;text-align:center;padding:7px;border-radius:6px;}
+.blue .teamhdr{color:var(--blue);border:1px solid #6f97b8;background:rgba(29,78,121,.08);}
+.red .teamhdr{color:var(--red);border:1px solid #c98c8c;background:rgba(195,0,25,.08);}
+.center .teamhdr{color:var(--gold);border:1px solid var(--line2);background:rgba(154,107,18,.09);}
+.win{background:var(--paper2);border:1px solid var(--line);border-radius:8px;padding:14px;position:relative;overflow:hidden;}
+.win .no{position:absolute;top:7px;right:10px;font-size:24px;font-weight:700;color:rgba(120,108,76,.28);}
+.win h2{font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:5px;margin-bottom:9px;padding-right:30px;}
+.win p{font-size:12.5px;margin-bottom:8px;color:#3a3018;} .win b{color:#241d12;} .win .k{color:var(--red);font-weight:700;}
+.win.blue{border-left:3px solid var(--blue);} .win.blue h2{color:var(--blue);} .win.blue .no{color:rgba(29,78,121,.22);}
+.win.red{border-right:3px solid var(--red);} .win.red h2{color:var(--red);} .win.red .no{color:rgba(195,0,25,.20);}
+.win.panel{border:1px solid var(--red);background:var(--panel);}
+.flow{text-align:center;color:var(--gold);font-size:15px;line-height:1;margin:-3px 0 -3px;opacity:.75;}
+.tag{display:inline-block;font-size:9px;font-weight:700;letter-spacing:1px;padding:1px 6px;border:1px solid;border-radius:3px;margin-left:4px;}
+.t-lit{color:var(--lit);border-color:var(--lit);} .t-amber{color:var(--amber);border-color:var(--amber);} .t-wall{color:var(--wall);border-color:var(--wall);}
+.t-in{color:var(--cy);border-color:var(--cy);} .t-out{color:var(--grn);border-color:var(--grn);}
+select,button,input{font-family:inherit;font-size:12.5px;background:#fbf6e6;color:var(--ink);border:1px solid var(--line2);border-radius:5px;padding:5px 8px;}
+button{cursor:pointer;} button:hover{border-color:var(--red);color:var(--red);}
+.engine{display:flex;gap:16px;flex-wrap:wrap;} .controls{flex:1;min-width:220px;} .readout{flex:1;min-width:230px;}
+.row{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:12px;flex-wrap:wrap;} .row label{color:var(--dim);min-width:74px;}
+.out{font-size:14px;color:var(--red);font-weight:700;margin-top:6px;}
+.grid{display:grid;gap:1px;} .cell{width:12px;height:12px;}
+table{width:100%;border-collapse:collapse;font-size:11px;margin-top:6px;} th,td{border:1px solid var(--line);padding:3px 5px;text-align:center;} th{color:var(--dim);background:rgba(178,154,104,.14);}
+.verdict{font-size:17px;font-weight:700;letter-spacing:1px;margin:8px 0 2px;} .verdict.ok{color:var(--grn);} .verdict.no{color:var(--wall);}
+.reason{font-size:12px;color:var(--dim);}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1px;padding:6px 11px;border-radius:5px;margin:6px 6px 0 0;}
+.badge.pass{background:rgba(47,109,51,.15);color:var(--lit);border:1px solid var(--lit);} .badge.failb{background:rgba(140,28,19,.14);color:var(--wall);border:1px solid var(--wall);}
+.small{font-size:11.5px;color:var(--dim);} .mut{color:var(--dim);}
+.grave{color:#5f513a;font-size:12px;} .grave s{color:#8b7c5f;} .grave b{color:var(--red);}
+.wall-note{border-left:3px solid var(--wall);padding:6px 10px;background:rgba(140,28,19,.05);font-size:12px;margin-top:6px;}
+footer{margin-top:22px;padding-top:12px;border-top:2px solid var(--line2);color:var(--dim);font-size:11.5px;line-height:1.7;}
+@media(max-width:880px){.ocho{grid-template-columns:1fr;}}
+/* ===== SONIA neon edge ===== */
+h1{text-shadow:0 0 10px color-mix(in srgb,currentColor 45%,transparent);}
+header{box-shadow:0 0 15px color-mix(in srgb,var(--red) 14%,transparent);}
+.win.red{box-shadow:0 0 12px color-mix(in srgb,var(--red) 20%,transparent);}
+.win.panel{box-shadow:0 0 0 1px color-mix(in srgb,var(--red) 20%,transparent),0 0 10px color-mix(in srgb,var(--red) 11%,transparent);}
+.tag.t-lit,.badge.pass{box-shadow:0 0 7px color-mix(in srgb,var(--lit) 26%,transparent);}
+.tag.t-wall,.badge.failb{box-shadow:0 0 7px color-mix(in srgb,var(--wall) 30%,transparent);}
+.fams{display:grid;gap:2px;margin-top:6px;} .fam{display:flex;gap:1px;} .fam i{display:block;width:7px;height:7px;border-radius:1px;}
+.fams.happy{grid-template-columns:repeat(auto-fill,minmax(64px,1fr));} .fams.unhappy{grid-template-columns:repeat(auto-fill,minmax(64px,1fr));}
+.lbl{font-size:11px;color:var(--dim);margin-top:8px;}
+</style></head>
+<body>
+<div class="fail" id="failb"></div>
+<div class="top"><a href="./">&#9668; WORLD IV &middot; SONIA</a><span>ROOM &middot; the Russian world</span></div>
+
+<header>
+ <h1>THE ANNA KARENINA PRINCIPLE</h1>
+ <p class="sub">Room: <b>THE NOVEL</b>. &ldquo;All happy families are alike; each unhappy family is unhappy in its own way.&rdquo; Read as logic, the first line of <i>Anna Karenina</i> is a claim about <b>conjunction</b>: success needs every condition, failure needs only one to go wrong. The centre counts it &mdash; the happy collapse to <span style="color:var(--lit)">one pattern</span>, the unhappy scatter across all the rest.</p>
+ <p class="src"><span class="tag t-amber">source</span> L. N. Tolstoy, <i>Anna Karenina</i> (1873&ndash;77; book 1878), opening sentence: &laquo;Все счастливые семьи похожи друг на друга, каждая несчастливая семья несчастлива по-своему.&raquo; English wording varies by translator. The &ldquo;Anna Karenina principle&rdquo; as a name: J. Diamond, <i>Guns, Germs, and Steel</i> (1997). Rendered, not quoted beyond the line. Ties: <a href="tolstoy.html">tolstoy</a> &middot; <a href="the-morphology-of-the-tale.html">the-morphology-of-the-tale</a> &middot; <a href="chekhovs-gun.html">chekhovs-gun</a>.</p>
+</header>
+
+<div class="ocho">
+
+ <!-- ===== LEFT · ROOTS ===== -->
+ <div class="col blue">
+  <div class="teamhdr">&#9703; roots &middot; lineage &middot; the claim</div>
+
+  <div class="win blue"><span class="no">3</span><h2>THE LINE</h2>
+   <p>The novel opens on the Oblonsky house in chaos &mdash; Stiva&rsquo;s affair discovered, Dolly devastated &mdash; and the first sentence generalises before the story begins. It sets up the book&rsquo;s two lines: <b>Anna</b> and Vronsky&rsquo;s passion, which unravels in its own particular way, and <b>Levin</b> and Kitty&rsquo;s marriage, which slowly finds the ordinary shape.</p>
+  </div>
+
+  <div class="win blue"><span class="no">5</span><h2>THE LOGIC</h2>
+   <p>Suppose a family is happy only if <b>every one</b> of n conditions holds &mdash; affection, trust, money enough, health, kin who don&rsquo;t interfere. Then &ldquo;happy&rdquo; is a single pattern: <b class="k">all yes</b>. &ldquo;Unhappy&rdquo; is every other pattern &mdash; <b>2&#8319; &minus; 1</b> of them.</p>
+   <p>Happiness here is an <b>AND</b>; unhappiness is an <b>OR</b> of failures. That asymmetry, not any psychology, makes the happy alike and the unhappy various.</p>
+  </div>
+
+  <div class="win blue"><span class="no">7</span><h2>LINEAGE <span class="tag t-amber">AMBER</span></h2>
+   <p class="small"><b>Jared Diamond</b> named the principle for domestication: of <b>148</b> large wild herbivorous mammals he counts as candidates, only <b>14</b> were domesticated, because a species needed every trait at once (diet, growth rate, temperament, captive breeding, social hierarchy, no panic). Ecologists use it for microbiomes (healthy communities resemble each other; disturbed ones diverge), and engineers know it as the weakest link.</p>
+   <p class="small">Aristotle had a cousin of it: &ldquo;it is possible to fail in many ways &hellip; but to succeed only in one&rdquo; (<i>Nicomachean Ethics</i> II.6).</p>
+  </div>
+ </div>
+
+ <!-- ===== CENTER · THE MACHINE ===== -->
+ <div class="col center">
+  <div class="teamhdr">&#9660; the machine &middot; the families, counted &#9660;</div>
+
+  <div class="win panel"><span class="no">4</span><h2>DATA IN &mdash; conditions and chance <span class="tag t-in">in &#8595;</span></h2>
+   <p>Each family gets <b>n</b> conditions; each holds independently with probability <b>p</b>. A fixed, seeded town of <b>400 families</b> (reload and it is identical).</p>
+   <div class="row"><label>conditions n</label><input id="nSl" type="range" min="2" max="10" value="5"><span id="nv" class="small">5</span></div>
+   <div class="row"><label>each holds p</label><input id="pSl" type="range" min="50" max="98" value="80"><span id="pv" class="small">0.80</span></div>
+   <p class="small mut" id="inLine"></p>
+  </div>
+  <div class="flow">&#9660; &nbsp; happy = all n hold &nbsp;|&nbsp; unhappy = anything else &nbsp; &#9660;</div>
+
+  <div class="win panel"><span class="no">0</span><h2>&#9635; THE PANEL &mdash; alike vs. in its own way <span class="tag t-lit">LIT</span></h2>
+   <div class="engine">
+    <div class="controls">
+     <div class="lbl">happy families (each row of squares = one family&rsquo;s conditions)</div><div class="fams happy" id="happyF"></div>
+     <div class="lbl">unhappy families (first 60)</div><div class="fams unhappy" id="unhappyF"></div>
+    </div>
+    <div class="readout">
+     <div class="verdict" id="verdict"></div>
+     <div class="reason" id="reason"></div>
+     <p class="small" id="nums"></p>
+     <div id="litbadge"></div>
+    </div>
+   </div>
+  </div>
+  <div class="flow">&#9660; &nbsp; exact odds, every pattern enumerated &nbsp; &#9660;</div>
+
+  <div class="win panel"><span class="no">8</span><h2>DATA OUT &mdash; the arithmetic of the AND <span class="tag t-out">out &#8595;</span></h2>
+   <p>Enumerating all 2&#8319; patterns exactly: the chance of a happy family is <b>p&#8319;</b>, which falls fast as conditions are added, even when each one is likely. Happy is one pattern; unhappy is 2&#8319; &minus; 1. <span class="tag t-lit">LIT</span></p>
+   <table id="oddsTab"></table>
+  </div>
+ </div>
+
+ <!-- ===== RIGHT · THE AUDIT ===== -->
+ <div class="col red">
+  <div class="teamhdr">the audit &middot; the record &#9702;</div>
+
+  <div class="win red"><span class="no">1</span><h2>WHAT THE LINE IS NOT <span class="tag t-wall">WALL</span></h2>
+   <div class="wall-note"><span class="tag t-wall">a shape, not a law</span> Real families are not checklists, and their conditions are not independent. Tolstoy&rsquo;s own novel complicates the line: Levin and Kitty&rsquo;s happiness is hard-won and particular, and many readers find the happy families less alike than advertised.</div>
+   <p class="small" style="margin-top:8px">The principle holds exactly when success is a conjunction of many necessary conditions. Where success can come many ways (an OR), it flips: then the <b>successes</b> are various. With n = 1 there is nothing to be various about. The model shows the logical shape, not a fact about any family.</p>
+  </div>
+
+  <div class="win red"><span class="no">2</span><h2>THE GRAVEYARD</h2>
+   <p class="grave"><s>&ldquo;Unhappy families are all alike too &mdash; they&rsquo;re all just unhappy.&rdquo;</s> <b>Cut.</b> Under an AND, failure has 2&#8319; &minus; 1 distinct patterns; the town shows dozens of different ones.</p>
+   <p class="grave"><s>&ldquo;If each condition is likely, happiness is likely.&rdquo;</s> <b>Cut.</b> At p = 0.8 and n = 10, p&#8319; &asymp; 0.11. Likely parts, unlikely whole.</p>
+  </div>
+
+  <div class="win red"><span class="no">6</span><h2>THE TAMPER &mdash; assert the denial</h2>
+   <p>Press the denial: <b>&ldquo;every unhappy family is unhappy in the same way.&rdquo;</b> The witness counts the distinct failure patterns in the town &mdash; many, not one &mdash; and turns <b>red</b>.</p>
+   <div class="row" style="margin-top:6px"><button id="tamper">&#9888; assert &ldquo;unhappy are alike&rdquo;</button><button id="restore">&#8635; restore</button></div>
+   <p class="small" id="tampernote">The claim is falsifiable by counting. Under a conjunction, failure is plural.</p>
+  </div>
+ </div>
+
+</div>
+
+<footer id="foot">THE ANNA KARENINA PRINCIPLE &mdash; World IV &middot; SONIA, room <b>THE NOVEL</b>, in the refined <b>OCHO</b>. The centre models happiness as the conjunction of n independent conditions over a fixed seeded town of 400 families and exactly over all 2&#8319; patterns: every happy family has the identical pattern (pairwise distance 0), the unhappy span many distinct patterns with positive mean distance, the exact probabilities sum to 1 with P(happy) = p&#8319; and 2&#8319; &minus; 1 failure patterns &mdash; all tamper-provable. Even-handed: a logical shape, not a law of families; Tolstoy&rsquo;s own Levin complicates it; under an OR of routes the asymmetry reverses. Ties tolstoy, the-morphology-of-the-tale, chekhovs-gun. David Lee Wise (ROOT0) with AVAN.</footer>
+
+<script>
+"use strict";
+/* ===== THE ANNA KARENINA PRINCIPLE — happiness as a conjunction (no DOM above the UI marker) ===== */
+var NFAM=400, SEED=1878;
+
+/* mulberry32 seeded PRNG -> [0,1) */
+function mkrng(seed){
+ var a=seed>>>0;
+ return function(){ a|=0; a=(a+0x6D2B79F5)|0; var t=Math.imul(a^(a>>>15),1|a); t=(t+Math.imul(t^(t>>>7),61|t))^t; return ((t^(t>>>14))>>>0)/4294967296; };
+}
+/* a fixed town: each family has n conditions, each true with probability p */
+function town(n,p){ var rng=mkrng(SEED+n*101+Math.round(p*1000)), fams=[], i, j, f; for(i=0;i<NFAM;i++){ f=[]; for(j=0;j<n;j++){ f.push(rng()<p?1:0); } fams.push(f); } return fams; }
+function isHappy(f){ var j; for(j=0;j<f.length;j++){ if(!f[j]){ return false; } } return true; }
+function key(f){ return f.join(""); }
+function distinct(fams){ var s={},c=0,i; for(i=0;i<fams.length;i++){ var k=key(fams[i]); if(!s[k]){ s[k]=1; c++; } } return c; }
+function hamming(a,b){ var d=0,j; for(j=0;j<a.length;j++){ if(a[j]!==b[j]){ d++; } } return d; }
+function meanPairDist(fams){ var s=0,c=0,i,j; for(i=0;i<fams.length;i++){ for(j=i+1;j<fams.length;j++){ s+=hamming(fams[i],fams[j]); c++; } } return c?s/c:0; }
+/* exact enumeration of all 2^n patterns */
+function exact(n,p){ var tot=0,happy=0,pat=0,m,j,pr,ones; for(m=0;m<(1<<n);m++){ pr=1; ones=0; for(j=0;j<n;j++){ if((m>>j)&1){ pr*=p; ones++; } else { pr*=(1-p); } } tot+=pr; if(ones===n){ happy+=pr; } else { pat++; } } return {total:tot,happy:happy,unhappyPatterns:pat}; }
+function split(fams){ var h=[],u=[],i; for(i=0;i<fams.length;i++){ (isHappy(fams[i])?h:u).push(fams[i]); } return {h:h,u:u}; }
+
+/* ===== fail-loud self-check ===== */
+function selfcheck(){
+ var t=function(c,m){ if(!c){ throw new Error(m); } };
+ var n, k, ps=[0.6,0.8,0.95];
+ for(n=2;n<=10;n++){ for(k=0;k<ps.length;k++){
+  var p=ps[k], e=exact(n,p);
+  /* 0 — the exact distribution is a distribution, and P(happy) = p^n */
+  t(Math.abs(e.total-1)<1e-12, "pattern probabilities must sum to 1");
+  t(Math.abs(e.happy-Math.pow(p,n))<1e-12, "P(happy) must equal p^n");
+  t(e.unhappyPatterns===(1<<n)-1, "there must be 2^n - 1 unhappy patterns");
+ } }
+ /* 1 — in the fixed town (n = 5, p = 0.8): all happy families share ONE pattern, at distance 0 */
+ var s=split(town(5,0.8));
+ t(s.h.length>0 && s.u.length>0, "the town must contain both happy and unhappy families");
+ t(distinct(s.h)===1, "all happy families must be alike (one pattern)");
+ t(meanPairDist(s.h)===0, "happy families must be at distance 0 from each other");
+ /* 2 — the unhappy are unhappy in their own ways: many distinct patterns, positive mean distance */
+ t(distinct(s.u)>=10, "unhappy families must show many distinct patterns");
+ t(meanPairDist(s.u)>0.5, "unhappy families must differ from each other");
+ /* 3 — likely parts, unlikely whole: at p = 0.8 the happy share falls as n grows */
+ var prev=2; for(n=1;n<=10;n++){ var ph=exact(n,0.8).happy; t(ph<prev, "P(happy) must fall as conditions are added"); prev=ph; }
+ t(exact(10,0.8).happy<0.11, "with ten 80% conditions, happiness must be under 11%");
+ return true;
+}
+
+/* ===== UI ===== */
+var $=function(id){ return document.getElementById(id); };
+var NL=5, PL=0.8;
+var CLAIM_ALIKE=false;   /* TAMPER: assert "every unhappy family is unhappy in the same way" */
+var COLS=["#c30019","#1d4e79","#9a6b12","#2f6d33","#7a1220","#0f6b6b","#5f513a","#8c1c13","#6b4a9a","#3a3018"];
+
+function famHTML(f){ var h="<div class='fam'>",j; for(j=0;j<f.length;j++){ h+="<i style='background:"+(f[j]?COLS[j]:"#d9cfb4")+"'></i>"; } return h+"</div>"; }
+function render(){
+ $("nv").textContent=NL; $("pv").textContent=PL.toFixed(2);
+ var fams=town(NL,PL), s=split(fams), dh=distinct(s.h), du=distinct(s.u), mh=meanPairDist(s.h), mu=meanPairDist(s.u), e=exact(NL,PL);
+ $("inLine").innerHTML="n = <b>"+NL+"</b> &middot; p = <b>"+PL.toFixed(2)+"</b> &middot; "+NFAM+" families, fixed seed "+SEED;
+ $("happyF").innerHTML=s.h.slice(0,24).map(famHTML).join("")+(s.h.length>24?"<span class='small'>+"+(s.h.length-24)+" more, all identical</span>":"")+(s.h.length?"":"<span class='small'>none in this town</span>");
+ $("unhappyF").innerHTML=s.u.slice(0,60).map(famHTML).join("");
+ var holds = s.h.length===0 || (dh===1 && mh===0);
+ var plural = du>1;
+ $("verdict").textContent=holds&&plural?"ALIKE vs. IN ITS OWN WAY":"CHECK";
+ $("verdict").className="verdict "+(holds&&plural?"ok":"no");
+ $("reason").textContent=s.h.length?("all "+s.h.length+" happy families share one pattern; the "+s.u.length+" unhappy show "+du+" different ones."):"no family in this town meets every condition.";
+ $("nums").innerHTML="distinct patterns: happy <b>"+dh+"</b> &middot; unhappy <b style='color:var(--red)'>"+du+"</b> (of "+e.unhappyPatterns+" possible)<br>mean distance between two families: happy <b>"+mh.toFixed(2)+"</b> &middot; unhappy <b style='color:var(--red)'>"+mu.toFixed(2)+"</b>";
+ var witnessOk=CLAIM_ALIKE?false:(holds&&(plural||s.u.length<2));
+ $("litbadge").innerHTML="<span class='badge "+(witnessOk?"pass":"failb")+"'>"+(CLAIM_ALIKE?"&#10007; CLAIM REFUTED &middot; "+du+" ways to be unhappy":(witnessOk?"&#10003; LIT &middot; witness holds":"&#10007; witness broken"))+"</span>"
+  +"<div class='small' style='margin-top:6px'>"+(CLAIM_ALIKE?"asserted <b>the unhappy are alike</b>; the town counts <b>"+du+"</b> distinct failure patterns &mdash; <b style='color:var(--wall)'>false</b>.":"happy = one pattern <b style='color:var(--lit)'>&#10003;</b> &middot; unhappy = many <b style='color:var(--lit)'>&#10003;</b>")+"</div>";
+ var h="<tr><th>n</th><th>P(happy) = p&#8319;</th><th>unhappy patterns</th></tr>", n;
+ for(n=1;n<=10;n++){ var x=exact(n,PL); h+="<tr"+(n===NL?" style='background:rgba(195,0,25,.08)'":"")+"><td>"+n+"</td><td>"+x.happy.toFixed(4)+"</td><td>"+x.unhappyPatterns+"</td></tr>"; }
+ $("oddsTab").innerHTML=h;
+}
+
+/* ===== boot ===== */
+try{
+ selfcheck();
+ $("nSl").addEventListener("input",function(){ NL=+$("nSl").value; render(); });
+ $("pSl").addEventListener("input",function(){ PL=+$("pSl").value/100; render(); });
+ $("tamper").addEventListener("click",function(){
+  CLAIM_ALIKE=true;
+  $("tampernote").innerHTML="<b style='color:var(--wall)'>Denial asserted.</b> &ldquo;All unhappy families are alike.&rdquo; The witness counted the town and found many different ways to fail. The claim is <b>false</b>; Tolstoy&rsquo;s asymmetry holds.";
+  render();
+ });
+ $("restore").addEventListener("click",function(){
+  CLAIM_ALIKE=false;
+  $("tampernote").textContent="The claim is falsifiable by counting. Under a conjunction, failure is plural.";
+  render();
+ });
+ render();
+}catch(e){
+ var fb=$("failb"); fb.style.display="block"; fb.textContent="FAIL-LOUD — the ANNA KARENINA conjunction engine did not check out: "+e.message; throw e;
+}
+</script>
+</body></html>

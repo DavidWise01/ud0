@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE KAM THEOREM &middot; THE NUMBER &middot; WORLD IV — SONIA &middot; THE OCHO</title>
+<style>
+:root{ --paper:#efe6cd; --paper2:#e6dbba; --panel:#f6efda; --ink:#241d12; --dim:#7c6c4c; --line:#cbb98d; --line2:#b29a68; --red:#c30019; --blue:#1d4e79; --gold:#9a6b12; --lit:#2f6d33; --amber:#9a6b12; --wall:#8c1c13; --cy:#0f6b6b; --grn:#2f6d33; }
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:var(--paper);color:var(--ink);}
+body{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;line-height:1.5;max-width:1160px;margin:0 auto;padding:16px 16px 60px;font-size:14px;background-image:radial-gradient(circle at 8% 0,rgba(195,0,25,.06),transparent 46%),radial-gradient(circle at 94% 100%,rgba(29,78,121,.06),transparent 46%);}
+a{color:var(--red);}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;border-bottom:2px solid var(--line2);padding-bottom:8px;}
+.top a{color:var(--red);text-decoration:none;font-weight:700;} .top a:hover{color:var(--blue);}
+header{border:2px solid var(--red);border-radius:8px;padding:14px 16px;margin:12px 0;background:linear-gradient(180deg,rgba(195,0,25,.05),transparent);}
+h1{font-size:22px;letter-spacing:3px;color:var(--red);}
+.sub{color:var(--ink);font-size:12.5px;margin-top:6px;} .sub b{color:var(--red);}
+.src{font-size:12px;color:var(--dim);margin-top:6px;} .src a{color:var(--blue);}
+.fail{display:none;background:var(--wall);color:#fff;padding:11px 14px;border-radius:6px;font-weight:700;margin:10px 0;}
+.ocho{display:grid;grid-template-columns:0.9fr 1.6fr 0.9fr;gap:12px;margin-top:12px;align-items:start;}
+.col{display:flex;flex-direction:column;gap:12px;}
+.teamhdr{font-size:10.5px;letter-spacing:2px;text-transform:uppercase;font-weight:700;text-align:center;padding:7px;border-radius:6px;}
+.blue .teamhdr{color:var(--blue);border:1px solid #6f97b8;background:rgba(29,78,121,.08);}
+.red .teamhdr{color:var(--red);border:1px solid #c98c8c;background:rgba(195,0,25,.08);}
+.center .teamhdr{color:var(--gold);border:1px solid var(--line2);background:rgba(154,107,18,.09);}
+.win{background:var(--paper2);border:1px solid var(--line);border-radius:8px;padding:14px;position:relative;overflow:hidden;}
+.win .no{position:absolute;top:7px;right:10px;font-size:24px;font-weight:700;color:rgba(120,108,76,.28);}
+.win h2{font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:5px;margin-bottom:9px;padding-right:30px;}
+.win p{font-size:12.5px;margin-bottom:8px;color:#3a3018;} .win b{color:#241d12;} .win .k{color:var(--red);font-weight:700;}
+.win.blue{border-left:3px solid var(--blue);} .win.blue h2{color:var(--blue);} .win.blue .no{color:rgba(29,78,121,.22);}
+.win.red{border-right:3px solid var(--red);} .win.red h2{color:var(--red);} .win.red .no{color:rgba(195,0,25,.20);}
+.win.panel{border:1px solid var(--red);background:var(--panel);}
+.flow{text-align:center;color:var(--gold);font-size:15px;line-height:1;margin:-3px 0 -3px;opacity:.75;}
+.tag{display:inline-block;font-size:9px;font-weight:700;letter-spacing:1px;padding:1px 6px;border:1px solid;border-radius:3px;margin-left:4px;}
+.t-lit{color:var(--lit);border-color:var(--lit);} .t-amber{color:var(--amber);border-color:var(--amber);} .t-wall{color:var(--wall);border-color:var(--wall);}
+.t-in{color:var(--cy);border-color:var(--cy);} .t-out{color:var(--grn);border-color:var(--grn);}
+select,button,input{font-family:inherit;font-size:12.5px;background:#fbf6e6;color:var(--ink);border:1px solid var(--line2);border-radius:5px;padding:5px 8px;}
+button{cursor:pointer;} button:hover{border-color:var(--red);color:var(--red);}
+.engine{display:flex;gap:16px;flex-wrap:wrap;} .controls{flex:1;min-width:220px;} .readout{flex:1;min-width:230px;}
+.row{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:12px;flex-wrap:wrap;} .row label{color:var(--dim);min-width:74px;}
+.out{font-size:14px;color:var(--red);font-weight:700;margin-top:6px;}
+.grid{display:grid;gap:1px;} .cell{width:12px;height:12px;}
+table{width:100%;border-collapse:collapse;font-size:11px;margin-top:6px;} th,td{border:1px solid var(--line);padding:3px 5px;text-align:center;} th{color:var(--dim);background:rgba(178,154,104,.14);}
+.verdict{font-size:17px;font-weight:700;letter-spacing:1px;margin:8px 0 2px;} .verdict.ok{color:var(--grn);} .verdict.no{color:var(--wall);}
+.reason{font-size:12px;color:var(--dim);}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1px;padding:6px 11px;border-radius:5px;margin:6px 6px 0 0;}
+.badge.pass{background:rgba(47,109,51,.15);color:var(--lit);border:1px solid var(--lit);} .badge.failb{background:rgba(140,28,19,.14);color:var(--wall);border:1px solid var(--wall);}
+.small{font-size:11.5px;color:var(--dim);} .mut{color:var(--dim);}
+.grave{color:#5f513a;font-size:12px;} .grave s{color:#8b7c5f;} .grave b{color:var(--red);}
+.wall-note{border-left:3px solid var(--wall);padding:6px 10px;background:rgba(140,28,19,.05);font-size:12px;margin-top:6px;}
+footer{margin-top:22px;padding-top:12px;border-top:2px solid var(--line2);color:var(--dim);font-size:11.5px;line-height:1.7;}
+@media(max-width:880px){.ocho{grid-template-columns:1fr;}}
+/* ===== SONIA neon edge ===== */
+h1{text-shadow:0 0 10px color-mix(in srgb,currentColor 45%,transparent);}
+header{box-shadow:0 0 15px color-mix(in srgb,var(--red) 14%,transparent);}
+.win.red{box-shadow:0 0 12px color-mix(in srgb,var(--red) 20%,transparent);}
+.win.panel{box-shadow:0 0 0 1px color-mix(in srgb,var(--red) 20%,transparent),0 0 10px color-mix(in srgb,var(--red) 11%,transparent);}
+.tag.t-lit,.badge.pass{box-shadow:0 0 7px color-mix(in srgb,var(--lit) 26%,transparent);}
+.tag.t-wall,.badge.failb{box-shadow:0 0 7px color-mix(in srgb,var(--wall) 30%,transparent);}
+canvas.phase{width:100%;max-width:420px;aspect-ratio:1;display:block;background:#fbf6e6;border:1px solid var(--line2);border-radius:5px;margin-top:6px;}
+</style></head>
+<body>
+<div class="fail" id="failb"></div>
+<div class="top"><a href="./">&#9668; WORLD IV &middot; SONIA</a><span>ROOM &middot; the Russian world</span></div>
+
+<header>
+ <h1>THE KAM THEOREM</h1>
+ <p class="sub">Room: <b>THE NUMBER</b>. Kolmogorov, Arnold and Moser on the oldest worry in mechanics: does a small push destroy an orderly orbit? Mostly <b>no</b>. The centre is a real, runnable <b>standard map</b> (Chirikov&rsquo;s kicked rotor): below a critical kick the invariant circles survive and every orbit stays <span style="color:var(--lit)">trapped</span>; above it, they break and orbits wander.</p>
+ <p class="src"><span class="tag t-amber">source</span> A. N. Kolmogorov, &ldquo;On the conservation of conditionally periodic motions under small perturbation of the Hamiltonian&rdquo; (<i>Doklady</i>, 1954; ICM Amsterdam, 1954); V. I. Arnold (1963); J. Moser (1962). The standard map: B. V. Chirikov (Novosibirsk, 1969/1979). Rendered, not quoted. Ties: <a href="lyapunov-stability.html">lyapunov-stability</a> &middot; <a href="the-arnold-cat-map.html">the-arnold-cat-map</a> &middot; <a href="kolmogorov.html">kolmogorov</a>.</p>
+</header>
+
+<div class="ocho">
+
+ <!-- ===== LEFT · ROOTS ===== -->
+ <div class="col blue">
+  <div class="teamhdr">&#9703; roots &middot; lineage &middot; the claim</div>
+
+  <div class="win blue"><span class="no">3</span><h2>THE WORRY</h2>
+   <p>An <b>integrable</b> system &mdash; one planet round one sun &mdash; moves on <b>invariant tori</b>: each orbit winds round a doughnut forever with fixed frequencies. Add a small perturbation (Jupiter tugging on Saturn) and the question becomes: do the doughnuts <b>survive</b>?</p>
+   <p>Poincar&eacute; found the obstacle: the series for the perturbed motion contain <b>small divisors</b> &mdash; terms like 1/(k&middot;&omega;) that blow up near resonances. Many expected that any perturbation, however small, would eventually smear orbits over the whole energy surface.</p>
+  </div>
+
+  <div class="win blue"><span class="no">5</span><h2>THE ANSWER</h2>
+   <p><b class="k">KAM</b>: for a smooth, small enough perturbation of a non-degenerate integrable system, <b>most</b> tori survive &mdash; deformed, but intact &mdash; namely those whose frequencies are &ldquo;sufficiently irrational&rdquo; (Diophantine). The surviving set has large measure, approaching full as the perturbation goes to zero.</p>
+   <p>Kolmogorov announced it in 1954 with a rapidly converging (Newton-type) iteration that beats the small divisors. Arnold gave a full proof in 1963; Moser proved the version for twist maps of finite smoothness in 1962.</p>
+  </div>
+
+  <div class="win blue"><span class="no">7</span><h2>LINEAGE <span class="tag t-amber">AMBER</span></h2>
+   <p class="small"><b>Chirikov</b> (Novosibirsk) gave the <b>resonance-overlap criterion</b> for when tori break, and the <b>standard map</b> as its laboratory. <b>Greene</b> (1979) located the breakup of the last rotational circle &mdash; the golden-mean one &mdash; at <b>K<sub>c</sub> &asymp; 0.971635</b>.</p>
+   <p class="small">KAM is why the integrable picture of the heavens is not a fluke, and why particle accelerators and plasma confinement can be designed at all.</p>
+  </div>
+ </div>
+
+ <!-- ===== CENTER · THE MACHINE ===== -->
+ <div class="col center">
+  <div class="teamhdr">&#9660; the machine &middot; the kicked rotor, iterated &#9660;</div>
+
+  <div class="win panel"><span class="no">4</span><h2>DATA IN &mdash; the standard map <span class="tag t-in">in &#8595;</span></h2>
+   <p>A rotor kicked once per period with strength <b>K</b>: <b>p&prime; = p + K sin &theta;</b>, <b>&theta;&prime; = &theta; + p&prime;</b> (both shown mod 2&pi;). At K = 0 it is integrable: p never changes and every orbit is a horizontal line &mdash; a torus. Turn K up and watch which survive.</p>
+   <div class="row"><label>kick K</label><input id="kSl" type="range" min="0" max="200" value="50"><span id="kv" class="small">0.50</span></div>
+   <div class="row"><label>presets</label><button id="k05">K = 0.5</button><button id="k097">K = 0.97</button><button id="k15">K = 1.5</button></div>
+   <p class="small mut" id="inLine"></p>
+  </div>
+  <div class="flow">&#9660; &nbsp; iterate 24 fixed orbits &middot; plot the phase portrait &nbsp; &#9660;</div>
+
+  <div class="win panel"><span class="no">0</span><h2>&#9635; THE PANEL &mdash; do the tori survive? <span class="tag t-lit">LIT</span></h2>
+   <div class="engine">
+    <div class="controls">
+     <canvas class="phase" id="cv" width="420" height="420"></canvas>
+     <p class="small">&theta; across, p up, both 0&ndash;2&pi;. Smooth curves running all the way across are <b>KAM tori</b>; scattered dust is chaos.</p>
+    </div>
+    <div class="readout">
+     <div class="verdict" id="verdict"></div>
+     <div class="reason" id="reason"></div>
+     <p class="small" id="nums"></p>
+     <div id="litbadge"></div>
+    </div>
+   </div>
+  </div>
+  <div class="flow">&#9660; &nbsp; follow one orbit far: is it trapped? &nbsp; &#9660;</div>
+
+  <div class="win panel"><span class="no">8</span><h2>DATA OUT &mdash; the trap <span class="tag t-out">out &#8595;</span></h2>
+   <p>A surviving rotational torus is a wall in phase space that no orbit can cross. So while one exists, momentum is <b>bounded</b>: over 50,000 kicks, no orbit&rsquo;s p can spread by a full 2&pi;. Once the last one breaks, a chaotic orbit climbs freely. <span class="tag t-lit">LIT</span></p>
+   <div id="trapBars"></div>
+   <p class="small" id="trapLine"></p>
+  </div>
+ </div>
+
+ <!-- ===== RIGHT · THE AUDIT ===== -->
+ <div class="col red">
+  <div class="teamhdr">the audit &middot; the record &#9702;</div>
+
+  <div class="win red"><span class="no">1</span><h2>WHAT KAM DOES NOT SAY <span class="tag t-wall">WALL</span></h2>
+   <div class="wall-note"><span class="tag t-wall">limits</span> KAM needs the perturbation to be <b>small</b> and <b>smooth</b>, and the system non-degenerate. Between the surviving tori lie thin chaotic layers; in three or more degrees of freedom orbits can creep along them (<b>Arnold diffusion</b>, 1964). KAM does <b>not</b> prove the real solar system stable &mdash; its masses are far larger than the theorem&rsquo;s bounds.</div>
+   <p class="small" style="margin-top:8px">This page is the two-dimensional standard map, where tori really are walls. The threshold K &asymp; 0.9716 is Greene&rsquo;s numerical value, cited here, not derived.</p>
+  </div>
+
+  <div class="win red"><span class="no">2</span><h2>THE GRAVEYARD</h2>
+   <p class="grave"><s>&ldquo;Any perturbation, however small, eventually destroys regular motion.&rdquo;</s> <b>Cut.</b> The expectation behind naive ergodic thinking. At K = 0.5 the standard map keeps whole families of invariant circles, and every orbit stays trapped between them.</p>
+   <p class="grave"><s>&ldquo;So small perturbations never matter.&rdquo;</s> <b>Also cut.</b> Resonant tori (rational frequencies) do break at once, into island chains and chaotic layers &mdash; visible in the panel even at small K.</p>
+  </div>
+
+  <div class="win red"><span class="no">6</span><h2>THE TAMPER &mdash; assert the myth</h2>
+   <p>Press the old expectation: <b>&ldquo;at any K &gt; 0, every orbit is eventually free to wander.&rdquo;</b> The witness checks it against 24 orbits iterated 50,000 times at the current K &mdash; below K<sub>c</sub> none of them spreads by 2&pi; &mdash; and turns <b>red</b>.</p>
+   <div class="row" style="margin-top:6px"><button id="tamper">&#9888; assert &ldquo;all orbits wander&rdquo;</button><button id="restore">&#8635; restore</button></div>
+   <p class="small" id="tampernote">The claim is falsifiable on the map itself. Below the threshold the tori are walls.</p>
+  </div>
+ </div>
+
+</div>
+
+<footer id="foot">THE KAM THEOREM &mdash; World IV &middot; SONIA, room <b>THE NUMBER</b>, in the refined <b>OCHO</b>. The centre is the real standard map p&prime; = p + K sin &theta;, &theta;&prime; = &theta; + p&prime;, iterated in double precision from fixed starting points: it is area-preserving (Jacobian 1, checked), integrable at K = 0 (rotation number = p/2&pi; exactly), and below the critical kick every tested orbit stays trapped within a momentum band narrower than 2&pi; over 50,000 iterations, while above it a chaotic orbit spreads without bound &mdash; all tamper-provable. Limits stated: small smooth perturbations only; Arnold diffusion in higher dimensions; no claim about the real solar system. Ties lyapunov-stability, the-arnold-cat-map, kolmogorov. David Lee Wise (ROOT0) with AVAN.</footer>
+
+<script>
+"use strict";
+/* ===== THE KAM THEOREM — the Chirikov standard map, iterated (no DOM above the UI marker) ===== */
+var TAU=2*Math.PI;
+var KC=0.971635;   /* Greene 1979, cited (AMBER) */
+
+/* one kick: p' = p + K sin(theta), theta' = theta + p'  (unwrapped; wrap only for drawing) */
+function kick(K,th,p){ var p2=p+K*Math.sin(th); return [th+p2,p2]; }
+
+/* follow one orbit N steps; return momentum span and mean rotation number */
+function orbit(K,th,p,N){
+ var pmin=p,pmax=p,sum=0,i,s;
+ for(i=0;i<N;i++){ s=kick(K,th,p); th=s[0]; p=s[1]; sum+=p; if(p<pmin){ pmin=p; } if(p>pmax){ pmax=p; } }
+ return { span:pmax-pmin, rot:sum/N/TAU };
+}
+/* Jacobian determinant of one kick at (th,p), by central differences */
+function jacDet(K,th,p){
+ var h=1e-6;
+ var a=kick(K,th+h,p), b=kick(K,th-h,p), c=kick(K,th,p+h), d=kick(K,th,p-h);
+ var dth_dth=(a[0]-b[0])/(2*h), dp_dth=(a[1]-b[1])/(2*h), dth_dp=(c[0]-d[0])/(2*h), dp_dp=(c[1]-d[1])/(2*h);
+ return dth_dth*dp_dp-dth_dp*dp_dth;
+}
+/* the fixed family of starting points used everywhere (deterministic) */
+var STARTS=(function(){ var s=[],i; for(i=0;i<24;i++){ s.push([0.37*i+0.05, (TAU*(i+0.5))/24]); } return s; })();
+var NTRAP=50000;
+function maxSpan(K){ var m=0,i; for(i=0;i<STARTS.length;i++){ m=Math.max(m,orbit(K,STARTS[i][0],STARTS[i][1],NTRAP).span); } return m; }
+
+/* ===== fail-loud self-check ===== */
+function selfcheck(){
+ var t=function(c,m){ if(!c){ throw new Error(m); } };
+ var i;
+ /* 0 — area preserving: det J = 1 at many points and kicks */
+ var Ks=[0,0.5,1.5,3], pts=[[0.3,1.1],[2.0,4.0],[5.5,0.2]], a, b;
+ for(a=0;a<Ks.length;a++){ for(b=0;b<pts.length;b++){ t(Math.abs(jacDet(Ks[a],pts[b][0],pts[b][1])-1)<1e-6, "the standard map must preserve area (det J = 1)"); } }
+ /* 1 — integrable at K = 0: momentum never changes, rotation number = p0 / 2pi exactly */
+ for(i=0;i<5;i++){ var p0=0.7+i*1.1, o=orbit(0,0.2,p0,1000); t(o.span===0, "at K = 0 momentum must be conserved exactly"); t(Math.abs(o.rot-p0/TAU)<1e-12, "at K = 0 the rotation number must be p0 / 2pi"); }
+ /* 2 — below the threshold (K = 0.5): all 24 fixed orbits stay trapped, span < 2pi over 50,000 kicks */
+ t(maxSpan(0.5)<TAU, "at K = 0.5 every orbit must stay within a momentum band narrower than 2pi (tori survive)");
+ /* 3 — above the threshold (K = 1.5): a chaotic orbit spreads by more than two full turns */
+ t(orbit(1.5,0.5,0.0,NTRAP).span>2*TAU, "at K = 1.5 a chaotic orbit must spread by more than 4pi (the last torus is gone)");
+ /* 4 — a surviving torus has a well-defined rotation number: first and second half agree */
+ var g=(Math.sqrt(5)-1)/2, h1=orbit(0.5,0,TAU*g,10000), s=kick(0.5,0,TAU*g), th=0,p=TAU*g;
+ for(i=0;i<10000;i++){ s=kick(0.5,th,p); th=s[0]; p=s[1]; }
+ var h2=orbit(0.5,th,p,10000);
+ t(Math.abs(h1.rot-h2.rot)<1e-3, "a KAM orbit must have a stable rotation number");
+ return true;
+}
+
+/* ===== UI ===== */
+var $=function(id){ return document.getElementById(id); };
+var KLIVE=0.5;
+var CLAIM_WANDER=false;   /* TAMPER: assert "at any K > 0 every orbit wanders" */
+var spanCache={};
+
+function bar(label,val,ref,tone){
+ var w=Math.max(2, Math.min(1,val/ref)*170);
+ return "<div style='display:flex;align-items:center;gap:8px;margin:4px 0;font-size:12px'>"
+  +"<span style='min-width:118px'>"+label+"</span>"
+  +"<span style='height:12px;border-radius:2px;background:"+tone+";width:"+w+"px'></span>"
+  +"<span style='min-width:56px;text-align:right'>"+val.toFixed(2)+"</span></div>";
+}
+function draw(K){
+ var cv=$("cv"), g=cv.getContext("2d"), W=cv.width, H=cv.height, i, j, th, p, s, cols=["#1d4e79","#c30019","#9a6b12","#2f6d33","#5f513a","#7a1220"];
+ g.fillStyle="#fbf6e6"; g.fillRect(0,0,W,H);
+ for(i=0;i<STARTS.length;i++){
+  th=STARTS[i][0]; p=STARTS[i][1]; g.fillStyle=cols[i%cols.length];
+  for(j=0;j<1400;j++){ s=kick(K,th,p); th=s[0]; p=s[1];
+   var x=((th%TAU)+TAU)%TAU, y=((p%TAU)+TAU)%TAU; g.fillRect(x/TAU*W, H-y/TAU*H, 1.3, 1.3); }
+ }
+}
+function render(){
+ var K=KLIVE; $("kv").textContent=K.toFixed(2);
+ $("inLine").innerHTML="K = <b>"+K.toFixed(2)+"</b> &middot; critical K<sub>c</sub> &asymp; "+KC+" (Greene) &middot; 24 fixed orbits &middot; "+NTRAP.toLocaleString()+" kicks each for the trap test";
+ draw(K);
+ var key=K.toFixed(2);
+ if(spanCache[key]===undefined){ $("verdict").textContent="measuring…"; $("verdict").className="verdict"; clearTimeout(render.t);
+  render.t=setTimeout(function(){ spanCache[key]=maxSpan(K); if(KLIVE.toFixed(2)===key){ render(); } },180); return; }
+ var span=spanCache[key], trapped=span<TAU;
+ if(trapped){ $("verdict").textContent="TORI SURVIVE"; $("verdict").className="verdict ok"; $("reason").textContent="every orbit is trapped between invariant circles; momentum stays bounded."; }
+ else { $("verdict").textContent="THE LAST TORUS IS BROKEN"; $("verdict").className="verdict no"; $("reason").textContent="a chaotic orbit has crossed a full 2π of momentum: no rotational wall is left."; }
+ $("nums").innerHTML="largest momentum spread over 24 orbits = <b>"+span.toFixed(2)+"</b> &middot; one full turn = 2&pi; = "+TAU.toFixed(2);
+ var witnessOk = CLAIM_WANDER ? !trapped : true;
+ var msg = CLAIM_WANDER ? (trapped ? "&#10007; CLAIM REFUTED &middot; orbits are trapped" : "&#10003; above K<sub>c</sub> the claim holds here") : "&#10003; LIT &middot; witness holds";
+ $("litbadge").innerHTML="<span class='badge "+(witnessOk?"pass":"failb")+"'>"+msg+"</span>"
+  +"<div class='small' style='margin-top:6px'>"+(CLAIM_WANDER
+   ? (trapped ? "asserted <b>every orbit wanders</b>; at K = "+K.toFixed(2)+" the widest orbit spreads only "+span.toFixed(2)+" &lt; 2&pi; &mdash; <b style='color:var(--wall)'>false</b>." : "past the threshold the tori really are gone; the myth is only true here, not for every K &gt; 0.")
+   : (trapped ? "bounded momentum <b style='color:var(--lit)'>&#10003;</b> (K below K<sub>c</sub>)" : "unbounded orbit <b style='color:var(--lit)'>&#10003;</b> (K above K<sub>c</sub>, as predicted)"))+"</div>";
+ var ref=Math.max(span,TAU)*1.05;
+ $("trapBars").innerHTML=bar("widest orbit",span,ref,trapped?"var(--blue)":"var(--wall)")+bar("2π (one turn)",TAU,ref,"var(--gold)");
+ $("trapLine").innerHTML=trapped ? "trapped <b style='color:var(--lit)'>&#10003;</b> &middot; the surviving KAM circles act as walls" : "escaped &middot; with K &gt; K<sub>c</sub> momentum diffuses";
+}
+
+/* ===== boot ===== */
+try{
+ selfcheck();
+ $("kSl").addEventListener("input",function(){ KLIVE=+$("kSl").value/100; render(); });
+ $("k05").addEventListener("click",function(){ KLIVE=0.5; $("kSl").value=50; render(); });
+ $("k097").addEventListener("click",function(){ KLIVE=0.97; $("kSl").value=97; render(); });
+ $("k15").addEventListener("click",function(){ KLIVE=1.5; $("kSl").value=150; render(); });
+ $("tamper").addEventListener("click",function(){
+  CLAIM_WANDER=true;
+  $("tampernote").innerHTML="<b style='color:var(--wall)'>Claim asserted.</b> &ldquo;Any kick sets every orbit free.&rdquo; Below K<sub>c</sub> the witness finds every orbit trapped by surviving tori: the claim is <b>false</b>. That is the KAM theorem.";
+  render();
+ });
+ $("restore").addEventListener("click",function(){
+  CLAIM_WANDER=false;
+  $("tampernote").textContent="The claim is falsifiable on the map itself. Below the threshold the tori are walls.";
+  render();
+ });
+ render();
+}catch(e){
+ var fb=$("failb"); fb.style.display="block"; fb.textContent="FAIL-LOUD — the KAM standard-map engine did not check out: "+e.message; throw e;
+}
+</script>
+</body></html>

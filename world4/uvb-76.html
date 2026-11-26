@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UVB-76 &middot; THE WEIRD &middot; WORLD IV — SONIA &middot; THE OCHO</title>
+<style>
+:root{ --paper:#efe6cd; --paper2:#e6dbba; --panel:#f6efda; --ink:#241d12; --dim:#7c6c4c; --line:#cbb98d; --line2:#b29a68; --red:#c30019; --blue:#1d4e79; --gold:#9a6b12; --lit:#2f6d33; --amber:#9a6b12; --wall:#8c1c13; --cy:#0f6b6b; --grn:#2f6d33; }
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:var(--paper);color:var(--ink);}
+body{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;line-height:1.5;max-width:1160px;margin:0 auto;padding:16px 16px 60px;font-size:14px;background-image:radial-gradient(circle at 8% 0,rgba(195,0,25,.06),transparent 46%),radial-gradient(circle at 94% 100%,rgba(29,78,121,.06),transparent 46%);}
+a{color:var(--red);}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;border-bottom:2px solid var(--line2);padding-bottom:8px;}
+.top a{color:var(--red);text-decoration:none;font-weight:700;} .top a:hover{color:var(--blue);}
+header{border:2px solid var(--red);border-radius:8px;padding:14px 16px;margin:12px 0;background:linear-gradient(180deg,rgba(195,0,25,.05),transparent);}
+h1{font-size:22px;letter-spacing:3px;color:var(--red);}
+.sub{color:var(--ink);font-size:12.5px;margin-top:6px;} .sub b{color:var(--red);}
+.src{font-size:12px;color:var(--dim);margin-top:6px;} .src a{color:var(--blue);}
+.fail{display:none;background:var(--wall);color:#fff;padding:11px 14px;border-radius:6px;font-weight:700;margin:10px 0;}
+.ocho{display:grid;grid-template-columns:0.9fr 1.6fr 0.9fr;gap:12px;margin-top:12px;align-items:start;}
+.col{display:flex;flex-direction:column;gap:12px;}
+.teamhdr{font-size:10.5px;letter-spacing:2px;text-transform:uppercase;font-weight:700;text-align:center;padding:7px;border-radius:6px;}
+.blue .teamhdr{color:var(--blue);border:1px solid #6f97b8;background:rgba(29,78,121,.08);}
+.red .teamhdr{color:var(--red);border:1px solid #c98c8c;background:rgba(195,0,25,.08);}
+.center .teamhdr{color:var(--gold);border:1px solid var(--line2);background:rgba(154,107,18,.09);}
+.win{background:var(--paper2);border:1px solid var(--line);border-radius:8px;padding:14px;position:relative;overflow:hidden;}
+.win .no{position:absolute;top:7px;right:10px;font-size:24px;font-weight:700;color:rgba(120,108,76,.28);}
+.win h2{font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:5px;margin-bottom:9px;padding-right:30px;}
+.win p{font-size:12.5px;margin-bottom:8px;color:#3a3018;} .win b{color:#241d12;} .win .k{color:var(--red);font-weight:700;}
+.win.blue{border-left:3px solid var(--blue);} .win.blue h2{color:var(--blue);} .win.blue .no{color:rgba(29,78,121,.22);}
+.win.red{border-right:3px solid var(--red);} .win.red h2{color:var(--red);} .win.red .no{color:rgba(195,0,25,.20);}
+.win.panel{border:1px solid var(--red);background:var(--panel);}
+.flow{text-align:center;color:var(--gold);font-size:15px;line-height:1;margin:-3px 0 -3px;opacity:.75;}
+.tag{display:inline-block;font-size:9px;font-weight:700;letter-spacing:1px;padding:1px 6px;border:1px solid;border-radius:3px;margin-left:4px;}
+.t-lit{color:var(--lit);border-color:var(--lit);} .t-amber{color:var(--amber);border-color:var(--amber);} .t-wall{color:var(--wall);border-color:var(--wall);}
+.t-in{color:var(--cy);border-color:var(--cy);} .t-out{color:var(--grn);border-color:var(--grn);}
+select,button,input{font-family:inherit;font-size:12.5px;background:#fbf6e6;color:var(--ink);border:1px solid var(--line2);border-radius:5px;padding:5px 8px;}
+button{cursor:pointer;} button:hover{border-color:var(--red);color:var(--red);}
+.engine{display:flex;gap:16px;flex-wrap:wrap;} .controls{flex:1;min-width:220px;} .readout{flex:1;min-width:230px;}
+.row{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:12px;flex-wrap:wrap;} .row label{color:var(--dim);min-width:74px;}
+.out{font-size:14px;color:var(--red);font-weight:700;margin-top:6px;}
+.grid{display:grid;gap:1px;} .cell{width:12px;height:12px;}
+table{width:100%;border-collapse:collapse;font-size:11px;margin-top:6px;} th,td{border:1px solid var(--line);padding:3px 5px;text-align:center;} th{color:var(--dim);background:rgba(178,154,104,.14);}
+.verdict{font-size:17px;font-weight:700;letter-spacing:1px;margin:8px 0 2px;} .verdict.ok{color:var(--grn);} .verdict.no{color:var(--wall);}
+.reason{font-size:12px;color:var(--dim);}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1px;padding:6px 11px;border-radius:5px;margin:6px 6px 0 0;}
+.badge.pass{background:rgba(47,109,51,.15);color:var(--lit);border:1px solid var(--lit);} .badge.failb{background:rgba(140,28,19,.14);color:var(--wall);border:1px solid var(--wall);}
+.small{font-size:11.5px;color:var(--dim);} .mut{color:var(--dim);}
+.grave{color:#5f513a;font-size:12px;} .grave s{color:#8b7c5f;} .grave b{color:var(--red);}
+.wall-note{border-left:3px solid var(--wall);padding:6px 10px;background:rgba(140,28,19,.05);font-size:12px;margin-top:6px;}
+footer{margin-top:22px;padding-top:12px;border-top:2px solid var(--line2);color:var(--dim);font-size:11.5px;line-height:1.7;}
+@media(max-width:880px){.ocho{grid-template-columns:1fr;}}
+/* ===== SONIA neon edge ===== */
+h1{text-shadow:0 0 10px color-mix(in srgb,currentColor 45%,transparent);}
+header{box-shadow:0 0 15px color-mix(in srgb,var(--red) 14%,transparent);}
+.win.red{box-shadow:0 0 12px color-mix(in srgb,var(--red) 20%,transparent);}
+.win.panel{box-shadow:0 0 0 1px color-mix(in srgb,var(--red) 20%,transparent),0 0 10px color-mix(in srgb,var(--red) 11%,transparent);}
+.tag.t-lit,.badge.pass{box-shadow:0 0 7px color-mix(in srgb,var(--lit) 26%,transparent);}
+.tag.t-wall,.badge.failb{box-shadow:0 0 7px color-mix(in srgb,var(--wall) 30%,transparent);}
+canvas.sky{width:100%;height:auto;aspect-ratio:520/170;display:block;background:#fbf6e6;border:1px solid var(--line2);border-radius:5px;margin-top:6px;}
+.strip{font-size:10px;letter-spacing:1px;word-break:break-all;line-height:1.25;background:#fbf6e6;border:1px solid var(--line);border-radius:4px;padding:5px;margin-top:4px;max-height:58px;overflow:hidden;}
+.strip b{color:var(--red);}
+</style></head>
+<body>
+<div class="fail" id="failb"></div>
+<div class="top"><a href="./">&#9668; WORLD IV &middot; SONIA</a><span>ROOM &middot; the Russian world</span></div>
+
+<header>
+ <h1>UVB-76 &middot; THE BUZZER</h1>
+ <p class="sub">Room: <b>THE WEIRD</b>. A shortwave signal on <b>4625 kHz</b> that has buzzed, day and night, for decades &mdash; broken only rarely by a voice reading code words and numbers. The legends are large. The centre keeps to what can be <span style="color:var(--lit)">computed</span>: why a 4.6 MHz signal crosses a continent at night, and why a buzz that never changes says almost nothing.</p>
+ <p class="src"><span class="tag t-amber">source</span> UVB-76 (later heard with the callsign MDZhB, from about 2010), 4625 kHz; logged by radio listeners since at least the early 1980s; officially unacknowledged. Sky-wave geometry: the secant law of ionospheric reflection (flat-earth, single-hop approximation). Rendered, not quoted. Ties: <a href="kolmogorov-complexity.html">kolmogorov-complexity</a> &middot; <a href="the-dyatlov-pass.html">the-dyatlov-pass</a> &middot; <a href="the-kola-superdeep-borehole.html">the-kola-superdeep-borehole</a>.</p>
+</header>
+
+<div class="ocho">
+
+ <!-- ===== LEFT · ROOTS ===== -->
+ <div class="col blue">
+  <div class="teamhdr">&#9703; roots &middot; lineage &middot; the claim</div>
+
+  <div class="win blue"><span class="no">3</span><h2>THE SIGNAL <span class="tag t-amber">AMBER</span></h2>
+   <p>On 4625 kHz a short, rough <b>buzz</b> repeats a couple of dozen times a minute, around the clock. Listeners have logged it since at least the early 1980s; the name <b>UVB-76</b> comes from a callsign heard on it. Every so often the buzzing stops and a voice reads a short message in Russian &mdash; a callsign, a code word, groups of numbers &mdash; then the buzz returns.</p>
+   <p>Around 2010 the transmitter was reported to move and the callsign changed (MDZhB). No Russian authority has explained it.</p>
+  </div>
+
+  <div class="win blue"><span class="no">5</span><h2>THE SENSIBLE READING</h2>
+   <p>The common assessment among radio monitors: a <b>channel marker</b> for military communications &mdash; a placeholder that keeps the frequency occupied, shows the channel and transmitter are alive, and lets receivers check propagation, with the occasional voice message being the actual traffic.</p>
+   <p>Markers like this are an ordinary practice. What made UVB-76 famous is that it is easy to hear, has run so long, and never says what it is.</p>
+  </div>
+
+  <div class="win blue"><span class="no">7</span><h2>WHY IT TRAVELS</h2>
+   <p class="small">4.6 MHz is <b>shortwave</b>: it bounces off the ionosphere&rsquo;s F layer, a few hundred km up. A wave can reflect if its frequency is below the layer&rsquo;s <b>critical frequency</b> f<sub>c</sub> times the secant of its angle of incidence. By day f<sub>c</sub> is high, so 4.6 MHz reflects even straight up (near-vertical, regional coverage). At night f<sub>c</sub> falls, steep rays punch through, and only slanting ones return &mdash; far away, beyond a silent <b>skip zone</b>.</p>
+  </div>
+ </div>
+
+ <!-- ===== CENTER · THE MACHINE ===== -->
+ <div class="col center">
+  <div class="teamhdr">&#9660; the machine &middot; the sky and the signal &#9660;</div>
+
+  <div class="win panel"><span class="no">4</span><h2>DATA IN &mdash; the ionosphere <span class="tag t-in">in &#8595;</span></h2>
+   <p>Frequency fixed at <b>4.625 MHz</b>. Set the F-layer <b>critical frequency</b> (high by day, low at night) and the layer height.</p>
+   <div class="row"><label>f<sub>c</sub> (MHz)</label><input id="fcSl" type="range" min="15" max="100" value="30"><span id="fcv" class="small">3.0</span></div>
+   <div class="row"><label>height (km)</label><input id="hSl" type="range" min="200" max="400" value="300"><span id="hv" class="small">300</span></div>
+   <div class="row"><label>presets</label><button id="day">day (f<sub>c</sub> 7)</button><button id="night">night (f<sub>c</sub> 3)</button></div>
+  </div>
+  <div class="flow">&#9660; &nbsp; sec &theta; = f / f<sub>c</sub> &nbsp;&rarr;&nbsp; skip distance D = 2h tan &theta; &nbsp; &#9660;</div>
+
+  <div class="win panel"><span class="no">0</span><h2>&#9635; THE PANEL &mdash; the skip zone <span class="tag t-lit">LIT</span></h2>
+   <div class="engine">
+    <div class="controls">
+     <canvas class="sky" id="sky" width="520" height="170"></canvas>
+     <p class="small">The transmitter at left; the steepest ray that still returns lands at D. Nearer than D (beyond ground-wave range) there is silence.</p>
+    </div>
+    <div class="readout">
+     <div class="verdict" id="verdict"></div>
+     <div class="reason" id="reason"></div>
+     <p class="small" id="nums"></p>
+     <div id="litbadge"></div>
+    </div>
+   </div>
+  </div>
+  <div class="flow">&#9660; &nbsp; an hour on the channel, as symbols &nbsp; &#9660;</div>
+
+  <div class="win panel"><span class="no">8</span><h2>DATA OUT &mdash; how much does a buzz say? <span class="tag t-out">out &#8595;</span></h2>
+   <p>An hour of marker written as symbols (<b>B</b> buzz, <b>.</b> gap), against the same hour with a 120-symbol message spliced in, and an hour of pure noise. Counting new phrases (LZ78, the complexity measure of <a href="kolmogorov-complexity.html">Kolmogorov&rsquo;s room</a>): the marker compresses to almost nothing &mdash; it says next to nothing &mdash; and the message stands out. <span class="tag t-lit">LIT</span></p>
+   <div class="strip" id="strip"></div>
+   <div id="lzBars"></div>
+   <p class="small" id="lzLine"></p>
+  </div>
+ </div>
+
+ <!-- ===== RIGHT · THE AUDIT ===== -->
+ <div class="col red">
+  <div class="teamhdr">the audit &middot; the record &#9702;</div>
+
+  <div class="win red"><span class="no">1</span><h2>WHAT NOBODY KNOWS <span class="tag t-wall">WALL</span></h2>
+   <div class="wall-note"><span class="tag t-wall">unverified</span> UVB-76&rsquo;s owner, purpose and message meanings are <b>not officially confirmed</b>. The channel-marker reading is an informed assessment, not a disclosure. Transmitter locations are reports by listeners.</div>
+   <p class="small" style="margin-top:8px">The sky-wave model is a flat-earth single-hop approximation; real paths involve the earth&rsquo;s curvature, multiple hops, and daytime D-layer absorption that weakens long-range low-HF signals by day. The symbol stream is a <b>model</b> of a marker, not a recording.</p>
+  </div>
+
+  <div class="win red"><span class="no">2</span><h2>THE GRAVEYARD</h2>
+   <p class="grave"><s>&ldquo;It is the Dead Hand &mdash; a doomsday trigger that fires if the buzz stops.&rdquo;</s> <b>Dead.</b> No evidence. The buzz has stopped and changed many times; nothing followed.</p>
+   <p class="grave"><s>&ldquo;Something that strange must be heard everywhere, all the time.&rdquo;</s> <b>Cut.</b> Reception follows the ionosphere: regional by day, distant at night beyond a skip zone &mdash; exactly as any 4.6 MHz signal does.</p>
+  </div>
+
+  <div class="win red"><span class="no">6</span><h2>THE TAMPER &mdash; assert the legend</h2>
+   <p>Press the legend: <b>&ldquo;the buzz itself is a secret message.&rdquo;</b> The witness measures the marker: each cycle is fully predictable from the last, so it adds <b>zero</b> new information per cycle &mdash; and turns <b>red</b>. (A hidden code would have to live in variations this model does not contain.)</p>
+   <div class="row" style="margin-top:6px"><button id="tamper">&#9888; assert &ldquo;the buzz is the message&rdquo;</button><button id="restore">&#8635; restore</button></div>
+   <p class="small" id="tampernote">The claim is falsifiable on the stream. A signal that never changes carries no news.</p>
+  </div>
+ </div>
+
+</div>
+
+<footer id="foot">UVB-76 &middot; THE BUZZER &mdash; World IV &middot; SONIA, room <b>THE WEIRD</b>, in the refined <b>OCHO</b>. The centre computes two things honestly: the single-hop skip distance D = 2h&middot;tan&theta; with sec&theta; = f/f<sub>c</sub> (zero when f &le; f<sub>c</sub>, rising with f/f<sub>c</sub>, about 700 km at night for 4.625 MHz against f<sub>c</sub> = 3 MHz and h = 300 km, matching the closed form 2h&radic;((f/f<sub>c</sub>)&sup2; &minus; 1)); and the information in a channel marker, where each cycle is determined by the last (zero conditional entropy) and LZ78 complexity ranks marker &lt; marker-with-message &lt; noise &mdash; all tamper-provable. Owner, purpose and messages are unconfirmed (WALL); the Dead Hand legend is cut. Ties kolmogorov-complexity, the-dyatlov-pass, the-kola-superdeep-borehole. David Lee Wise (ROOT0) with AVAN.</footer>
+
+<script>
+"use strict";
+/* ===== UVB-76 — sky-wave skip and the information in a marker (no DOM above the UI marker) ===== */
+var F_MHZ=4.625;
+
+/* single-hop flat-earth skip distance (km): steepest returning ray has sec(theta) = f / fc */
+function skipGeom(f,fc,h){ if(f<=fc){ return 0; } var th=Math.acos(fc/f); return 2*h*Math.tan(th); }
+function skipClosed(f,fc,h){ if(f<=fc){ return 0; } return 2*h*Math.sqrt((f/fc)*(f/fc)-1); }
+
+/* mulberry32 seeded PRNG */
+function mkrng(seed){ var a=seed>>>0; return function(){ a|=0; a=(a+0x6D2B79F5)|0; var t=Math.imul(a^(a>>>15),1|a); t=(t+Math.imul(t^(t>>>7),61|t))^t; return ((t^(t>>>14))>>>0)/4294967296; }; }
+var CYCLE="BB.";            /* one marker cycle: buzz, buzz, gap (a model, not a recording) */
+var HOUR=3600, MSGLEN=120;
+function markerHour(){ var s=""; while(s.length<HOUR){ s+=CYCLE; } return s.slice(0,HOUR); }
+function withMessage(){ var m=markerHour(), r=mkrng(76), msg="", i; for(i=0;i<MSGLEN;i++){ msg+="0123456789"[Math.floor(r()*10)]; } return m.slice(0,1800)+msg+m.slice(1800+MSGLEN); }
+function noiseHour(){ var r=mkrng(4625), s="", i; for(i=0;i<HOUR;i++){ s+=(r()<0.5?"B":"."); } return s; }
+/* LZ78 phrase count: how many new phrases the stream keeps introducing */
+function lz78(s){ var d={}, w="", c=0, i, x; for(i=0;i<s.length;i++){ x=w+s[i]; if(d[x]){ w=x; } else { d[x]=1; c++; w=""; } } return c+(w?1:0); }
+/* conditional entropy (bits/symbol) of the next symbol given the previous k symbols */
+function condEntropy(s,k){ var ctx={}, i, c, n=0, H=0, key, nx;
+ for(i=k;i<s.length;i++){ c=s.slice(i-k,i); nx=s[i]; ctx[c]=ctx[c]||{}; ctx[c][nx]=(ctx[c][nx]||0)+1; n++; }
+ for(key in ctx){ var tot=0, sym; for(sym in ctx[key]){ tot+=ctx[key][sym]; } for(sym in ctx[key]){ var p=ctx[key][sym]/tot; H-=(tot/n)*p*Math.log(p)/Math.LN2; } }
+ return H; }
+
+/* ===== fail-loud self-check ===== */
+function selfcheck(){
+ var t=function(c,m){ if(!c){ throw new Error(m); } };
+ var fc, h;
+ /* 0 — geometry and closed form agree everywhere */
+ for(fc=1;fc<=9;fc+=0.5){ for(h=200;h<=400;h+=50){ t(Math.abs(skipGeom(F_MHZ,fc,h)-skipClosed(F_MHZ,fc,h))<1e-6, "the geometric and closed-form skip distances must agree"); } }
+ /* 1 — no skip zone when f <= fc (near-vertical reflection, the daytime case) */
+ t(skipGeom(F_MHZ,7,300)===0 && skipGeom(F_MHZ,F_MHZ,300)===0, "with f <= fc the wave must reflect even vertically (no skip zone)");
+ /* 2 — skip grows as fc falls (night), and is about 700 km at fc = 3 MHz, h = 300 km */
+ var prev=-1; for(fc=4.6;fc>=1.5;fc-=0.1){ var d=skipGeom(F_MHZ,fc,300); t(d>prev, "the skip distance must grow as the critical frequency falls"); prev=d; }
+ var night=skipGeom(F_MHZ,3,300); t(night>690 && night<720, "night skip at fc = 3 MHz must be about 700 km");
+ /* 3 — the marker is perfectly predictable: zero conditional entropy given the last 3 symbols */
+ t(condEntropy(markerHour(),3)===0, "the marker must carry zero new information per symbol");
+ t(condEntropy(noiseHour(),3)>0.9, "noise must stay near one bit per symbol");
+ /* 4 — complexity ranks marker < marker + message < noise */
+ var a=lz78(markerHour()), b=lz78(withMessage()), c=lz78(noiseHour());
+ t(a<b && b<c, "LZ78 complexity must rank marker < marker-with-message < noise");
+ return true;
+}
+
+/* ===== UI ===== */
+var $=function(id){ return document.getElementById(id); };
+var FC=3.0, H=300, CLAIM_MSG=false;
+var LZ={ m:lz78(markerHour()), w:lz78(withMessage()), n:lz78(noiseHour()), hm:condEntropy(markerHour(),3), hn:condEntropy(noiseHour(),3) };
+
+function bar(label,val,ref,tone){ var w=Math.max(2,val/ref*170); return "<div style='display:flex;align-items:center;gap:8px;margin:4px 0;font-size:12px'><span style='min-width:120px'>"+label+"</span><span style='height:12px;border-radius:2px;background:"+tone+";width:"+w+"px'></span><span style='min-width:40px;text-align:right'>"+val+"</span></div>"; }
+function drawSky(D){
+ var cv=$("sky"), g=cv.getContext("2d"), W=cv.width, Hh=cv.height, ground=Hh-22, span=Math.max(1600,D*1.25), sx=function(km){ return 20+km/span*(W-40); }, ly=ground-H/420*(ground-14);
+ g.fillStyle="#fbf6e6"; g.fillRect(0,0,W,Hh);
+ g.fillStyle="rgba(29,78,121,.10)"; g.fillRect(0,ly-10,W,20); g.fillStyle="#1d4e79"; g.font="10px monospace"; g.fillText("F layer · "+H+" km · fc "+FC.toFixed(1)+" MHz",W-200,ly-13);
+ g.strokeStyle="#5f513a"; g.lineWidth=2; g.beginPath(); g.moveTo(0,ground); g.lineTo(W,ground); g.stroke();
+ g.fillStyle="#241d12"; g.fillRect(sx(0)-2,ground-16,4,16);
+ if(D>0){
+  g.fillStyle="rgba(140,28,19,.12)"; g.fillRect(sx(60),ground,sx(D)-sx(60),12); g.fillStyle="#8c1c13"; g.fillText("skip zone",sx(60)+4,ground+10);
+  g.strokeStyle="#c30019"; g.lineWidth=1.6; g.beginPath(); g.moveTo(sx(0),ground); g.lineTo(sx(D/2),ly); g.lineTo(sx(D),ground); g.stroke();
+  g.setLineDash([4,4]); g.strokeStyle="rgba(195,0,25,.5)"; g.beginPath(); g.moveTo(sx(0),ground); g.lineTo(sx(D/5),0); g.stroke(); g.setLineDash([]);
+  g.fillStyle="#c30019"; g.fillText("lands at "+Math.round(D)+" km",Math.min(W-110,sx(D)-40),ground-6);
+ } else {
+  g.strokeStyle="#2f6d33"; g.lineWidth=1.6; for(var k=0;k<5;k++){ var dd=60+k*90; g.beginPath(); g.moveTo(sx(0),ground); g.lineTo(sx(dd/2),ly); g.lineTo(sx(dd),ground); g.stroke(); }
+  g.fillStyle="#2f6d33"; g.fillText("reflects even straight up: no skip zone",sx(0)+30,ground-6);
+ }
+}
+function render(){
+ $("fcv").textContent=FC.toFixed(1); $("hv").textContent=H;
+ var D=skipGeom(F_MHZ,FC,H); drawSky(D);
+ if(D===0){ $("verdict").textContent="NO SKIP ZONE"; $("reason").textContent="f ≤ fc: the layer reflects 4.625 MHz even at vertical incidence — regional coverage, the daytime picture."; }
+ else { $("verdict").textContent="SKIP "+Math.round(D)+" km"; $("reason").textContent="steep rays pass through; the nearest sky-wave landing is "+Math.round(D)+" km out, and further hops go on from there — the night picture."; }
+ $("verdict").className="verdict ok";
+ $("nums").innerHTML="sec &theta; = f/f<sub>c</sub> = "+(F_MHZ/FC).toFixed(3)+" &middot; geometry "+skipGeom(F_MHZ,FC,H).toFixed(1)+" km &middot; closed form "+skipClosed(F_MHZ,FC,H).toFixed(1)+" km";
+ var ok=Math.abs(skipGeom(F_MHZ,FC,H)-skipClosed(F_MHZ,FC,H))<1e-6 && LZ.hm===0 && LZ.m<LZ.w && LZ.w<LZ.n;
+ var witnessOk=CLAIM_MSG?false:ok;
+ $("litbadge").innerHTML="<span class='badge "+(witnessOk?"pass":"failb")+"'>"+(CLAIM_MSG?"&#10007; CLAIM REFUTED &middot; 0 bits per cycle":(witnessOk?"&#10003; LIT &middot; witness holds":"&#10007; witness broken"))+"</span>"
+  +"<div class='small' style='margin-top:6px'>"+(CLAIM_MSG?"asserted <b>the buzz is the message</b>; given the last three symbols the next is certain: <b>"+LZ.hm.toFixed(3)+" bits</b> of news per symbol &mdash; <b style='color:var(--wall)'>false</b> for this marker.":"skip geometry <b style='color:var(--lit)'>&#10003;</b> &middot; marker carries 0 bits/symbol <b style='color:var(--lit)'>&#10003;</b>")+"</div>";
+ var w=withMessage(), i0=1800-60; $("strip").innerHTML=w.slice(i0,1800)+"<b>"+w.slice(1800,1800+MSGLEN)+"</b>"+w.slice(1800+MSGLEN,1800+MSGLEN+60);
+ var ref=LZ.n; $("lzBars").innerHTML=bar("marker",LZ.m,ref,"var(--blue)")+bar("marker + message",LZ.w,ref,"var(--red)")+bar("noise",LZ.n,ref,"var(--gold)");
+ $("lzLine").innerHTML="new information per symbol: marker <b>"+LZ.hm.toFixed(3)+" bits</b> &middot; noise <b>"+LZ.hn.toFixed(3)+" bits</b>. The marker&rsquo;s phrase count grows only because LZ78 must learn ever-longer repeats; a message breaks the pattern and costs <b>"+(LZ.w-LZ.m)+"</b> extra phrases.";
+}
+
+/* ===== boot ===== */
+try{
+ selfcheck();
+ $("fcSl").addEventListener("input",function(){ FC=+$("fcSl").value/10; render(); });
+ $("hSl").addEventListener("input",function(){ H=+$("hSl").value; render(); });
+ $("day").addEventListener("click",function(){ FC=7; $("fcSl").value=70; render(); });
+ $("night").addEventListener("click",function(){ FC=3; $("fcSl").value=30; render(); });
+ $("tamper").addEventListener("click",function(){
+  CLAIM_MSG=true;
+  $("tampernote").innerHTML="<b style='color:var(--wall)'>Legend asserted.</b> &ldquo;The buzz is the message.&rdquo; Every cycle is predictable from the one before: zero new bits. Whatever UVB-76 says, it says in the interruptions. The claim is <b>false</b> for the marker.";
+  render();
+ });
+ $("restore").addEventListener("click",function(){
+  CLAIM_MSG=false;
+  $("tampernote").textContent="The claim is falsifiable on the stream. A signal that never changes carries no news.";
+  render();
+ });
+ render();
+}catch(e){
+ var fb=$("failb"); fb.style.display="block"; fb.textContent="FAIL-LOUD — the UVB-76 sky-wave and marker engine did not check out: "+e.message; throw e;
+}
+</script>
+</body></html>

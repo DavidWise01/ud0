@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GOSPLAN &middot; THE STATE &middot; WORLD IV — SONIA &middot; THE OCHO</title>
+<style>
+:root{ --paper:#efe6cd; --paper2:#e6dbba; --panel:#f6efda; --ink:#241d12; --dim:#7c6c4c; --line:#cbb98d; --line2:#b29a68; --red:#c30019; --blue:#1d4e79; --gold:#9a6b12; --lit:#2f6d33; --amber:#9a6b12; --wall:#8c1c13; --cy:#0f6b6b; --grn:#2f6d33; }
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:var(--paper);color:var(--ink);}
+body{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;line-height:1.5;max-width:1160px;margin:0 auto;padding:16px 16px 60px;font-size:14px;background-image:radial-gradient(circle at 8% 0,rgba(195,0,25,.06),transparent 46%),radial-gradient(circle at 94% 100%,rgba(29,78,121,.06),transparent 46%);}
+a{color:var(--red);}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;border-bottom:2px solid var(--line2);padding-bottom:8px;}
+.top a{color:var(--red);text-decoration:none;font-weight:700;} .top a:hover{color:var(--blue);}
+header{border:2px solid var(--red);border-radius:8px;padding:14px 16px;margin:12px 0;background:linear-gradient(180deg,rgba(195,0,25,.05),transparent);}
+h1{font-size:22px;letter-spacing:3px;color:var(--red);}
+.sub{color:var(--ink);font-size:12.5px;margin-top:6px;} .sub b{color:var(--red);}
+.src{font-size:12px;color:var(--dim);margin-top:6px;} .src a{color:var(--blue);}
+.fail{display:none;background:var(--wall);color:#fff;padding:11px 14px;border-radius:6px;font-weight:700;margin:10px 0;}
+.ocho{display:grid;grid-template-columns:0.9fr 1.6fr 0.9fr;gap:12px;margin-top:12px;align-items:start;}
+.col{display:flex;flex-direction:column;gap:12px;}
+.teamhdr{font-size:10.5px;letter-spacing:2px;text-transform:uppercase;font-weight:700;text-align:center;padding:7px;border-radius:6px;}
+.blue .teamhdr{color:var(--blue);border:1px solid #6f97b8;background:rgba(29,78,121,.08);}
+.red .teamhdr{color:var(--red);border:1px solid #c98c8c;background:rgba(195,0,25,.08);}
+.center .teamhdr{color:var(--gold);border:1px solid var(--line2);background:rgba(154,107,18,.09);}
+.win{background:var(--paper2);border:1px solid var(--line);border-radius:8px;padding:14px;position:relative;overflow:hidden;}
+.win .no{position:absolute;top:7px;right:10px;font-size:24px;font-weight:700;color:rgba(120,108,76,.28);}
+.win h2{font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:5px;margin-bottom:9px;padding-right:30px;}
+.win p{font-size:12.5px;margin-bottom:8px;color:#3a3018;} .win b{color:#241d12;} .win .k{color:var(--red);font-weight:700;}
+.win.blue{border-left:3px solid var(--blue);} .win.blue h2{color:var(--blue);} .win.blue .no{color:rgba(29,78,121,.22);}
+.win.red{border-right:3px solid var(--red);} .win.red h2{color:var(--red);} .win.red .no{color:rgba(195,0,25,.20);}
+.win.panel{border:1px solid var(--red);background:var(--panel);}
+.flow{text-align:center;color:var(--gold);font-size:15px;line-height:1;margin:-3px 0 -3px;opacity:.75;}
+.tag{display:inline-block;font-size:9px;font-weight:700;letter-spacing:1px;padding:1px 6px;border:1px solid;border-radius:3px;margin-left:4px;}
+.t-lit{color:var(--lit);border-color:var(--lit);} .t-amber{color:var(--amber);border-color:var(--amber);} .t-wall{color:var(--wall);border-color:var(--wall);}
+.t-in{color:var(--cy);border-color:var(--cy);} .t-out{color:var(--grn);border-color:var(--grn);}
+select,button,input{font-family:inherit;font-size:12.5px;background:#fbf6e6;color:var(--ink);border:1px solid var(--line2);border-radius:5px;padding:5px 8px;}
+button{cursor:pointer;} button:hover{border-color:var(--red);color:var(--red);}
+.engine{display:flex;gap:16px;flex-wrap:wrap;} .controls{flex:1;min-width:220px;} .readout{flex:1;min-width:230px;}
+.row{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:12px;flex-wrap:wrap;} .row label{color:var(--dim);min-width:74px;}
+.out{font-size:14px;color:var(--red);font-weight:700;margin-top:6px;}
+.grid{display:grid;gap:1px;} .cell{width:12px;height:12px;}
+table{width:100%;border-collapse:collapse;font-size:11px;margin-top:6px;} th,td{border:1px solid var(--line);padding:3px 5px;text-align:center;} th{color:var(--dim);background:rgba(178,154,104,.14);}
+.verdict{font-size:17px;font-weight:700;letter-spacing:1px;margin:8px 0 2px;} .verdict.ok{color:var(--grn);} .verdict.no{color:var(--wall);}
+.reason{font-size:12px;color:var(--dim);}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1px;padding:6px 11px;border-radius:5px;margin:6px 6px 0 0;}
+.badge.pass{background:rgba(47,109,51,.15);color:var(--lit);border:1px solid var(--lit);} .badge.failb{background:rgba(140,28,19,.14);color:var(--wall);border:1px solid var(--wall);}
+.small{font-size:11.5px;color:var(--dim);} .mut{color:var(--dim);}
+.grave{color:#5f513a;font-size:12px;} .grave s{color:#8b7c5f;} .grave b{color:var(--red);}
+.wall-note{border-left:3px solid var(--wall);padding:6px 10px;background:rgba(140,28,19,.05);font-size:12px;margin-top:6px;}
+footer{margin-top:22px;padding-top:12px;border-top:2px solid var(--line2);color:var(--dim);font-size:11.5px;line-height:1.7;}
+@media(max-width:880px){.ocho{grid-template-columns:1fr;}}
+/* ===== SONIA neon edge ===== */
+h1{text-shadow:0 0 10px color-mix(in srgb,currentColor 45%,transparent);}
+header{box-shadow:0 0 15px color-mix(in srgb,var(--red) 14%,transparent);}
+.win.red{box-shadow:0 0 12px color-mix(in srgb,var(--red) 20%,transparent);}
+.win.panel{box-shadow:0 0 0 1px color-mix(in srgb,var(--red) 20%,transparent),0 0 10px color-mix(in srgb,var(--red) 11%,transparent);}
+.tag.t-lit,.badge.pass{box-shadow:0 0 7px color-mix(in srgb,var(--lit) 26%,transparent);}
+.tag.t-wall,.badge.failb{box-shadow:0 0 7px color-mix(in srgb,var(--wall) 30%,transparent);}
+</style></head>
+<body>
+<div class="fail" id="failb"></div>
+<div class="top"><a href="./">&#9668; WORLD IV &middot; SONIA</a><span>ROOM &middot; the Russian world</span></div>
+
+<header>
+ <h1>GOSPLAN</h1>
+ <p class="sub">Room: <b>THE STATE</b>. The State Planning Committee and its method of <b>material balances</b>: every target pulls on every other, because steel needs coal and coal needs steel. The centre is a real, runnable <b>input&ndash;output balance</b> &mdash; set the targets, and the plan that actually closes is <span style="color:var(--lit)">solved</span>, not guessed.</p>
+ <p class="src"><span class="tag t-amber">source</span> Gosplan, the USSR State Planning Committee (founded 1921; the first five-year plan, 1928&ndash;32). The method of material balances; the Central Statistical Administration&rsquo;s balance of the national economy for 1923/24 (published 1926); W. Leontief&rsquo;s input&ndash;output analysis (1936; Nobel 1973). Rendered, not quoted. Ties: <a href="gobernet.html">gobernet</a> &middot; <a href="the-ogas.html">the-ogas</a> &middot; <a href="the-ratchet-effect.html">the-ratchet-effect</a> &middot; <a href="the-transportation-problem.html">the-transportation-problem</a>.</p>
+</header>
+
+<div class="ocho">
+
+ <!-- ===== LEFT · ROOTS ===== -->
+ <div class="col blue">
+  <div class="teamhdr">&#9703; roots &middot; lineage &middot; the claim</div>
+
+  <div class="win blue"><span class="no">3</span><h2>THE COMMITTEE</h2>
+   <p><b>Gosplan</b> (Gosudarstvennyi planovyi komitet) was created in 1921 to coordinate the economy, and from 1928 it wrote the <b>five-year plans</b>: how much steel, coal, grain, tractors and cloth every branch would produce, and where each would go.</p>
+   <p>It answered to the Council of Ministers and sat above the branch ministries. Prices did little of the coordinating; the plan did.</p>
+  </div>
+
+  <div class="win blue"><span class="no">5</span><h2>THE BALANCE</h2>
+   <p>The core tool was the <b>material balance</b>: for each good, <b>sources</b> (output) must equal <b>uses</b> (inputs to other branches + final use). The trap is that the uses depend on the outputs. More steel needs more coal and electricity; more coal needs more steel for mining equipment.</p>
+   <p>Write <b class="k">A</b> for the input coefficients (column j = what one unit of good j consumes). The plan closes when <b>x = A x + d</b>: gross output covers both the branches&rsquo; own needs and the final target d.</p>
+  </div>
+
+  <div class="win blue"><span class="no">7</span><h2>LINEAGE <span class="tag t-amber">AMBER</span></h2>
+   <p class="small">The Soviet <b>balance of the national economy</b> for 1923/24 is often cited as a forerunner of <b>Leontief&rsquo;s</b> input&ndash;output tables; Leontief, raised in Petrograd, left the USSR in 1925 and built the method in America. Later Soviet economists (Kantorovich, Nemchinov, Novozhilov) pushed for mathematical planning &mdash; see <a href="the-transportation-problem.html">the transportation problem</a> and <a href="the-ogas.html">OGAS</a>.</p>
+  </div>
+ </div>
+
+ <!-- ===== CENTER · THE MACHINE ===== -->
+ <div class="col center">
+  <div class="teamhdr">&#9660; the machine &middot; the balance, solved &#9660;</div>
+
+  <div class="win panel"><span class="no">4</span><h2>DATA IN &mdash; three branches, final targets <span class="tag t-in">in &#8595;</span></h2>
+   <p>A toy economy of three branches with fixed input coefficients (each column: what one unit of that branch consumes). Set the <b>final targets</b> d &mdash; what the plan wants for consumers, export and investment.</p>
+   <table id="aTab"></table>
+   <div class="row"><label>energy d&#8321;</label><input id="d0" type="range" min="0" max="300" value="100"><span id="d0v" class="small">100</span></div>
+   <div class="row"><label>steel d&#8322;</label><input id="d1" type="range" min="0" max="300" value="50"><span id="d1v" class="small">50</span></div>
+   <div class="row"><label>grain d&#8323;</label><input id="d2" type="range" min="0" max="300" value="200"><span id="d2v" class="small">200</span></div>
+  </div>
+  <div class="flow">&#9660; &nbsp; solve (I &minus; A) x = d &nbsp;|&nbsp; and iterate the balances &nbsp; &#9660;</div>
+
+  <div class="win panel"><span class="no">0</span><h2>&#9635; THE PANEL &mdash; the plan that closes <span class="tag t-lit">LIT</span></h2>
+   <div class="engine">
+    <div class="controls">
+     <p class="small">Gross output each branch must produce so that, after feeding every other branch, exactly the targets remain.</p>
+     <div id="xBars"></div>
+     <p class="small" id="iterLine"></p>
+    </div>
+    <div class="readout">
+     <div class="verdict" id="verdict"></div>
+     <div class="reason" id="reason"></div>
+     <p class="small" id="nums"></p>
+     <div id="litbadge"></div>
+    </div>
+   </div>
+  </div>
+  <div class="flow">&#9660; &nbsp; now raise only the steel target by 30 &nbsp; &#9660;</div>
+
+  <div class="win panel"><span class="no">8</span><h2>DATA OUT &mdash; the ripple <span class="tag t-out">out &#8595;</span></h2>
+   <p>The naive planner adds 30 to steel&rsquo;s output and nothing else. The balance says <b>every branch</b> must grow, and steel by <b>more</b> than 30 &mdash; the extra steel itself eats steel, coal and grain. Leave the plan unbalanced and every branch comes up short. <span class="tag t-lit">LIT</span></p>
+   <div id="ripple"></div>
+   <p class="small" id="rippleLine"></p>
+  </div>
+ </div>
+
+ <!-- ===== RIGHT · THE AUDIT ===== -->
+ <div class="col red">
+  <div class="teamhdr">the audit &middot; the record &#9702;</div>
+
+  <div class="win red"><span class="no">1</span><h2>WHAT THE MODEL LEAVES OUT <span class="tag t-wall">WALL</span></h2>
+   <div class="wall-note"><span class="tag t-wall">scale &amp; knowledge</span> Three branches is a toy. Real Gosplan balanced thousands of products centrally (and far more through Gossnab and the ministries), with coefficients that were estimates, out of date, and reported by enterprises with every reason to pad them. The algebra here is exact; the <b>A</b> it needs was never known.</div>
+   <p class="small" style="margin-top:8px">That is the heart of the <b>calculation debate</b> (Mises, Hayek vs Lange): solving a known system is easy; knowing the system is not. The model also has no prices, no quality, no incentives &mdash; see <a href="the-ratchet-effect.html">the ratchet effect</a> and <a href="the-soft-budget-constraint.html">the soft budget constraint</a>.</p>
+  </div>
+
+  <div class="win red"><span class="no">2</span><h2>THE GRAVEYARD</h2>
+   <p class="grave"><s>&ldquo;Raise the steel target, and only the steel plan needs to change.&rdquo;</s> <b>Cut.</b> With any inter-branch inputs, a change in one final target changes <b>every</b> gross output (the Leontief inverse is all-positive here).</p>
+   <p class="grave"><s>&ldquo;Planning failed because the arithmetic was impossible.&rdquo;</s> <b>Examined.</b> The arithmetic converges in a few dozen sweeps here and is routine for computers. The hard parts were information and incentives, not linear algebra.</p>
+  </div>
+
+  <div class="win red"><span class="no">6</span><h2>THE TAMPER &mdash; assert the shortcut</h2>
+   <p>Press the planner&rsquo;s shortcut: <b>&ldquo;to deliver 30 more steel, produce 30 more steel.&rdquo;</b> The witness runs the naive plan through the balance &mdash; and finds a <b>shortfall</b> in every branch &mdash; and turns <b>red</b>.</p>
+   <div class="row" style="margin-top:6px"><button id="tamper">&#9888; assert &ldquo;+30 steel is enough&rdquo;</button><button id="restore">&#8635; restore</button></div>
+   <p class="small" id="tampernote">The claim is falsifiable against the balance. Inputs ripple through every branch.</p>
+  </div>
+ </div>
+
+</div>
+
+<footer id="foot">GOSPLAN &mdash; World IV &middot; SONIA, room <b>THE STATE</b>, in the refined <b>OCHO</b>. The centre is a real input&ndash;output balance x = Ax + d on a fixed three-branch coefficient matrix: the system is productive (Hawkins&ndash;Simon minors positive), its solution reproduces every target exactly, the iterated balances x&#8346;&#8330;&#8321; = A x&#8346; + d converge to the same plan, the Leontief inverse is entirely positive so one raised target lifts every branch, and the naive one-branch plan leaves a shortfall everywhere &mdash; all tamper-provable. Even-handed: the algebra was never the bottleneck; knowledge of A, prices and incentives were. Ties gobernet, the-ogas, the-ratchet-effect, the-transportation-problem. David Lee Wise (ROOT0) with AVAN.</footer>
+
+<script>
+"use strict";
+/* ===== GOSPLAN — the material balance as an input-output system (no DOM above the UI marker) ===== */
+var NAMES=["energy","steel","grain"];
+/* A[i][j] = units of good i consumed to make one unit of good j (fixed, illustrative) */
+var A=[[0.10,0.30,0.15],
+       [0.20,0.10,0.05],
+       [0.05,0.02,0.10]];
+var N=3, TOL=1e-9;
+
+function matvec(M,v){ var r=[],i,j,s; for(i=0;i<M.length;i++){ s=0; for(j=0;j<v.length;j++){ s+=M[i][j]*v[j]; } r.push(s); } return r; }
+function IminusA(){ var M=[],i,j; for(i=0;i<N;i++){ M.push([]); for(j=0;j<N;j++){ M[i].push((i===j?1:0)-A[i][j]); } } return M; }
+/* Gauss-Jordan with partial pivoting */
+function solve(M,b){
+ var n=b.length,a=[],i,c,r,k,p,f,tmp;
+ for(i=0;i<n;i++){ a.push(M[i].slice().concat([b[i]])); }
+ for(c=0;c<n;c++){
+  p=c; for(r=c+1;r<n;r++){ if(Math.abs(a[r][c])>Math.abs(a[p][c])){ p=r; } }
+  tmp=a[c]; a[c]=a[p]; a[p]=tmp;
+  for(r=0;r<n;r++){ if(r!==c){ f=a[r][c]/a[c][c]; for(k=c;k<=n;k++){ a[r][k]-=f*a[c][k]; } } }
+ }
+ var x=[]; for(i=0;i<n;i++){ x.push(a[i][n]/a[i][i]); } return x;
+}
+/* the plan: gross output x solving (I - A) x = d */
+function plan(d){ return solve(IminusA(),d); }
+/* what is left for final use from gross output x: x - A x */
+function net(x){ var ax=matvec(A,x),r=[],i; for(i=0;i<N;i++){ r.push(x[i]-ax[i]); } return r; }
+/* the planners' iteration: x_{k+1} = A x_k + d (the Neumann series), until it settles */
+function iterate(d,maxIt){ var x=[0,0,0],k,nx,diff,i; for(k=1;k<=maxIt;k++){ nx=matvec(A,x); diff=0; for(i=0;i<N;i++){ nx[i]+=d[i]; diff=Math.max(diff,Math.abs(nx[i]-x[i])); } x=nx; if(diff<1e-7){ return {x:x,it:k}; } } return {x:x,it:-1}; }
+function det2(a,b,c,d){ return a*d-b*c; }
+function det3(M){ return M[0][0]*det2(M[1][1],M[1][2],M[2][1],M[2][2])-M[0][1]*det2(M[1][0],M[1][2],M[2][0],M[2][2])+M[0][2]*det2(M[1][0],M[1][1],M[2][0],M[2][1]); }
+/* the Leontief inverse, column by column */
+function leontief(){ var L=[[],[],[]],j,e,col,i; for(j=0;j<N;j++){ e=[0,0,0]; e[j]=1; col=plan(e); for(i=0;i<N;i++){ L[i][j]=col[i]; } } return L; }
+
+var D0=[100,50,200], RAISE=30;
+
+/* ===== fail-loud self-check ===== */
+function selfcheck(){
+ var t=function(c,m){ if(!c){ throw new Error(m); } };
+ var M=IminusA(), i, j;
+ /* 0 — productive: Hawkins-Simon (leading principal minors of I - A positive) */
+ t(M[0][0]>0 && det2(M[0][0],M[0][1],M[1][0],M[1][1])>0 && det3(M)>0, "I - A must satisfy Hawkins-Simon (a productive economy)");
+ /* 1 — the plan closes: x - A x = d exactly, and x >= d >= 0 */
+ var x=plan(D0), r=net(x);
+ for(i=0;i<N;i++){ t(Math.abs(r[i]-D0[i])<TOL, "the solved plan must deliver every target exactly"); t(x[i]>=D0[i]-TOL, "gross output must cover at least the final target"); }
+ /* 2 — the planners' iteration converges to the same plan */
+ var it=iterate(D0,500); t(it.it>0, "the iterated balances must converge");
+ for(i=0;i<N;i++){ t(Math.abs(it.x[i]-x[i])<1e-5, "iteration and direct solution must agree"); }
+ /* 3 — the Leontief inverse is entirely positive with diagonal > 1: one target lifts every branch */
+ var L=leontief(); for(i=0;i<N;i++){ for(j=0;j<N;j++){ t(L[i][j]>0, "every entry of the Leontief inverse must be positive"); } t(L[i][i]>1, "own multiplier must exceed 1"); }
+ /* 4 — raise steel's final target by 30: every gross output rises, steel by more than 30 */
+ var d2=D0.slice(); d2[1]+=RAISE; var x2=plan(d2);
+ for(i=0;i<N;i++){ t(x2[i]>x[i]+TOL, "raising one target must raise every branch"); }
+ t(x2[1]-x[1]>RAISE+TOL, "steel output must rise by more than the target change");
+ /* 5 — the naive plan (+30 steel only) leaves a shortfall in every branch */
+ var naive=x.slice(); naive[1]+=RAISE; var rn=net(naive);
+ for(i=0;i<N;i++){ t(rn[i]<d2[i]-TOL, "the naive plan must fall short in every branch"); }
+ return true;
+}
+
+/* ===== UI ===== */
+var $=function(id){ return document.getElementById(id); };
+var D=D0.slice();
+var CLAIM_NAIVE=false;   /* TAMPER: assert "to deliver 30 more steel, produce 30 more steel" */
+
+function bar(label,val,ref,tone,extra){
+ var w=Math.max(2, Math.abs(val)/ref*170);
+ return "<div style='display:flex;align-items:center;gap:8px;margin:4px 0;font-size:12px'>"
+  +"<span style='min-width:86px'>"+label+"</span>"
+  +"<span style='height:12px;border-radius:2px;background:"+tone+";width:"+w+"px'></span>"
+  +"<span style='min-width:64px;text-align:right'>"+val.toFixed(1)+"</span>"+(extra||"")+"</div>";
+}
+function render(){
+ var i, x=plan(D), it=iterate(D,500), L=leontief();
+ var ref=Math.max.apply(null,x.concat([1]));
+ var h=""; for(i=0;i<N;i++){ h+=bar(NAMES[i]+" x"+(i+1),x[i],ref,"var(--red)","<span class='small' style='margin-left:6px'>target "+D[i]+"</span>"); }
+ $("xBars").innerHTML=h;
+ $("iterLine").innerHTML="iterated balances (x &larr; A x + d) settle in <b>"+it.it+"</b> sweeps to the same plan.";
+ var r=net(x), ok=true; for(i=0;i<N;i++){ if(Math.abs(r[i]-D[i])>1e-6){ ok=false; } }
+ $("verdict").textContent=ok?"THE PLAN CLOSES":"UNBALANCED"; $("verdict").className="verdict "+(ok?"ok":"no");
+ $("reason").textContent=ok?"after every branch is fed, exactly the targets remain.":"the solved plan does not reproduce the targets.";
+ $("nums").innerHTML="multipliers (Leontief inverse, steel column): energy <b>"+L[0][1].toFixed(3)+"</b> &middot; steel <b>"+L[1][1].toFixed(3)+"</b> &middot; grain <b>"+L[2][1].toFixed(3)+"</b>";
+ /* the ripple: raise steel by 30 */
+ var d2=D.slice(); d2[1]+=RAISE; var x2=plan(d2), naive=x.slice(); naive[1]+=RAISE; var rn=net(naive);
+ var rh="<table><tr><th>branch</th><th>balanced &Delta;x</th><th>naive &Delta;x</th><th>naive shortfall</th></tr>", allShort=true;
+ for(i=0;i<N;i++){ var sf=rn[i]-d2[i]; if(!(sf<-1e-9)){ allShort=false; }
+  rh+="<tr><td>"+NAMES[i]+"</td><td>+"+(x2[i]-x[i]).toFixed(2)+"</td><td>"+(i===1?"+30.00":"0")+"</td><td style='color:"+(sf<-1e-9?"var(--wall)":"var(--lit)")+"'>"+sf.toFixed(2)+"</td></tr>"; }
+ $("ripple").innerHTML=rh+"</table>";
+ $("rippleLine").innerHTML="steel must rise by <b>"+(x2[1]-x[1]).toFixed(2)+"</b>, not 30 &middot; naive plan short in every branch "+(allShort?"<b style='color:var(--lit)'>&#10003;</b>":"<b style='color:var(--wall)'>&#10007;</b>");
+ var witnessOk=CLAIM_NAIVE?false:(ok&&allShort);
+ $("litbadge").innerHTML="<span class='badge "+(witnessOk?"pass":"failb")+"'>"+(CLAIM_NAIVE?"&#10007; CLAIM REFUTED &middot; +30 steel is not enough":(witnessOk?"&#10003; LIT &middot; witness holds":"&#10007; witness broken"))+"</span>"
+  +"<div class='small' style='margin-top:6px'>"+(CLAIM_NAIVE
+   ? "asserted <b>+30 steel delivers +30 steel</b>; the balance leaves energy "+(rn[0]-d2[0]).toFixed(2)+", steel "+(rn[1]-d2[1]).toFixed(2)+", grain "+(rn[2]-d2[2]).toFixed(2)+" &mdash; <b style='color:var(--wall)'>false</b>."
+   : "x &minus; Ax = d <b style='color:var(--lit)'>&#10003;</b> &middot; every multiplier &gt; 0 <b style='color:var(--lit)'>&#10003;</b>")+"</div>";
+}
+function tableA(){
+ var h="<tr><th>input &darr; per unit of &rarr;</th>",i,j; for(j=0;j<N;j++){ h+="<th>"+NAMES[j]+"</th>"; } h+="</tr>";
+ for(i=0;i<N;i++){ h+="<tr><td>"+NAMES[i]+"</td>"; for(j=0;j<N;j++){ h+="<td>"+A[i][j].toFixed(2)+"</td>"; } h+="</tr>"; }
+ $("aTab").innerHTML=h;
+}
+
+/* ===== boot ===== */
+try{
+ selfcheck();
+ tableA();
+ [0,1,2].forEach(function(i){ $("d"+i).addEventListener("input",function(){ D[i]=+$("d"+i).value; $("d"+i+"v").textContent=D[i]; render(); }); });
+ $("tamper").addEventListener("click",function(){
+  CLAIM_NAIVE=true;
+  $("tampernote").innerHTML="<b style='color:var(--wall)'>Shortcut asserted.</b> &ldquo;Thirty more steel means thirty more steel.&rdquo; The balance finds every branch short: the extra steel consumes energy, steel and grain of its own. The claim is <b>false</b>.";
+  render();
+ });
+ $("restore").addEventListener("click",function(){
+  CLAIM_NAIVE=false;
+  $("tampernote").textContent="The claim is falsifiable against the balance. Inputs ripple through every branch.";
+  render();
+ });
+ render();
+}catch(e){
+ var fb=$("failb"); fb.style.display="block"; fb.textContent="FAIL-LOUD — the GOSPLAN balance engine did not check out: "+e.message; throw e;
+}
+</script>
+</body></html>

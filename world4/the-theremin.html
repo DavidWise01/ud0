@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE THEREMIN &middot; THE MACHINE &middot; WORLD IV — SONIA &middot; THE OCHO</title>
+<style>
+:root{ --paper:#efe6cd; --paper2:#e6dbba; --panel:#f6efda; --ink:#241d12; --dim:#7c6c4c; --line:#cbb98d; --line2:#b29a68; --red:#c30019; --blue:#1d4e79; --gold:#9a6b12; --lit:#2f6d33; --amber:#9a6b12; --wall:#8c1c13; --cy:#0f6b6b; --grn:#2f6d33; }
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:var(--paper);color:var(--ink);}
+body{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;line-height:1.5;max-width:1160px;margin:0 auto;padding:16px 16px 60px;font-size:14px;background-image:radial-gradient(circle at 8% 0,rgba(195,0,25,.06),transparent 46%),radial-gradient(circle at 94% 100%,rgba(29,78,121,.06),transparent 46%);}
+a{color:var(--red);}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;border-bottom:2px solid var(--line2);padding-bottom:8px;}
+.top a{color:var(--red);text-decoration:none;font-weight:700;} .top a:hover{color:var(--blue);}
+header{border:2px solid var(--red);border-radius:8px;padding:14px 16px;margin:12px 0;background:linear-gradient(180deg,rgba(195,0,25,.05),transparent);}
+h1{font-size:22px;letter-spacing:3px;color:var(--red);}
+.sub{color:var(--ink);font-size:12.5px;margin-top:6px;} .sub b{color:var(--red);}
+.src{font-size:12px;color:var(--dim);margin-top:6px;} .src a{color:var(--blue);}
+.fail{display:none;background:var(--wall);color:#fff;padding:11px 14px;border-radius:6px;font-weight:700;margin:10px 0;}
+.ocho{display:grid;grid-template-columns:0.9fr 1.6fr 0.9fr;gap:12px;margin-top:12px;align-items:start;}
+.col{display:flex;flex-direction:column;gap:12px;}
+.teamhdr{font-size:10.5px;letter-spacing:2px;text-transform:uppercase;font-weight:700;text-align:center;padding:7px;border-radius:6px;}
+.blue .teamhdr{color:var(--blue);border:1px solid #6f97b8;background:rgba(29,78,121,.08);}
+.red .teamhdr{color:var(--red);border:1px solid #c98c8c;background:rgba(195,0,25,.08);}
+.center .teamhdr{color:var(--gold);border:1px solid var(--line2);background:rgba(154,107,18,.09);}
+.win{background:var(--paper2);border:1px solid var(--line);border-radius:8px;padding:14px;position:relative;overflow:hidden;}
+.win .no{position:absolute;top:7px;right:10px;font-size:24px;font-weight:700;color:rgba(120,108,76,.28);}
+.win h2{font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:5px;margin-bottom:9px;padding-right:30px;}
+.win p{font-size:12.5px;margin-bottom:8px;color:#3a3018;} .win b{color:#241d12;} .win .k{color:var(--red);font-weight:700;}
+.win.blue{border-left:3px solid var(--blue);} .win.blue h2{color:var(--blue);} .win.blue .no{color:rgba(29,78,121,.22);}
+.win.red{border-right:3px solid var(--red);} .win.red h2{color:var(--red);} .win.red .no{color:rgba(195,0,25,.20);}
+.win.panel{border:1px solid var(--red);background:var(--panel);}
+.flow{text-align:center;color:var(--gold);font-size:15px;line-height:1;margin:-3px 0 -3px;opacity:.75;}
+.tag{display:inline-block;font-size:9px;font-weight:700;letter-spacing:1px;padding:1px 6px;border:1px solid;border-radius:3px;margin-left:4px;}
+.t-lit{color:var(--lit);border-color:var(--lit);} .t-amber{color:var(--amber);border-color:var(--amber);} .t-wall{color:var(--wall);border-color:var(--wall);}
+.t-in{color:var(--cy);border-color:var(--cy);} .t-out{color:var(--grn);border-color:var(--grn);}
+select,button,input{font-family:inherit;font-size:12.5px;background:#fbf6e6;color:var(--ink);border:1px solid var(--line2);border-radius:5px;padding:5px 8px;}
+button{cursor:pointer;} button:hover{border-color:var(--red);color:var(--red);}
+.engine{display:flex;gap:16px;flex-wrap:wrap;} .controls{flex:1;min-width:220px;} .readout{flex:1;min-width:230px;}
+.row{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:12px;flex-wrap:wrap;} .row label{color:var(--dim);min-width:74px;}
+.out{font-size:14px;color:var(--red);font-weight:700;margin-top:6px;}
+.grid{display:grid;gap:1px;} .cell{width:12px;height:12px;}
+table{width:100%;border-collapse:collapse;font-size:11px;margin-top:6px;} th,td{border:1px solid var(--line);padding:3px 5px;text-align:center;} th{color:var(--dim);background:rgba(178,154,104,.14);}
+.verdict{font-size:17px;font-weight:700;letter-spacing:1px;margin:8px 0 2px;} .verdict.ok{color:var(--grn);} .verdict.no{color:var(--wall);}
+.reason{font-size:12px;color:var(--dim);}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1px;padding:6px 11px;border-radius:5px;margin:6px 6px 0 0;}
+.badge.pass{background:rgba(47,109,51,.15);color:var(--lit);border:1px solid var(--lit);} .badge.failb{background:rgba(140,28,19,.14);color:var(--wall);border:1px solid var(--wall);}
+.small{font-size:11.5px;color:var(--dim);} .mut{color:var(--dim);}
+.grave{color:#5f513a;font-size:12px;} .grave s{color:#8b7c5f;} .grave b{color:var(--red);}
+.wall-note{border-left:3px solid var(--wall);padding:6px 10px;background:rgba(140,28,19,.05);font-size:12px;margin-top:6px;}
+footer{margin-top:22px;padding-top:12px;border-top:2px solid var(--line2);color:var(--dim);font-size:11.5px;line-height:1.7;}
+@media(max-width:880px){.ocho{grid-template-columns:1fr;}}
+/* ===== SONIA neon edge ===== */
+h1{text-shadow:0 0 10px color-mix(in srgb,currentColor 45%,transparent);}
+header{box-shadow:0 0 15px color-mix(in srgb,var(--red) 14%,transparent);}
+.win.red{box-shadow:0 0 12px color-mix(in srgb,var(--red) 20%,transparent);}
+.win.panel{box-shadow:0 0 0 1px color-mix(in srgb,var(--red) 20%,transparent),0 0 10px color-mix(in srgb,var(--red) 11%,transparent);}
+.tag.t-lit,.badge.pass{box-shadow:0 0 7px color-mix(in srgb,var(--lit) 26%,transparent);}
+.tag.t-wall,.badge.failb{box-shadow:0 0 7px color-mix(in srgb,var(--wall) 30%,transparent);}
+#pad{position:relative;height:130px;border:1px solid var(--line2);border-radius:6px;margin-top:8px;cursor:crosshair;background:linear-gradient(90deg,rgba(195,0,25,.16),rgba(154,107,18,.06) 60%,rgba(29,78,121,.10));touch-action:none;user-select:none;}
+#pad .ant{position:absolute;left:6px;top:8px;bottom:8px;width:4px;border-radius:2px;background:var(--ink);}
+#pad .hand{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--red);box-shadow:0 0 10px rgba(195,0,25,.5);}
+#pad .hint{position:absolute;right:10px;bottom:6px;font-size:11px;color:var(--dim);}
+canvas.scope{width:100%;height:auto;aspect-ratio:520/90;display:block;background:#fbf6e6;border:1px solid var(--line2);border-radius:5px;margin-top:6px;}
+</style></head>
+<body>
+<div class="fail" id="failb"></div>
+<div class="top"><a href="./">&#9668; WORLD IV &middot; SONIA</a><span>ROOM &middot; the Russian world</span></div>
+
+<header>
+ <h1>THE THEREMIN</h1>
+ <p class="sub">Room: <b>THE MACHINE</b>. Lev Termen&rsquo;s instrument, played without being touched: the hand near an antenna adds a sliver of <b>capacitance</b> to a radio oscillator, and the <b>difference</b> between two inaudible radio frequencies becomes the note. The centre is a real, runnable <b>heterodyne</b>: LC oscillators, a mixer, a filter &mdash; and a pad you can <span style="color:var(--lit)">play</span>.</p>
+ <p class="src"><span class="tag t-amber">source</span> L. S. Termen (Leon Theremin), the &ldquo;etherphone&rdquo;, Physico-Technical Institute, Petrograd, c. 1920; demonstrated to Lenin, 1922; US patent 1,661,058 (1928); RCA production model, 1929&ndash;30. Rendered, not quoted. Ties: <a href="the-water-integrator.html">the-water-integrator</a> &middot; <a href="the-besm.html">the-besm</a> &middot; <a href="the-setun.html">the-setun</a>.</p>
+</header>
+
+<div class="ocho">
+
+ <!-- ===== LEFT · ROOTS ===== -->
+ <div class="col blue">
+  <div class="teamhdr">&#9703; roots &middot; lineage &middot; the claim</div>
+
+  <div class="win blue"><span class="no">3</span><h2>THE INVENTOR</h2>
+   <p><b>Lev Termen</b> (1896&ndash;1993) was working in Abram Ioffe&rsquo;s institute in Petrograd on instruments that sensed nearby bodies by their effect on a circuit. He noticed that a hand moving near his apparatus changed a whistle in the headphones &mdash; and learned to play tunes on it.</p>
+   <p>He showed it to Lenin in 1922, toured Europe, and in 1927 moved to New York, where RCA built a production model and Clara Rockmore became its great virtuoso.</p>
+  </div>
+
+  <div class="win blue"><span class="no">5</span><h2>HOW IT SINGS</h2>
+   <p>Two radio-frequency oscillators, each an inductor <b>L</b> and a capacitor <b>C</b>, ring at <b class="k">f = 1 / (2&pi;&radic;(LC))</b>. One is fixed. The other&rsquo;s capacitance includes the <b>pitch antenna</b> &mdash; and your hand, a conductor coupled to ground, adds a few picofarads as it approaches.</p>
+   <p>Both frequencies are far above hearing. A <b>mixer</b> multiplies them; the product contains their <b>difference</b>, which is audible. A tiny relative change in a radio frequency becomes a large swing in the note. A second antenna (the loop) controls volume the same way.</p>
+  </div>
+
+  <div class="win blue"><span class="no">7</span><h2>LINEAGE <span class="tag t-amber">AMBER</span></h2>
+   <p class="small">The <b>heterodyne</b> principle (Fessenden, 1901) is the same trick every superhet radio uses. Moog built theremins before synthesizers. Termen returned to the USSR in 1938, was arrested and sent to the Gulag, then worked in a closed design bureau &mdash; where he built the passive cavity bug (&ldquo;The Thing&rdquo;) hidden in a carved Great Seal given to the US ambassador in 1945 and found in 1952.</p>
+  </div>
+ </div>
+
+ <!-- ===== CENTER · THE MACHINE ===== -->
+ <div class="col center">
+  <div class="teamhdr">&#9660; the machine &middot; two radios, one note &#9660;</div>
+
+  <div class="win panel"><span class="no">4</span><h2>DATA IN &mdash; the hand <span class="tag t-in">in &#8595;</span></h2>
+   <p>Move across the pad: left is close to the pitch antenna, right is far. Vertical position is volume (the loop antenna). Press <b>play</b> to hear it (your browser makes the sound; nothing is downloaded).</p>
+   <div id="pad"><div class="ant"></div><div class="hand" id="hand"></div><span class="hint">&larr; nearer = higher</span></div>
+   <div class="row"><button id="play">&#9654; play</button><span class="small" id="handLine"></span></div>
+  </div>
+  <div class="flow">&#9660; &nbsp; C = C&#8320; + C<sub>hand</sub>(d) &nbsp;&rarr;&nbsp; f&#8322; &nbsp;&rarr;&nbsp; mix with f&#8321; &nbsp;&rarr;&nbsp; low-pass &nbsp; &#9660;</div>
+
+  <div class="win panel"><span class="no">0</span><h2>&#9635; THE PANEL &mdash; the beat <span class="tag t-lit">LIT</span></h2>
+   <div class="engine">
+    <div class="controls">
+     <p class="small">The mixer output after the low-pass filter, simulated at 2 MHz sampling (first 10 ms shown). Its zero crossings give the note.</p>
+     <canvas class="scope" id="scope" width="520" height="90"></canvas>
+    </div>
+    <div class="readout">
+     <div class="verdict" id="verdict"></div>
+     <div class="reason" id="reason"></div>
+     <p class="small" id="nums"></p>
+     <div id="litbadge"></div>
+    </div>
+   </div>
+  </div>
+  <div class="flow">&#9660; &nbsp; sweep the hand from 2 cm to 60 cm &nbsp; &#9660;</div>
+
+  <div class="win panel"><span class="no">8</span><h2>DATA OUT &mdash; the pitch field <span class="tag t-out">out &#8595;</span></h2>
+   <p>Picofarads in, hertz out. The note rises steadily as the hand nears, across the musical range, while both oscillators stay ultrasonic. The field is <b>not linear</b> &mdash; one reason the instrument is so hard to play in tune. <span class="tag t-lit">LIT</span></p>
+   <table id="fieldTab"></table>
+  </div>
+ </div>
+
+ <!-- ===== RIGHT · THE AUDIT ===== -->
+ <div class="col red">
+  <div class="teamhdr">the audit &middot; the record &#9702;</div>
+
+  <div class="win red"><span class="no">1</span><h2>WHAT IS SIMPLIFIED <span class="tag t-wall">WALL</span></h2>
+   <div class="wall-note"><span class="tag t-wall">a model</span> The hand-capacitance law here (C<sub>hand</sub> = k/d, with k = 0.075 pF&middot;m) and the 200 kHz oscillators are <b>illustrative</b>. Real instruments differ (early ones ran at a few hundred kHz), the coupling is not a clean 1/d, players and rooms add their own capacitance, and makers linearise the pitch field with extra circuitry.</div>
+   <p class="small" style="margin-top:8px">The LC formula, the mixer identity and the filter are exact; the numbers chosen for k and C are a plausible stand-in, not measurements of any particular theremin. The Great Seal story is cited history, not derived here.</p>
+  </div>
+
+  <div class="win red"><span class="no">2</span><h2>THE GRAVEYARD</h2>
+   <p class="grave"><s>&ldquo;You hear the antenna&rsquo;s oscillator itself.&rdquo;</s> <b>Cut.</b> At 200 kHz it is ten times above the limit of hearing. Only the difference of two such frequencies lands in the audible band.</p>
+   <p class="grave"><s>&ldquo;A few picofarads can&rsquo;t matter.&rdquo;</s> <b>Cut.</b> 1.5 pF on 253 pF moves a 200 kHz oscillator by about 590 Hz &mdash; a note above high C (523 Hz).</p>
+  </div>
+
+  <div class="win red"><span class="no">6</span><h2>THE TAMPER &mdash; assert the myth</h2>
+   <p>Press the myth: <b>&ldquo;the note you hear is the pitch oscillator itself.&rdquo;</b> The witness checks the oscillator&rsquo;s frequency against the 20 kHz limit of hearing &mdash; and the mixer&rsquo;s recovered beat against the note &mdash; and turns <b>red</b>.</p>
+   <div class="row" style="margin-top:6px"><button id="tamper">&#9888; assert &ldquo;you hear the oscillator&rdquo;</button><button id="restore">&#8635; restore</button></div>
+   <p class="small" id="tampernote">The claim is falsifiable on the circuit. The note is a difference, not an oscillator.</p>
+  </div>
+ </div>
+
+</div>
+
+<footer id="foot">THE THEREMIN &mdash; World IV &middot; SONIA, room <b>THE MACHINE</b>, in the refined <b>OCHO</b>. The centre is a real heterodyne model: LC oscillators at f = 1/(2&pi;&radic;(LC)) (checked), both ultrasonic; a hand-capacitance law C = k/d that is illustrative and labelled so; a mixer and moving-average low-pass simulated at 2 MHz whose zero crossings recover the difference frequency within 1%; a pitch field that rises monotonically as the hand nears and spans the audible range; and the small-signal rule &Delta;f &asymp; f&middot;&Delta;C/2C &mdash; all tamper-provable. Ties the-water-integrator, the-besm, the-setun. David Lee Wise (ROOT0) with AVAN.</footer>
+
+<script>
+"use strict";
+/* ===== THE THEREMIN — two LC oscillators, a mixer, a filter (no DOM above the UI marker) ===== */
+var L_H=2.5e-3;                 /* inductance, henry */
+var F_REF=200000;               /* fixed oscillator, Hz */
+var C0=1/(Math.pow(2*Math.PI*F_REF,2)*L_H);   /* the capacitance that tunes L to F_REF (about 253 pF) */
+var K_HAND=7.5e-14;             /* illustrative hand coupling: C_hand = K_HAND / d (farad, d in metres) */
+var HEAR=20000;                 /* upper limit of human hearing, Hz */
+
+function fLC(L,C){ return 1/(2*Math.PI*Math.sqrt(L*C)); }
+function cHand(d){ return K_HAND/d; }
+/* the variable oscillator: same L, C0 plus the hand */
+function fVar(d){ return fLC(L_H,C0+cHand(d)); }
+/* the note: the difference frequency */
+function beatOf(d){ return F_REF-fVar(d); }
+/* simulate mixer + low-pass at fs and recover the beat from zero crossings */
+function mixAndMeasure(f1,f2,T){
+ var fs=2e6, n=Math.floor(fs*T), w=Math.round(fs/f1*20), acc=0, i, prev=0, zc=0, first=-1, last=-1, y, cur;
+ var buf=new Float64Array(n), lp=new Float64Array(n);
+ for(i=0;i<n;i++){ var t=i/fs; buf[i]=Math.sin(2*Math.PI*f1*t)*Math.sin(2*Math.PI*f2*t); }
+ for(i=0;i<n;i++){ acc+=buf[i]; if(i>=w){ acc-=buf[i-w]; } lp[i]=acc/w; }
+ for(i=w+1;i<n;i++){ if((lp[i-1]<0)!==(lp[i]<0)){ zc++; if(first<0){ first=i; } last=i; } }
+ return { f:(zc-1)/2/((last-first)/fs), lp:lp, fs:fs, w:w };
+}
+
+/* ===== fail-loud self-check ===== */
+function selfcheck(){
+ var t=function(c,m){ if(!c){ throw new Error(m); } };
+ var i, d;
+ /* 0 — the LC formula: C0 tunes L to exactly F_REF */
+ t(Math.abs(fLC(L_H,C0)-F_REF)/F_REF<1e-9, "the LC formula must reproduce the reference frequency");
+ /* 1 — both oscillators are inaudible everywhere in the playing range */
+ for(d=0.02;d<=0.6001;d+=0.02){ t(fVar(d)>HEAR && F_REF>HEAR, "both oscillators must be ultrasonic"); }
+ /* 2 — the pitch field: beat rises monotonically as the hand nears, and stays in the audible band */
+ var prev=-1; for(d=0.6;d>=0.0199;d-=0.01){ var b=beatOf(d); t(b>prev, "the note must rise as the hand approaches"); t(b>=20 && b<=HEAR, "the note must be audible"); prev=b; }
+ /* 3 — the heterodyne: mixer + low-pass recovers the difference frequency within 1% */
+ var tests=[150,440,1000];
+ for(i=0;i<tests.length;i++){ var r=mixAndMeasure(F_REF,F_REF-tests[i],0.03); t(Math.abs(r.f-tests[i])/tests[i]<0.01, "the mixer must recover the beat frequency"); }
+ /* 4 — small-signal rule: delta f ~ f * delta C / (2 C) for a small hand capacitance */
+ var dC=cHand(0.4), approx=F_REF*dC/(2*C0), exactB=beatOf(0.4);
+ t(Math.abs(approx-exactB)/exactB<0.01, "the small-signal rule must match the exact beat");
+ return true;
+}
+
+/* ===== UI ===== */
+var $=function(id){ return document.getElementById(id); };
+var D=0.05, VOL=0.6, CLAIM_OSC=false;
+var ac=null, osc=null, gain=null, playing=false;
+
+function render(){
+ var b=beatOf(D), r=mixAndMeasure(F_REF,fVar(D),0.03);
+ $("hand").style.left=(6+((D-0.02)/(0.6-0.02))*($("pad").clientWidth-24))+"px"; $("hand").style.top=(100-VOL*80)+"%";
+ $("handLine").innerHTML="hand at <b>"+(D*100).toFixed(1)+" cm</b> &middot; adds <b>"+(cHand(D)*1e12).toFixed(3)+" pF</b> &middot; note <b style='color:var(--red)'>"+b.toFixed(1)+" Hz</b>";
+ /* scope: first 10 ms of the filtered mixer output */
+ var cv=$("scope"), g=cv.getContext("2d"), W=cv.width, H=cv.height, n=Math.floor(r.fs*0.01), i, step=Math.max(1,Math.floor(n/W));
+ g.fillStyle="#fbf6e6"; g.fillRect(0,0,W,H); g.strokeStyle="#cbb98d"; g.beginPath(); g.moveTo(0,H/2); g.lineTo(W,H/2); g.stroke();
+ g.strokeStyle="#c30019"; g.lineWidth=1.5; g.beginPath(); for(i=r.w;i<r.w+n;i+=step){ var x=(i-r.w)/n*W, y=H/2-r.lp[i]*H*0.85; if(i===r.w){ g.moveTo(x,y); } else { g.lineTo(x,y); } } g.stroke();
+ var err=Math.abs(r.f-b)/b;
+ $("verdict").textContent=b.toFixed(1)+" Hz"; $("verdict").className="verdict ok";
+ $("reason").textContent="the difference of "+(F_REF/1000).toFixed(1)+" kHz and "+(fVar(D)/1000).toFixed(3)+" kHz: two ultrasonic radios, one audible note.";
+ $("nums").innerHTML="formula beat <b>"+b.toFixed(2)+" Hz</b> &middot; recovered from the mixer <b>"+r.f.toFixed(2)+" Hz</b> (error "+(err*100).toFixed(2)+"%)";
+ var oscAudible=F_REF<HEAR, witnessOk=CLAIM_OSC?oscAudible:(err<0.01&&!oscAudible);
+ $("litbadge").innerHTML="<span class='badge "+(witnessOk?"pass":"failb")+"'>"+(CLAIM_OSC?"&#10007; CLAIM REFUTED &middot; the oscillator is ultrasonic":(witnessOk?"&#10003; LIT &middot; witness holds":"&#10007; witness broken"))+"</span>"
+  +"<div class='small' style='margin-top:6px'>"+(CLAIM_OSC?"asserted <b>you hear the oscillator</b>; it runs at "+(fVar(D)/1000).toFixed(1)+" kHz, above the "+(HEAR/1000)+" kHz limit, and the sound matches the <b>difference</b> ("+r.f.toFixed(1)+" Hz) &mdash; <b style='color:var(--wall)'>false</b>.":"oscillators ultrasonic <b style='color:var(--lit)'>&#10003;</b> &middot; mixer recovers the beat <b style='color:var(--lit)'>&#10003;</b>")+"</div>";
+ if(playing&&osc){ osc.frequency.setTargetAtTime(b,ac.currentTime,0.02); gain.gain.setTargetAtTime(VOL*0.25,ac.currentTime,0.03); }
+}
+function fieldTable(){
+ var h="<tr><th>hand distance</th><th>C<sub>hand</sub></th><th>f&#8322;</th><th>note</th></tr>", ds=[0.02,0.05,0.1,0.2,0.4,0.6], i;
+ for(i=0;i<ds.length;i++){ h+="<tr><td>"+(ds[i]*100)+" cm</td><td>"+(cHand(ds[i])*1e12).toFixed(3)+" pF</td><td>"+(fVar(ds[i])/1000).toFixed(3)+" kHz</td><td><b>"+beatOf(ds[i]).toFixed(1)+" Hz</b></td></tr>"; }
+ $("fieldTab").innerHTML=h;
+}
+function padMove(e){
+ var r=$("pad").getBoundingClientRect(), fx=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)), fy=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));
+ D=0.02+fx*(0.6-0.02); VOL=1-fy; clearTimeout(padMove.t); padMove.t=setTimeout(render,16);
+}
+function togglePlay(){
+ try{
+  if(!ac){ ac=new (window.AudioContext||window.webkitAudioContext)(); }
+  if(playing){ gain.gain.setTargetAtTime(0,ac.currentTime,0.05); var o=osc; setTimeout(function(){ try{ o.stop(); }catch(e){} },300); osc=null; playing=false; $("play").innerHTML="&#9654; play"; return; }
+  osc=ac.createOscillator(); gain=ac.createGain(); var shaper=ac.createWaveShaper(), curve=new Float32Array(256), i;
+  for(i=0;i<256;i++){ var x=i/128-1; curve[i]=Math.tanh(1.6*x); } shaper.curve=curve;
+  osc.type="sine"; osc.frequency.value=beatOf(D); gain.gain.value=0; osc.connect(shaper); shaper.connect(gain); gain.connect(ac.destination); osc.start();
+  playing=true; $("play").innerHTML="&#9632; stop"; render();
+ }catch(e){ $("handLine").textContent="this browser cannot play audio here: "+e.message; }
+}
+
+/* ===== boot ===== */
+try{
+ selfcheck();
+ fieldTable();
+ $("pad").addEventListener("pointermove",padMove);
+ $("pad").addEventListener("pointerdown",function(e){ padMove(e); if(!playing){ togglePlay(); } });
+ $("play").addEventListener("click",togglePlay);
+ $("tamper").addEventListener("click",function(){
+  CLAIM_OSC=true;
+  $("tampernote").innerHTML="<b style='color:var(--wall)'>Myth asserted.</b> &ldquo;The note is the oscillator.&rdquo; The oscillator runs ten times above hearing; what you hear is the difference the mixer makes. The claim is <b>false</b>.";
+  render();
+ });
+ $("restore").addEventListener("click",function(){
+  CLAIM_OSC=false;
+  $("tampernote").textContent="The claim is falsifiable on the circuit. The note is a difference, not an oscillator.";
+  render();
+ });
+ render();
+}catch(e){
+ var fb=$("failb"); fb.style.display="block"; fb.textContent="FAIL-LOUD — the THEREMIN heterodyne engine did not check out: "+e.message; throw e;
+}
+</script>
+</body></html>
