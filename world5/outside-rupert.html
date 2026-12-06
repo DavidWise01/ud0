@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE OUTSIDE RUPERT · RUPERT</title>
+<style>
+html,body{margin:0;background:#14182e;color:#f4f6ff;}
+body{font-family:Georgia,'Palatino Linotype',serif;}
+img.plate{display:block;width:min(680px,100%);max-height:62vh;object-fit:contain;margin:0 auto;background:#14182e;}
+a.back,a.line{position:absolute;top:12px;color:#f7f4ff;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;text-decoration:none;}
+a.back{left:14px;} a.line{right:14px;}
+main{max-width:42rem;margin:0 auto;padding:18px 18px 64px;}
+.kicker{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;color:#ff8b7a;margin:0 0 8px;}
+h1{font-weight:500;letter-spacing:.12em;font-size:22px;margin:0 0 12px;}
+.lead{font-size:17px;line-height:1.45;margin:0 0 16px;}
+.rebuke{display:block;text-decoration:none;color:#f4f6ff;border-left:3px solid #ff8b7a;padding:8px 12px;margin:8px 0;background:rgba(255,255,255,.04);}
+.rebuke b{display:block;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;color:#ffb0a4;font-weight:500;}
+.rebuke span{display:block;margin-top:4px;font-size:15px;line-height:1.4;}
+#wit{margin-top:16px;font:12px ui-monospace,Menlo,Consolas,monospace;color:#ff8b7a;}
+#failb{display:none;background:#3a1010;color:#fff;padding:18px;font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;}
+</style>
+</head>
+<body>
+<a class="back" href="index.html">WORLD V</a>
+<a class="line" href="the-toroidal-engine.html">THE RING</a>
+<img class="plate" id="plate" src="art/rupert/critic.jpg" alt="Folded linen and a red thread with one knot">
+<main>
+  <p class="kicker">OUTSIDE · NOT ONE OF THE 13</p>
+  <h1>THE OUTSIDE RUPERT</h1>
+  <p class="lead" id="lead">This thirteen is a shelf of pictures, not a census and not an engine and not a recipe. The glass head and the thin tail are the page's name for a Prince Rupert's drop. Nothing here was weighed, struck, or made. A search of the public account found no Rupert's drop note. The account's Jane toroid is a stipulated discrete model, and this ring is not that model. The Hephaestus engines were not rebuilt here. This picture does not run. This thirteen is not the thirteen symbols. I stand outside the ring.</p>
+  <a class="rebuke" data-slug="the-glass-head" href="the-glass-head.html"><b>THE GLASS HEAD</b><span>Nine and two are the page's numbers. The bubbles in the head were not counted, and the head was not weighed.</span></a>
+<a class="rebuke" data-slug="the-thin-tail" href="the-thin-tail.html"><b>THE THIN TAIL</b><span>Eight, three, and one are the page's widths. The taper in the picture was not measured.</span></a>
+<a class="rebuke" data-slug="the-tight-skin" href="the-tight-skin.html"><b>THE TIGHT SKIN</b><span>Five and two are the page's names for skin and inside. A bright rim is not a stress test.</span></a>
+<a class="rebuke" data-slug="the-pulled-core" href="the-pulled-core.html"><b>THE PULLED CORE</b><span>Pull and hold are the same number on this page. The line of light is not a map of the glass.</span></a>
+<a class="rebuke" data-slug="the-clear-bowl" href="the-clear-bowl.html"><b>THE CLEAR BOWL</b><span>Inside the bowl is kept and outside is refused. The bowl is not a way to make the drop.</span></a>
+<a class="rebuke" data-slug="the-resting-hammer" href="the-resting-hammer.html"><b>THE RESTING HAMMER</b><span>Three taps and the head stays one. The hammer lies apart, and the picture was not struck.</span></a>
+<a class="rebuke" data-slug="the-toroidal-engine" href="the-toroidal-engine.html"><b>THE TOROIDAL ENGINE</b><span>A nearer step is kept and a farther step is dropped. Calling the ring an engine does not make it run.</span></a>
+<a class="rebuke" data-slug="the-head-holds" href="the-head-holds.html"><b>THE HEAD HOLDS</b><span>A closer head is still a picture. Calling it held does not test the glass.</span></a>
+<a class="rebuke" data-slug="the-tail-tip" href="the-tail-tip.html"><b>THE TAIL TIP</b><span>Refusing a touch is a rule of this page. The tip in the picture is whole.</span></a>
+<a class="rebuke" data-slug="the-glass-dust" href="the-glass-dust.html"><b>THE GLASS DUST</b><span>Five grain names are the page's list. The grains were not counted, and no method is given.</span></a>
+<a class="rebuke" data-slug="the-closed-ring" href="the-closed-ring.html"><b>THE CLOSED RING</b><span>An empty list of beads is not a broken ring. The glass ring in the picture is whole.</span></a>
+<a class="rebuke" data-slug="the-two-turns" href="the-two-turns.html"><b>THE TWO TURNS</b><span>Three and negative three meeting is the page. The two beads were not spaced with a ruler.</span></a>
+<a class="rebuke" data-slug="the-unfinished-ring" href="the-unfinished-ring.html"><b>THE UNFINISHED RING</b><span>Five drawn steps and a refused sixth are a prefix. They do not make the ring run.</span></a>
+  <div id="wit"></div>
+</main>
+<div id="failb">THIS PAGE FAILED ITS OWN CHECK.</div>
+<script>
+"use strict";
+var WIT = "LIT · 6 + 1 + 6 = 13 · critic outside";
+var thirteen = ["the-glass-head","the-thin-tail","the-tight-skin","the-pulled-core","the-clear-bowl","the-resting-hammer","the-toroidal-engine","the-head-holds","the-tail-tip","the-glass-dust","the-closed-ring","the-two-turns","the-unfinished-ring"];
+function fail(msg){
+  var box = document.getElementById("failb");
+  box.style.display = "block";
+  box.textContent = "THIS PAGE FAILED ITS OWN CHECK. " + msg;
+  throw new Error(msg);
+}
+try {
+  if (thirteen.length !== 13) fail("count");
+  if (thirteen.indexOf("outside-rupert") !== -1) fail("inside");
+  if (thirteen[6] !== "the-toroidal-engine") fail("focus");
+  var lead = document.getElementById("lead").textContent;
+  ["not a census", "not an engine", "not a recipe", "stipulated discrete model", "not the thirteen symbols"].forEach(function (w) {
+    if (lead.indexOf(w) === -1) fail(w);
+  });
+  if (document.getElementById("plate").getAttribute("src") !== "art/rupert/critic.jpg") fail("plate");
+  for (var i = 0; i < thirteen.length; i++) {
+    var node = document.querySelector('.rebuke[data-slug="' + thirteen[i] + '"]');
+    if (!node || node.textContent.replace(/\s/g, "").length < 40) fail("rebuke " + thirteen[i]);
+  }
+  if (document.querySelectorAll(".rebuke").length !== 13) fail("rebukes");
+  document.getElementById("wit").textContent = WIT;
+} catch (err) {
+  if (document.getElementById("failb").style.display !== "block") fail(err && err.message ? err.message : "check");
+}
+</script>
+</body>
+</html>

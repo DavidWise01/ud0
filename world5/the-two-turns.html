@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE TWO TURNS · RUPERT</title>
+<style>
+html,body{margin:0;height:100%;background:#141c38;overflow:hidden;}
+img.plate{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#141c38;}
+a.hit{position:fixed;top:0;height:100%;width:22%;z-index:2;display:block;}
+#prev{left:0;} #next{right:0;}
+a.back,a.critic{position:fixed;z-index:4;top:12px;color:#f7f4ff;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;text-decoration:none;text-shadow:0 1px 6px #000;}
+a.back{left:14px;} a.critic{right:14px;}
+#wit{margin-top:10px;font:12px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;color:#ffd24a;}
+#failb{display:none;position:fixed;inset:0;z-index:9;background:#3a1010;color:#fff;padding:18vh 8vw;font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;}
+.story{position:fixed;z-index:3;left:50%;bottom:0;transform:translateX(-50%);width:min(40rem,100%);text-align:center;color:#f7f4ff;pointer-events:none;padding:56px 7vw 22px;background:linear-gradient(to top,rgba(10,8,16,.9),rgba(10,8,16,0));} .kicker{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;color:#ffd24a;margin:0 0 8px;} .story p{margin:0;font:17px/1.45 Georgia, 'Palatino Linotype', serif;}</style>
+</head>
+<body>
+<img class="plate" id="plate" src="art/rupert/turns.jpg" alt="Two glass beads on a gold thread inside a glass ring">
+<a class="hit" id="prev" href="the-closed-ring.html" aria-label="Previous"></a>
+<a class="hit" id="next" href="the-unfinished-ring.html" aria-label="Next"></a>
+<a class="back" href="index.html">WORLD V</a>
+<a class="critic" id="critic" href="outside-rupert.html">THE CRITIC</a>
+<div class="story">
+  <div class="kicker">RIGHT · 12 / 13 · THE TWO TURNS</div>
+  <p>Two beads on the thread, one higher and one lower. On this page 3 and −3 meet at 0. The spacing was not measured.</p>
+  <div id="wit"></div>
+</div>
+<div id="failb">THIS PAGE FAILED ITS OWN CHECK.</div>
+<script>
+"use strict";
+var WIT = "LIT · 3 and -3 meet";
+function $(id){return document.getElementById(id);}
+function fail(msg){
+  var box = $("failb");
+  box.style.display = "block";
+  box.textContent = "THIS PAGE FAILED ITS OWN CHECK. " + msg;
+  throw new Error(msg);
+}
+function prove(){
+      var up = 3, down = -3;
+      if (up + down !== 0) throw new Error("turns");
+      return "LIT · 3 and -3 meet";
+    }
+try {
+  var got = prove();
+  if (got !== WIT) fail("witness");
+  if ($("critic").getAttribute("href") !== "outside-rupert.html") fail("critic");
+  if ($("plate").getAttribute("src") !== "art/rupert/turns.jpg") fail("plate");
+  $("wit").textContent = got;
+} catch (err) {
+  if ($("failb").style.display !== "block") fail(err && err.message ? err.message : "check");
+}
+document.addEventListener("keydown", function (ev) {
+  if (ev.key === "ArrowRight") location.href = "the-unfinished-ring.html";
+  if (ev.key === "ArrowLeft") location.href = "the-closed-ring.html";
+});
+</script>
+</body>
+</html>

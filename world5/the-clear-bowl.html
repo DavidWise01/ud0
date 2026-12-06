@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE CLEAR BOWL · RUPERT</title>
+<style>
+html,body{margin:0;height:100%;background:#121a33;overflow:hidden;}
+img.plate{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#121a33;}
+a.hit{position:fixed;top:0;height:100%;width:22%;z-index:2;display:block;}
+#prev{left:0;} #next{right:0;}
+a.back,a.critic{position:fixed;z-index:4;top:12px;color:#f7f4ff;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;text-decoration:none;text-shadow:0 1px 6px #000;}
+a.back{left:14px;} a.critic{right:14px;}
+#wit{margin-top:10px;font:12px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;color:#9fd4ff;}
+#failb{display:none;position:fixed;inset:0;z-index:9;background:#3a1010;color:#fff;padding:18vh 8vw;font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;}
+.story{position:fixed;z-index:3;left:0;right:0;bottom:0;padding:7vh 8vw 4vh;color:#f6f3ea;pointer-events:none;background:linear-gradient(to top,rgba(8,12,16,.88),rgba(8,12,16,0));} .kicker{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;color:#9fd4ff;margin:0 0 8px;} .story p{margin:0;max-width:38rem;font:18px/1.45 Georgia, 'Palatino Linotype', serif;}</style>
+</head>
+<body>
+<img class="plate" id="plate" src="art/rupert/bowl.jpg" alt="A glass drop resting in a clear bowl">
+<a class="hit" id="prev" href="the-pulled-core.html" aria-label="Previous"></a>
+<a class="hit" id="next" href="the-resting-hammer.html" aria-label="Next"></a>
+<a class="back" href="index.html">WORLD V</a>
+<a class="critic" id="critic" href="outside-rupert.html">THE CRITIC</a>
+<div class="story">
+  <div class="kicker">LEFT · 5 / 13 · THE CLEAR BOWL</div>
+  <p>The drop rests in a clear bowl. A mark inside the bowl is kept. A mark outside is refused. The bowl is not a method.</p>
+  <div id="wit"></div>
+</div>
+<div id="failb">THIS PAGE FAILED ITS OWN CHECK.</div>
+<script>
+"use strict";
+var WIT = "LIT · in the bowl kept · out refused";
+function $(id){return document.getElementById(id);}
+function fail(msg){
+  var box = $("failb");
+  box.style.display = "block";
+  box.textContent = "THIS PAGE FAILED ITS OWN CHECK. " + msg;
+  throw new Error(msg);
+}
+function prove(){
+      function inside(x, y) { return x * x + y * y < 4; }
+      if (!inside(1, 1) || inside(3, 0)) throw new Error("bowl");
+      return "LIT · in the bowl kept · out refused";
+    }
+try {
+  var got = prove();
+  if (got !== WIT) fail("witness");
+  if ($("critic").getAttribute("href") !== "outside-rupert.html") fail("critic");
+  if ($("plate").getAttribute("src") !== "art/rupert/bowl.jpg") fail("plate");
+  $("wit").textContent = got;
+} catch (err) {
+  if ($("failb").style.display !== "block") fail(err && err.message ? err.message : "check");
+}
+document.addEventListener("keydown", function (ev) {
+  if (ev.key === "ArrowRight") location.href = "the-resting-hammer.html";
+  if (ev.key === "ArrowLeft") location.href = "the-pulled-core.html";
+});
+</script>
+</body>
+</html>
