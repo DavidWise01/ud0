@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE THREE THAT COMPLETE · MINUS ZERO PLUS</title>
+<style>
+html,body{margin:0;height:100%;background:#141310;overflow:hidden;}
+img.plate{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#141310;}
+a.hit{position:fixed;top:0;height:100%;width:22%;z-index:2;display:block;}
+#prev{left:0;} #next{right:0;}
+a.back,a.critic{position:fixed;z-index:4;top:12px;color:#f7f4ff;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;text-decoration:none;text-shadow:0 1px 6px #000;}
+a.back{left:14px;} a.critic{right:14px;}
+#failb{display:none;position:fixed;inset:0;z-index:9;background:#3a1010;color:#fff;padding:18vh 8vw;font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;}
+#wit{margin-top:10px;font:12px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;color:#5c5346;}
+.story{position:fixed;z-index:3;left:4vw;bottom:4vh;max-width:min(26rem,92vw);padding:16px;background:rgba(255,250,242,.92);color:#1a2430;pointer-events:none;border-left:4px solid #c8b898;} .kicker{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;color:#5c5346;margin:0 0 8px;} .story p{margin:0;font:16px/1.45 Georgia, 'Palatino Linotype', serif;}
+</style>
+</head>
+<body>
+<img class="plate" id="plate" src="art/union/source.jpg" alt="Two brass plates, a pale strip of cloth in the gap, and a bone-and-silver shell in front">
+<a class="hit" id="prev" href="the-seams.html" aria-label="Previous"></a>
+<a class="hit" id="next" href="the-interval.html" aria-label="Next"></a>
+<a class="back" href="index.html">WORLD V</a>
+<a class="critic" id="critic" href="outside-union.html">THE CRITIC</a>
+<div class="story">
+  <div class="kicker">FOCUS · 7 / 13 · THE THREE THAT COMPLETE</div>
+  <p>One picture holds two brass plates, a pale milk-white strip of cloth in the gap, and one bone-and-silver shell in front. The three are kept as one. A fourth mark is refused. The SET line was not drawn. The pale middle is a picture. A common cited figure for the sky's cold is about two and three quarters. This page did not measure it. The account's zero is a referent state and was not run. No force was measured. The signed-shell file was not run.</p>
+  <div id="wit"></div>
+</div>
+<div id="failb">THIS PAGE FAILED ITS OWN CHECK.</div>
+<script>
+"use strict";
+var WIT = "LIT · the three kept as one";
+function $(id){return document.getElementById(id);}
+function fail(msg){
+  var box = $("failb");
+  box.style.display = "block";
+  box.textContent = "THIS PAGE FAILED ITS OWN CHECK. " + msg;
+  throw new Error(msg);
+}
+function prove(){
+      var marks = [-1, 0, 1];
+      if (marks.length !== 3) throw new Error("three");
+      if (marks[0] !== -1 || marks[1] !== 0 || marks[2] !== 1) throw new Error("marks");
+      if (marks.indexOf(2) !== -1) throw new Error("refused");
+      return "LIT · the three kept as one";
+    }
+try {
+  var got = prove();
+  if (got !== WIT) fail("witness");
+  if ($("critic").getAttribute("href") !== "outside-union.html") fail("critic");
+  if ($("plate").getAttribute("src") !== "art/union/source.jpg") fail("plate");
+  $("wit").textContent = got;
+} catch (err) {
+  if ($("failb").style.display !== "block") fail(err && err.message ? err.message : "check");
+}
+document.addEventListener("keydown", function (ev) {
+  if (ev.key === "ArrowRight") location.href = "the-interval.html";
+  if (ev.key === "ArrowLeft") location.href = "the-seams.html";
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE OUTSIDE UNION · MINUS ZERO PLUS</title>
+<style>
+html,body{margin:0;background:#161410;color:#f4f6ff;}
+body{font-family:Georgia,'Palatino Linotype',serif;}
+img.plate{display:block;width:min(680px,100%);max-height:62vh;object-fit:contain;margin:0 auto;background:#161410;}
+a.back,a.line{position:absolute;top:12px;color:#f7f4ff;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;text-decoration:none;}
+a.back{left:14px;} a.line{right:14px;}
+main{max-width:42rem;margin:0 auto;padding:18px 18px 64px;}
+.kicker{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;color:#ff8b7a;margin:0 0 8px;}
+h1{font-weight:500;letter-spacing:.12em;font-size:22px;margin:0 0 12px;}
+.lead{font-size:17px;line-height:1.45;margin:0 0 16px;}
+.rebuke{display:block;text-decoration:none;color:#f4f6ff;border-left:3px solid #ff8b7a;padding:8px 12px;margin:8px 0;background:rgba(255,255,255,.04);}
+.rebuke b{display:block;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;color:#ffb0a4;font-weight:500;}
+.rebuke span{display:block;margin-top:4px;font-size:15px;line-height:1.4;}
+#wit{margin-top:16px;font:12px ui-monospace,Menlo,Consolas,monospace;color:#ff8b7a;}
+#failb{display:none;background:#3a1010;color:#fff;padding:18px;font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;}
+</style>
+</head>
+<body>
+<a class="back" href="index.html">WORLD V</a>
+<a class="line" href="the-three-that-complete.html">THE ONE</a>
+<img class="plate" id="plate" src="art/union/critic.jpg" alt="Empty charcoal linen, with no plate and no shell">
+<main>
+  <p class="kicker">OUTSIDE · NOT ONE OF THE 13</p>
+  <h1>THE OUTSIDE UNION</h1>
+  <p class="lead" id="lead">This thirteen is a shelf of pictures from the DavidWise01 name index, not a measurement. Casimir on these pages is a user-defined pairing, not the Casimir effect. The pale field is a picture of cloth. A common cited figure for the sky's cold is about two and three quarters. This page did not measure that figure. The pale field is not the account's referent zero. Kelvin on these pages is not absolute thermodynamic temperature. The signed-shell file forbids inferring physical 0 K. The file was not run. No runtime from that file is on this page. This thirteen is not the thirteen symbols. I stand outside the ring and do not join it.</p>
+  <a class="rebuke" data-slug="the-dark-between" href="the-dark-between.html"><b>THE DARK BETWEEN</b><span>Two brass plates stand on the linen and the gap between them is the same dark cloth. The shell is not in this picture.</span></a>
+  <a class="rebuke" data-slug="the-dark-glass" href="the-dark-glass.html"><b>THE DARK GLASS</b><span>One dark plate face fills the frame. The rest of the still life stays out of the picture.</span></a>
+  <a class="rebuke" data-slug="the-gap-live" href="the-gap-live.html"><b>THE GAP, LIVE</b><span>The plates stand far apart and the wide middle is empty cloth. The band page was not run.</span></a>
+  <a class="rebuke" data-slug="the-weak-field" href="the-weak-field.html"><b>THE WEAK FIELD</b><span>The plates are small and far apart on a wide dark cloth. The early note was faint and was not rebuilt.</span></a>
+  <a class="rebuke" data-slug="the-echo" href="the-echo.html"><b>THE ECHO</b><span>One plate stands, and a softer image of the plates lies on the cloth. The echo page was not rebuilt.</span></a>
+  <a class="rebuke" data-slug="the-seams" href="the-seams.html"><b>THE SEAMS</b><span>Charcoal linen meets the foot of one brass plate. The stack note was not rebuilt.</span></a>
+  <a class="rebuke" data-slug="the-three-that-complete" href="the-three-that-complete.html"><b>THE THREE THAT COMPLETE</b><span>The plates, the pale strip, and the shell are kept as one picture. A fourth mark is refused. No force was measured, and the file was not run.</span></a>
+  <a class="rebuke" data-slug="the-interval" href="the-interval.html"><b>THE INTERVAL</b><span>A wide cloth lies between one plate and the shell, with a thin pale band in that middle. The music page was not rebuilt.</span></a>
+  <a class="rebuke" data-slug="the-flow-field" href="the-flow-field.html"><b>THE FLOW FIELD</b><span>The bone shell sits alone in a pale wash. The plates are gone. The flow page was not rebuilt.</span></a>
+  <a class="rebuke" data-slug="the-receptive-field" href="the-receptive-field.html"><b>THE RECEPTIVE FIELD</b><span>Pale light lies on the silver lip of the shell. The plates are out of this picture. The receptive page was not rebuilt.</span></a>
+  <a class="rebuke" data-slug="the-cosmic-web" href="the-cosmic-web.html"><b>THE COSMIC WEB</b><span>An even pale field of cloth, with no plate and no shell. This page did not measure the sky, and the web was not rebuilt.</span></a>
+  <a class="rebuke" data-slug="three-body-void" href="three-body-void.html"><b>THREE-BODY VOID</b><span>The plates and the shell sit small at the edges and the middle stays empty. The mesh was not run.</span></a>
+  <a class="rebuke" data-slug="four-into-the-zero" href="four-into-the-zero.html"><b>FOUR INTO THE ZERO</b><span>A faint pale pool and nothing else on the cloth. A fourth mark is refused, and this picture does not add one.</span></a>
+  <div id="wit"></div>
+</main>
+<div id="failb">THIS PAGE FAILED ITS OWN CHECK.</div>
+<script>
+"use strict";
+var WIT = "LIT · 6 + 1 + 6 = 13 · critic outside";
+var thirteen = ["the-dark-between","the-dark-glass","the-gap-live","the-weak-field","the-echo","the-seams","the-three-that-complete","the-interval","the-flow-field","the-receptive-field","the-cosmic-web","three-body-void","four-into-the-zero"];
+function fail(msg){
+  var box = document.getElementById("failb");
+  box.style.display = "block";
+  box.textContent = "THIS PAGE FAILED ITS OWN CHECK. " + msg;
+  throw new Error(msg);
+}
+try {
+  if (thirteen.length !== 13) fail("count");
+  if (thirteen.indexOf("outside-union") !== -1) fail("inside");
+  if (thirteen[6] !== "the-three-that-complete") fail("focus");
+  var lead = document.getElementById("lead").textContent;
+  ["not a measurement", "user-defined", "not the Casimir effect", "about two and three quarters", "did not measure", "referent", "not absolute thermodynamic temperature", "physical 0 K", "not the thirteen symbols", "was not run", "No runtime"].forEach(function (w) {
+    if (lead.indexOf(w) === -1) fail(w);
+  });
+  if (document.getElementById("plate").getAttribute("src") !== "art/union/critic.jpg") fail("plate");
+  var left = 0, right = 0;
+  for (var i = 0; i < thirteen.length; i++) {
+    if (i < 6) left++;
+    else if (i > 6) right++;
+    var node = document.querySelector('.rebuke[data-slug="' + thirteen[i] + '"]');
+    if (!node || node.textContent.replace(/\s/g, "").length < 40) fail("rebuke " + thirteen[i]);
+  }
+  if (left !== 6 || right !== 6) fail("wings");
+  if (document.querySelectorAll(".rebuke").length !== 13) fail("rebukes");
+  document.getElementById("wit").textContent = WIT;
+} catch (err) {
+  if (document.getElementById("failb").style.display !== "block") fail(err && err.message ? err.message : "check");
+}
+</script>
+</body>
+</html>
