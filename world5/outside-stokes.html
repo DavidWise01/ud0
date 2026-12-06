@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE OUTSIDE STOKES · NAVIER STOKES</title>
+<style>
+html,body{margin:0;background:#10281f;color:#f4fff8;}
+body{font-family:Georgia,'Palatino Linotype',serif;}
+img.plate{display:block;width:min(680px,100%);max-height:62vh;object-fit:contain;margin:0 auto;background:#10281f;}
+a.back,a.glass{position:absolute;top:12px;color:#f7f4ff;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;text-decoration:none;}
+a.back{left:14px;} a.glass{right:14px;}
+main{max-width:42rem;margin:0 auto;padding:18px 18px 64px;}
+.kicker{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;color:#ff8b7a;margin:0 0 8px;}
+h1{font-weight:500;letter-spacing:.12em;font-size:22px;margin:0 0 12px;}
+.lead{font-size:17px;line-height:1.45;margin:0 0 16px;}
+.rebuke{display:block;text-decoration:none;color:#f4fff8;border-left:3px solid #ff8b7a;padding:8px 12px;margin:8px 0;background:rgba(255,255,255,.04);}
+.rebuke b{display:block;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;color:#ffb0a4;font-weight:500;}
+.rebuke span{display:block;margin-top:4px;font-size:15px;line-height:1.4;}
+#wit{margin-top:16px;font:12px ui-monospace,Menlo,Consolas,monospace;color:#ff8b7a;}
+#failb{display:none;background:#3a1010;color:#fff;padding:18px;font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;}
+</style>
+</head>
+<body>
+<a class="back" href="index.html">WORLD V</a>
+<a class="glass" href="the-water-ring.html">THE RING</a>
+<img class="plate" id="plate" src="art/stokes/critic.jpg" alt="An empty brass balance and a red thread on green cloth">
+<main>
+  <p class="kicker">OUTSIDE · NOT ONE OF THE 13</p>
+  <h1>THE OUTSIDE STOKES</h1>
+  <p class="lead" id="lead">This thirteen is a shelf of pictures, not a census and not a solution. The terms are the page's toys. Nothing here was measured in a fluid. Four reports stay separate: a public report of a formally checked result, an attributed allegation about priority, an attributed denial, and a hash that is not established. This thirteen is not the thirteen symbols. I stand outside the ring.</p>
+  <a class="rebuke" data-slug="the-time-change" href="the-time-change.html"><b>THE TIME CHANGE</b><span>Earlier and later are a toy on a page. The streak was not timed, and a difference of three is not a fluid.</span></a>
+<a class="rebuke" data-slug="the-carried-speed" href="the-carried-speed.html"><b>THE CARRIED SPEED</b><span>The ribbon rides in a trough. Landing at three is the page's addition, not a path measured in water.</span></a>
+<a class="rebuke" data-slug="the-pressure-slope" href="the-pressure-slope.html"><b>THE PRESSURE SLOPE</b><span>Amber higher than pale is a picture. Nine and four were never read off a gauge.</span></a>
+<a class="rebuke" data-slug="the-thick-smear" href="the-thick-smear.html"><b>THE THICK SMEAR</b><span>Blue meeting gold is a smear. The middle four is an average the page chose.</span></a>
+<a class="rebuke" data-slug="the-outside-shove" href="the-outside-shove.html"><b>THE OUTSIDE SHOVE</b><span>The beam bends the sheet. The push of three is not a force taken from the room.</span></a>
+<a class="rebuke" data-slug="the-quiet-room" href="the-quiet-room.html"><b>THE QUIET ROOM</b><span>In and out match on the page, so the level stays. The five is not a flow rate.</span></a>
+<a class="rebuke" data-slug="the-water-ring" href="the-water-ring.html"><b>THE WATER RING</b><span>The ring is the focus, a torroid in a picture. Nearer and farther are a walk on eight marks. They are not a solution of the equation.</span></a>
+<a class="rebuke" data-slug="the-smooth-sheets" href="the-smooth-sheets.html"><b>THE SMOOTH SHEETS</b><span>Even layers are not a counted stack. Three equal speeds are the page, and shear zero is their difference.</span></a>
+<a class="rebuke" data-slug="the-one-vortex" href="the-one-vortex.html"><b>THE ONE VORTEX</b><span>One spiral and a gold center. Four quarter-turns return the page to its facing. The cup was not clocked.</span></a>
+<a class="rebuke" data-slug="the-parting" href="the-parting.html"><b>THE PARTING</b><span>The water goes around the stone. Four and two summing to six is the page. The rings near the stone are not that split.</span></a>
+<a class="rebuke" data-slug="the-return" href="the-return.html"><b>THE RETURN</b><span>The side view is the same thread. Coming back to the first mark is a walk of the page's list.</span></a>
+<a class="rebuke" data-slug="the-still-bowl" href="the-still-bowl.html"><b>THE STILL BOWL</b><span>Quiet is not a measured zero. The page sets speed and change to zero, and a faint mark is left uncounted.</span></a>
+<a class="rebuke" data-slug="the-open-edge" href="the-open-edge.html"><b>THE OPEN EDGE</b><span>Five drawn steps are a prefix. Refusing a sixth is not a prize, and it is not a proof that the water breaks.</span></a>
+  <div id="wit"></div>
+</main>
+<div id="failb">THIS PAGE FAILED ITS OWN CHECK.</div>
+<script>
+"use strict";
+var WIT = "LIT · 6 + 1 + 6 = 13 · critic outside";
+var thirteen = ["the-time-change","the-carried-speed","the-pressure-slope","the-thick-smear","the-outside-shove","the-quiet-room","the-water-ring","the-smooth-sheets","the-one-vortex","the-parting","the-return","the-still-bowl","the-open-edge"];
+function fail(msg){
+  var box = document.getElementById("failb");
+  box.style.display = "block";
+  box.textContent = "THIS PAGE FAILED ITS OWN CHECK. " + msg;
+  throw new Error(msg);
+}
+try {
+  if (thirteen.length !== 13) fail("count");
+  if (thirteen.indexOf("outside-stokes") !== -1) fail("inside");
+  if (thirteen[6] !== "the-water-ring") fail("focus");
+  var lead = document.getElementById("lead").textContent;
+  ["public report", "attributed allegation", "attributed denial", "not established", "not a census", "not a solution"].forEach(function (w) {
+    if (lead.indexOf(w) === -1) fail(w);
+  });
+  if (document.getElementById("plate").getAttribute("src") !== "art/stokes/critic.jpg") fail("plate");
+  for (var i = 0; i < thirteen.length; i++) {
+    var node = document.querySelector('.rebuke[data-slug="' + thirteen[i] + '"]');
+    if (!node || node.textContent.replace(/\s/g, "").length < 40) fail("rebuke " + thirteen[i]);
+  }
+  if (document.querySelectorAll(".rebuke").length !== 13) fail("rebukes");
+  document.getElementById("wit").textContent = WIT;
+} catch (err) {
+  if (document.getElementById("failb").style.display !== "block") fail(err && err.message ? err.message : "check");
+}
+</script>
+</body>
+</html>

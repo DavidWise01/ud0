@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE CARRIED SPEED · NAVIER STOKES</title>
+<style>
+html,body{margin:0;height:100%;background:#e7e4dc;overflow:hidden;}
+img.plate{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#e7e4dc;}
+a.hit{position:fixed;top:0;height:100%;width:22%;z-index:2;display:block;}
+#prev{left:0;} #next{right:0;}
+a.back,a.critic{position:fixed;z-index:4;top:12px;color:#1c2430;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;text-decoration:none;text-shadow:0 1px 6px #000;}
+a.back{left:14px;} a.critic{right:14px;}
+#wit{margin-top:10px;font:12px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;color:#8a5a00;}
+#failb{display:none;position:fixed;inset:0;z-index:9;background:#3a1010;color:#fff;padding:18vh 8vw;font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;}
+.story{position:fixed;z-index:3;left:4vw;bottom:6vh;max-width:22rem;padding:16px;background:rgba(255,250,242,.92);color:#1c2430;pointer-events:none;} .kicker{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;color:#8a5a00;margin:0 0 8px;} .story p{margin:0;font:16px/1.45 'Palatino Linotype', Georgia, serif;} @media (max-width:700px){.story{left:0;right:0;max-width:none;bottom:0;}}</style>
+</head>
+<body>
+<img class="plate" id="plate" src="art/stokes/carried.jpg" alt="A gold ribbon lying in pale blue water in a glass trough">
+<a class="hit" id="prev" href="the-time-change.html" aria-label="Previous"></a>
+<a class="hit" id="next" href="the-pressure-slope.html" aria-label="Next"></a>
+<a class="back" href="index.html">WORLD V</a>
+<a class="critic" id="critic" href="outside-stokes.html">THE CRITIC</a>
+<div class="story">
+  <div class="kicker">LEFT · 2 / 13 · THE CARRIED SPEED</div>
+  <p>The ribbon rides the water and bends where it bends. A mark at 1, moved by a step of 2, lands at 3. That landing is the page. The trough was not measured.</p>
+  <div id="wit"></div>
+</div>
+<div id="failb">THIS PAGE FAILED ITS OWN CHECK.</div>
+<script>
+"use strict";
+var WIT = "LIT · carried to 3";
+function $(id){return document.getElementById(id);}
+function fail(msg){
+  var box = $("failb");
+  box.style.display = "block";
+  box.textContent = "THIS PAGE FAILED ITS OWN CHECK. " + msg;
+  throw new Error(msg);
+}
+function prove(){
+    var mark = 1, step = 2, land = mark + step;
+    if (land !== 3) throw new Error("land");
+    return "LIT · carried to 3";
+  }
+try {
+  var got = prove();
+  if (got !== WIT) fail("witness");
+  if ($("critic").getAttribute("href") !== "outside-stokes.html") fail("critic");
+  if ($("plate").getAttribute("src") !== "art/stokes/carried.jpg") fail("plate");
+  $("wit").textContent = got;
+} catch (err) {
+  if ($("failb").style.display !== "block") fail(err && err.message ? err.message : "check");
+}
+document.addEventListener("keydown", function (ev) {
+  if (ev.key === "ArrowRight") location.href = "the-pressure-slope.html";
+  if (ev.key === "ArrowLeft") location.href = "the-time-change.html";
+});
+</script>
+</body>
+</html>
