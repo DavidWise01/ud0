@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE GLASS RIBBON · THE FIRST THIRTEEN</title>
+<style>
+
+html,body{margin:0;height:100%;background:#163018;overflow:hidden;}
+img.plate{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#163018;}
+a.hit{position:fixed;top:0;height:100%;width:22%;z-index:2;display:block;}
+#prev{left:0;} #next{right:0;}
+a.back,a.critic{position:fixed;z-index:4;top:12px;color:#f7f4ff;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;text-decoration:none;text-shadow:0 1px 6px #000;}
+a.back{left:14px;} a.critic{right:14px;}
+.fail{display:none;position:fixed;z-index:5;left:12px;right:12px;top:36px;background:#ff6b8a;color:#1b0730;padding:10px 12px;font:700 14px ui-monospace,Menlo,Consolas,monospace;}
+.wit{margin:10px 0 0;font:12px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;color:#b6f2a0;}
+.story{position:fixed;z-index:3;left:0;right:0;bottom:0;padding:36px 7vw 20px;background:linear-gradient(to top,rgba(16,12,8,.94),rgba(16,12,8,0));color:#f4fff0;pointer-events:none;} .kicker{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;color:#b6f2a0;margin:0 0 8px;} .story p{margin:0 auto;max-width:40rem;font:16px/1.5 ui-monospace, Menlo, Consolas, monospace;}
+</style>
+</head>
+<body>
+<div class="fail" id="failb"></div>
+<a class="back" href="./">WORLD V</a>
+<a class="critic" id="critic" href="outside-critic.html">THE CRITIC</a>
+<img class="plate" id="plate" src="art/thirteen/ribbon.jpg" alt="Five joined glass cells on a wet leaf">
+<a class="hit" id="prev" href="wedge-valve.html" aria-label="previous page"></a>
+<a class="hit" id="next" href="round-valve.html" aria-label="next page"></a>
+<div class="story">
+  <div class="kicker">LEFT · 5 / 13 · THE GLASS RIBBON</div>
+  <p>Five rooms, joined, on a wet leaf. Fragilaria is the label, not a sample. The page counts five because that is the list. It did not collect them.</p>
+  <p class="wit" id="wit"></p>
+</div>
+<script>
+"use strict";
+(function(){
+  function $(id){return document.getElementById(id);}
+  try{
+    var STEP=5;
+    var TOTAL=13;
+    var PLATE="art/thirteen/ribbon.jpg";
+    var PREV="wedge-valve.html";
+    var NEXT="round-valve.html";
+    if(TOTAL!==13||STEP<1||STEP>13)throw new Error("step");
+    if(PLATE.indexOf("art/thirteen/")!==0)throw new Error("plate");
+    if($("plate").getAttribute("src")!==PLATE)throw new Error("src");
+    if($("prev").getAttribute("href")!==PREV)throw new Error("prev");
+    if($("next").getAttribute("href")!==NEXT)throw new Error("next");
+    if($("critic").getAttribute("href")!=="outside-critic.html")throw new Error("critic");
+    var kick=document.querySelector(".kicker").textContent;
+    if(kick.indexOf(STEP+" / 13")<0)throw new Error("kicker");
+    function prove(){
+    var rooms = ["a","b","c","d","e"];
+    if (rooms.length !== 5) throw new Error("five");
+    return "LIT · 5 rooms";
+  }
+    var line=prove();
+    if(line!=="LIT · 5 rooms")throw new Error("witness");
+    $("wit").textContent=line;
+    window.addEventListener("keydown",function(e){
+      if(e.key==="ArrowRight")location.href=NEXT;
+      else if(e.key==="ArrowLeft")location.href=PREV;
+    });
+  }catch(e){
+    var fb=$("failb");
+    if(fb){fb.style.display="block";fb.textContent="FAIL-LOUD — "+(e&&e.message?e.message:e);}
+    throw e;
+  }
+})();
+</script>
+</body>
+</html>

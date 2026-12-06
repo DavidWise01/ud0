@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE WEDGE VALVE · THE FIRST THIRTEEN</title>
+<style>
+
+html,body{margin:0;height:100%;background:#2a1420;overflow:hidden;}
+img.plate{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#2a1420;}
+a.hit{position:fixed;top:0;height:100%;width:22%;z-index:2;display:block;}
+#prev{left:0;} #next{right:0;}
+a.back,a.critic{position:fixed;z-index:4;top:12px;color:#f7f4ff;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;text-decoration:none;text-shadow:0 1px 6px #000;}
+a.back{left:14px;} a.critic{right:14px;}
+.fail{display:none;position:fixed;z-index:5;left:12px;right:12px;top:36px;background:#ff6b8a;color:#1b0730;padding:10px 12px;font:700 14px ui-monospace,Menlo,Consolas,monospace;}
+.wit{margin:10px 0 0;font:12px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;color:#e7a0c4;}
+.story{position:fixed;z-index:3;left:50%;bottom:0;transform:translateX(-50%);width:min(40rem,100%);text-align:center;color:#fff4f8;pointer-events:none;padding:56px 7vw 22px;background:linear-gradient(to top,rgba(10,8,16,.9),rgba(10,8,16,0));} .kicker{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;color:#e7a0c4;margin:0 0 8px;} .story p{margin:0;font:17px/1.45 Georgia, 'Palatino Linotype', serif;}
+</style>
+</head>
+<body>
+<div class="fail" id="failb"></div>
+<a class="back" href="./">WORLD V</a>
+<a class="critic" id="critic" href="outside-critic.html">THE CRITIC</a>
+<img class="plate" id="plate" src="art/thirteen/wedge.jpg" alt="A wedge of pierced glass in rose light">
+<a class="hit" id="prev" href="crescent-valve.html" aria-label="previous page"></a>
+<a class="hit" id="next" href="glass-ribbon.html" aria-label="next page"></a>
+<div class="story">
+  <div class="kicker">LEFT · 4 / 13 · THE WEDGE VALVE</div>
+  <p>Wide at the shoulder, narrow at the foot. Gomphonema is the label for the wedge. Twenty against six is arithmetic. The picture is not a specimen.</p>
+  <p class="wit" id="wit"></p>
+</div>
+<script>
+"use strict";
+(function(){
+  function $(id){return document.getElementById(id);}
+  try{
+    var STEP=4;
+    var TOTAL=13;
+    var PLATE="art/thirteen/wedge.jpg";
+    var PREV="crescent-valve.html";
+    var NEXT="glass-ribbon.html";
+    if(TOTAL!==13||STEP<1||STEP>13)throw new Error("step");
+    if(PLATE.indexOf("art/thirteen/")!==0)throw new Error("plate");
+    if($("plate").getAttribute("src")!==PLATE)throw new Error("src");
+    if($("prev").getAttribute("href")!==PREV)throw new Error("prev");
+    if($("next").getAttribute("href")!==NEXT)throw new Error("next");
+    if($("critic").getAttribute("href")!=="outside-critic.html")throw new Error("critic");
+    var kick=document.querySelector(".kicker").textContent;
+    if(kick.indexOf(STEP+" / 13")<0)throw new Error("kicker");
+    function prove(){
+    var wide = 20, narrow = 6;
+    if (!(wide > narrow)) throw new Error("wedge");
+    return "LIT · wide 20 · narrow 6";
+  }
+    var line=prove();
+    if(line!=="LIT · wide 20 · narrow 6")throw new Error("witness");
+    $("wit").textContent=line;
+    window.addEventListener("keydown",function(e){
+      if(e.key==="ArrowRight")location.href=NEXT;
+      else if(e.key==="ArrowLeft")location.href=PREV;
+    });
+  }catch(e){
+    var fb=$("failb");
+    if(fb){fb.style.display="block";fb.textContent="FAIL-LOUD — "+(e&&e.message?e.message:e);}
+    throw e;
+  }
+})();
+</script>
+</body>
+</html>

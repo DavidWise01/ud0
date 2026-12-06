@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE OUTSIDE CRITIC · THE FIRST THIRTEEN</title>
+<style>
+html,body{margin:0;background:#10281f;color:#f4fff8;}
+body{font:16px/1.45 Georgia, "Palatino Linotype", serif;}
+img.plate{display:block;width:100%;max-height:62vh;object-fit:contain;background:#0c1c16;}
+a.back,a.glass{position:absolute;top:12px;z-index:2;color:#f4fff8;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;text-decoration:none;}
+a.back{left:14px;} a.glass{right:14px;}
+.sheet{max-width:40rem;margin:0 auto;padding:8px 18px 48px;}
+.kicker{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;color:#ff8b7a;}
+h1{font:22px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;font-weight:700;}
+.lead{margin:10px 0 16px;}
+.rebuke{display:block;margin:0 0 10px;padding:10px 12px;border-left:3px solid #ff8b7a;background:rgba(255,255,255,.04);color:#f4fff8;text-decoration:none;}
+.rebuke b{display:block;font:12px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;margin-bottom:4px;}
+.wit{font:13px ui-monospace,Menlo,Consolas,monospace;color:#ffd24a;}
+.fail{display:none;margin:12px 0;background:#ff6b8a;color:#1b0730;padding:10px 12px;font:700 14px ui-monospace,Menlo,Consolas,monospace;}
+</style>
+</head>
+<body>
+<a class="back" href="./">WORLD V</a>
+<a class="glass" href="shared-glass.html">THE FOCUS</a>
+<img class="plate" id="plate" src="art/thirteen/critic.jpg" alt="A brass lamp and a red thread on green cloth">
+<div class="sheet">
+  <div class="fail" id="failb"></div>
+  <p class="kicker">OUTSIDE · NOT ONE OF THE 13</p>
+  <h1>THE OUTSIDE CRITIC</h1>
+  <p class="lead" id="lead">This thirteen is a shelf, not a census. The genus words are shape labels. Nothing here was grown, extracted, or measured. It is not the thirteen symbols, and it is not twelve plus I. The focus is the middle one. I am the voice after the thirteen, and I am not in it.</p>
+    <a class="rebuke" data-slug="glass-boat" href="glass-boat.html"><b>THE GLASS BOAT</b> The boat is a picture wearing a genus label. Eighteen and thirty-six were never counted on the glass.</a>
+  <a class="rebuke" data-slug="ribbed-valve" href="ribbed-valve.html"><b>THE RIBBED VALVE</b> The ribs are drawn. Fourteen is the length of a list, and a list is easy to flatter.</a>
+  <a class="rebuke" data-slug="crescent-valve" href="crescent-valve.html"><b>THE CRESCENT VALVE</b> Unequal ends are two numbers I chose. They do not make the crescent a measured valve.</a>
+  <a class="rebuke" data-slug="wedge-valve" href="wedge-valve.html"><b>THE WEDGE VALVE</b> Wide and narrow are a greater-than. The pierced glass does not report twenty or six.</a>
+  <a class="rebuke" data-slug="glass-ribbon" href="glass-ribbon.html"><b>THE GLASS RIBBON</b> Five joined rooms match the drawing. They are not a colony taken from water.</a>
+  <a class="rebuke" data-slug="round-valve" href="round-valve.html"><b>THE ROUND VALVE</b> Rays times rings is a product. The disc does not certify forty-eight pores.</a>
+  <a class="rebuke" data-slug="shared-glass" href="shared-glass.html"><b>THE SHARED GLASS</b> The focus proves two points and a second walk. It does not show a bear living in a valve.</a>
+  <a class="rebuke" data-slug="moss-bear" href="moss-bear.html"><b>THE MOSS BEAR</b> Eight legs are the usual picture, written as a list. Nothing was counted in the moss today.</a>
+  <a class="rebuke" data-slug="the-droplet" href="the-droplet.html"><b>THE DROPLET</b> Inside the circle, outside the circle. A drop in a picture is not that circle.</a>
+  <a class="rebuke" data-slug="curled-bear" href="curled-bear.html"><b>THE CURLED BEAR</b> A smaller curl kept is a toy of waiting. The page is right to withhold a method, and it still is not a study.</a>
+  <a class="rebuke" data-slug="sand-bear" href="sand-bear.html"><b>THE SAND BEAR</b> The bear larger than a grain is four against one. The sand in the picture was not sized.</a>
+  <a class="rebuke" data-slug="stone-film" href="stone-film.html"><b>THE STONE FILM</b> Thirty, twenty, ten get thinner by subtraction. The stone did not give those depths.</a>
+  <a class="rebuke" data-slug="eight-claws" href="eight-claws.html"><b>THE EIGHT CLAWS</b> Eight names are complete even when the close picture hides some claws. Do not pretend the eye finished the count.</a>
+  <p class="wit" id="wit"></p>
+</div>
+<script>
+"use strict";
+(function(){
+  function $(id){return document.getElementById(id);}
+  try{
+    var left=["glass-boat","ribbed-valve","crescent-valve","wedge-valve","glass-ribbon","round-valve"];
+    var focus="shared-glass";
+    var right=["moss-bear","the-droplet","curled-bear","sand-bear","stone-film","eight-claws"];
+    var thirteen=left.concat([focus], right);
+    if(left.length!==6||right.length!==6||thirteen.length!==13)throw new Error("wings");
+    if(thirteen[6]!==focus)throw new Error("focus");
+    if(thirteen.indexOf("outside-critic")!==-1)throw new Error("inside");
+    var seen={};
+    for(var i=0;i<thirteen.length;i++){
+      if(seen[thirteen[i]])throw new Error("repeat");
+      seen[thirteen[i]]=1;
+      var node=document.querySelector('.rebuke[data-slug="'+thirteen[i]+'"]');
+      if(!node||node.textContent.replace(/\s/g,"").length<40)throw new Error("rebuke "+thirteen[i]);
+    }
+    var nodes=document.querySelectorAll(".rebuke");
+    if(nodes.length!==13)throw new Error("cards");
+    if($("lead").textContent.indexOf("not a census")<0)throw new Error("lead");
+    if($("plate").getAttribute("src")!=="art/thirteen/critic.jpg")throw new Error("plate");
+    $("wit").textContent="LIT · 6 + 1 + 6 = 13 · critic outside";
+  }catch(e){
+    var fb=$("failb");
+    if(fb){fb.style.display="block";fb.textContent="FAIL-LOUD — "+(e&&e.message?e.message:e);}
+    throw e;
+  }
+})();
+</script>
+</body>
+</html>
