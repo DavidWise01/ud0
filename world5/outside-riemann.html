@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE OUTSIDE RIEMANN · RIEMANN</title>
+<style>
+html,body{margin:0;background:#14182e;color:#f4f6ff;}
+body{font-family:Georgia,'Palatino Linotype',serif;}
+img.plate{display:block;width:min(680px,100%);max-height:62vh;object-fit:contain;margin:0 auto;background:#14182e;}
+a.back,a.line{position:absolute;top:12px;color:#f7f4ff;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;text-decoration:none;}
+a.back{left:14px;} a.line{right:14px;}
+main{max-width:42rem;margin:0 auto;padding:18px 18px 64px;}
+.kicker{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;color:#ff8b7a;margin:0 0 8px;}
+h1{font-weight:500;letter-spacing:.12em;font-size:22px;margin:0 0 12px;}
+.lead{font-size:17px;line-height:1.45;margin:0 0 16px;}
+.rebuke{display:block;text-decoration:none;color:#f4f6ff;border-left:3px solid #ff8b7a;padding:8px 12px;margin:8px 0;background:rgba(255,255,255,.04);}
+.rebuke b{display:block;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;color:#ffb0a4;font-weight:500;}
+.rebuke span{display:block;margin-top:4px;font-size:15px;line-height:1.4;}
+#wit{margin-top:16px;font:12px ui-monospace,Menlo,Consolas,monospace;color:#ff8b7a;}
+#failb{display:none;background:#3a1010;color:#fff;padding:18px;font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;}
+</style>
+</head>
+<body>
+<a class="back" href="index.html">WORLD V</a>
+<a class="line" href="the-critical-line.html">THE LINE</a>
+<img class="plate" id="plate" src="art/riemann/critic.jpg" alt="A folded linen cloth tied with a red thread">
+<main>
+  <p class="kicker">OUTSIDE · NOT ONE OF THE 13</p>
+  <h1>THE OUTSIDE RIEMANN</h1>
+  <p class="lead" id="lead">This thirteen is a shelf of pictures, not a census and not a proof. The gold thread is the page's name for the critical line. Nothing here was checked against a zero. The public account's Riemann note is about Riemann surfaces, a different subject, and it was not rebuilt here. The millennium prize is not settled on these pages. This thirteen is not the thirteen symbols. I stand outside the ring.</p>
+  <a class="rebuke" data-slug="the-long-sum" href="the-long-sum.html"><b>THE LONG SUM</b><span>Eight, four, two, and one are the page's terms. A stack of plates is not the zeta series.</span></a>
+<a class="rebuke" data-slug="the-prime-steps" href="the-prime-steps.html"><b>THE PRIME STEPS</b><span>Four stones are not 2, 3, 5, and 7. The test runs on the list, not on the cairn.</span></a>
+<a class="rebuke" data-slug="the-mirror-pane" href="the-mirror-pane.html"><b>THE MIRROR PANE</b><span>Two beads at one height are a picture of a mirror. Meeting at 5 is the page's arithmetic.</span></a>
+<a class="rebuke" data-slug="the-side-row" href="the-side-row.html"><b>THE SIDE ROW</b><span>Five beads off the thread are not the negative even numbers. The names are the page's.</span></a>
+<a class="rebuke" data-slug="the-one-half" href="the-one-half.html"><b>THE ONE HALF</b><span>A lone bead is not the critical line. One over two is a name the page chose.</span></a>
+<a class="rebuke" data-slug="the-rising-beads" href="the-rising-beads.html"><b>THE RISING BEADS</b><span>The beads climb, and the page did not count them. Four rising heights are a list, not a survey.</span></a>
+<a class="rebuke" data-slug="the-critical-line" href="the-critical-line.html"><b>THE CRITICAL LINE</b><span>The bead on the thread is the focus. Keeping a step onto the line is not a proof of the hypothesis.</span></a>
+<a class="rebuke" data-slug="the-bead-on-the-line" href="the-bead-on-the-line.html"><b>THE BEAD ON THE LINE</b><span>A closer bead is still a picture. Calling it on the line does not locate a zero of zeta.</span></a>
+<a class="rebuke" data-slug="the-bead-aside" href="the-bead-aside.html"><b>THE BEAD ASIDE</b><span>Refusing a bead that misses the thread is a rule of this page. It is not a disproof of a theorem.</span></a>
+<a class="rebuke" data-slug="the-matched-pair" href="the-matched-pair.html"><b>THE MATCHED PAIR</b><span>Two beads, one higher and one lower. Four and negative four meeting is the page, not a measured spacing.</span></a>
+<a class="rebuke" data-slug="the-bare-thread" href="the-bare-thread.html"><b>THE BARE THREAD</b><span>A bare thread is an empty list. Empty is not a zero, and it is not the absence of all zeros.</span></a>
+<a class="rebuke" data-slug="the-prime-door" href="the-prime-door.html"><b>THE PRIME DOOR</b><span>Three steps are not 2, 3, and 5. Their product is the page. The door shows no formula.</span></a>
+<a class="rebuke" data-slug="the-unfinished-line" href="the-unfinished-line.html"><b>THE UNFINISHED LINE</b><span>Five drawn steps and a refused sixth are a prefix. They do not say the hypothesis is true or false.</span></a>
+  <div id="wit"></div>
+</main>
+<div id="failb">THIS PAGE FAILED ITS OWN CHECK.</div>
+<script>
+"use strict";
+var WIT = "LIT · 6 + 1 + 6 = 13 · critic outside";
+var thirteen = ["the-long-sum","the-prime-steps","the-mirror-pane","the-side-row","the-one-half","the-rising-beads","the-critical-line","the-bead-on-the-line","the-bead-aside","the-matched-pair","the-bare-thread","the-prime-door","the-unfinished-line"];
+function fail(msg){
+  var box = document.getElementById("failb");
+  box.style.display = "block";
+  box.textContent = "THIS PAGE FAILED ITS OWN CHECK. " + msg;
+  throw new Error(msg);
+}
+try {
+  if (thirteen.length !== 13) fail("count");
+  if (thirteen.indexOf("outside-riemann") !== -1) fail("inside");
+  if (thirteen[6] !== "the-critical-line") fail("focus");
+  var lead = document.getElementById("lead").textContent;
+  ["not a census", "not a proof", "Riemann surfaces", "not settled", "not the thirteen symbols"].forEach(function (w) {
+    if (lead.indexOf(w) === -1) fail(w);
+  });
+  if (document.getElementById("plate").getAttribute("src") !== "art/riemann/critic.jpg") fail("plate");
+  for (var i = 0; i < thirteen.length; i++) {
+    var node = document.querySelector('.rebuke[data-slug="' + thirteen[i] + '"]');
+    if (!node || node.textContent.replace(/\s/g, "").length < 40) fail("rebuke " + thirteen[i]);
+  }
+  if (document.querySelectorAll(".rebuke").length !== 13) fail("rebukes");
+  document.getElementById("wit").textContent = WIT;
+} catch (err) {
+  if (document.getElementById("failb").style.display !== "block") fail(err && err.message ? err.message : "check");
+}
+</script>
+</body>
+</html>
