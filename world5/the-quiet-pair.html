@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE QUIET PAIR · THE FIVE KEEPS</title>
+<style>
+
+html,body{margin:0;height:100%;background:#efe6d4;overflow:hidden;}
+img{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#efe6d4;}
+a.hit{position:fixed;top:0;height:100%;width:22%;z-index:2;display:block;}
+#prev{left:0;} #next{right:0;}
+a.back{position:fixed;z-index:4;top:12px;left:14px;color:#1c140c;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;text-decoration:none;text-shadow:0 1px 6px #000;}
+.fail{display:none;position:fixed;z-index:5;left:12px;right:12px;top:36px;background:#ff6b8a;color:#1b0730;padding:10px 12px;font:700 14px ui-monospace,Menlo,Consolas,monospace;}
+.wit{margin:10px 0 0;font:12px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:#1f6b4a;}
+
+.story{position:fixed;z-index:3;left:4vw;bottom:4vh;max-width:26rem;padding:18px 18px 16px;background:rgba(255,250,242,.92);color:#1c140c;pointer-events:none;border-left:4px solid #1f6b4a;}
+.kicker{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;color:#1f6b4a;margin:0 0 8px;}
+.story p{margin:0;font:18px/1.45 Georgia, 'Palatino Linotype', serif;}
+@media (max-width:700px){.story{left:0;right:0;bottom:0;max-width:none;}}
+
+</style>
+</head>
+<body>
+<div class="fail" id="failb"></div>
+<a class="back" href="./">WORLD V</a>
+<img id="plate" src="art/keeps/wells.jpg" alt="Two still wells in a cream stone court">
+<a class="hit" id="prev" href="the-kept-lamp.html" aria-label="previous page"></a>
+<a class="hit" id="next" href="the-third-bracket.html" aria-label="next page"></a>
+<div class="story">
+  <div class="kicker">2 / 5 · THE QUIET PAIR</div>
+  <p>Two wells, and both of them read zero. The proof drops a stone in the left one and the line goes red. The stone comes back out. Green again. The picture never held the stone.</p>
+  <p class="wit" id="wit"></p>
+</div>
+<script>
+"use strict";
+(function(){
+  function $(id){return document.getElementById(id);}
+  try{
+    var STEP=2;
+    var TOTAL=5;
+    var PLATE="art/keeps/wells.jpg";
+    var PREV="the-kept-lamp.html";
+    var NEXT="the-third-bracket.html";
+    function selfcheck(){
+      if(TOTAL!==5||STEP<1||STEP>TOTAL)throw new Error("step");
+      if(PLATE.indexOf("art/keeps/")!==0||PLATE.slice(-4)!==".jpg")throw new Error("plate");
+      if($("plate").getAttribute("src")!==PLATE)throw new Error("src");
+      if($("prev").getAttribute("href")!==PREV)throw new Error("prev");
+      if($("next").getAttribute("href")!==NEXT)throw new Error("next");
+      var kick=document.querySelector(".kicker").textContent;
+      if(kick.indexOf(STEP+" / "+TOTAL)!==0)throw new Error("kicker");
+    }
+    function prove(){
+    function paint(w) { return (w[0] === 0 && w[1] === 0) ? "green" : "red"; }
+    var w = [0, 0];
+    if (paint(w) !== "green") throw new Error("quiet");
+    w[0] = 1;
+    if (paint(w) !== "red") throw new Error("seen");
+    w[0] = 0;
+    if (paint(w) !== "green") throw new Error("restored");
+    if (paint([0, 1]) !== "red") throw new Error("right");
+    return "LIT · quiet, and a write is seen";
+  }
+    selfcheck();
+    var line=prove();
+    if(line!=="LIT · quiet, and a write is seen")throw new Error("witness");
+    $("wit").textContent=line;
+    window.addEventListener("keydown",function(e){
+      if(e.key==="ArrowRight")location.href=NEXT;
+      else if(e.key==="ArrowLeft")location.href=PREV;
+    });
+  }catch(e){
+    var fb=$("failb");
+    if(fb){fb.style.display="block";fb.textContent="FAIL-LOUD — "+(e&&e.message?e.message:e);}
+    throw e;
+  }
+})();
+</script>
+</body>
+</html>

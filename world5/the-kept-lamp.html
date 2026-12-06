@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE KEPT LAMP · THE FIVE KEEPS</title>
+<style>
+
+html,body{margin:0;height:100%;background:#2a1848;overflow:hidden;}
+img{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#2a1848;}
+a.hit{position:fixed;top:0;height:100%;width:22%;z-index:2;display:block;}
+#prev{left:0;} #next{right:0;}
+a.back{position:fixed;z-index:4;top:12px;left:14px;color:#fff8ea;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;text-decoration:none;text-shadow:0 1px 6px #000;}
+.fail{display:none;position:fixed;z-index:5;left:12px;right:12px;top:36px;background:#ff6b8a;color:#1b0730;padding:10px 12px;font:700 14px ui-monospace,Menlo,Consolas,monospace;}
+.wit{margin:10px 0 0;font:12px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:#f0c36a;}
+
+.story{position:fixed;z-index:3;left:0;right:0;bottom:0;padding:48px 8vw 22px;background:linear-gradient(to top,rgba(22,10,36,.94),rgba(22,10,36,.62) 48%,rgba(22,10,36,0));color:#fff8ea;pointer-events:none;}
+.kicker{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.22em;color:#f0c36a;margin:0 0 8px;}
+.story p{margin:0 auto;max-width:38rem;font:20px/1.45 Georgia, 'Palatino Linotype', serif;}
+
+</style>
+</head>
+<body>
+<div class="fail" id="failb"></div>
+<a class="back" href="./">WORLD V</a>
+<img id="plate" src="art/keeps/lamp.jpg" alt="A brass lamp on a wet plaza at dawn">
+<a class="hit" id="prev" href="the-thirteenth-mark.html" aria-label="previous page"></a>
+<a class="hit" id="next" href="the-quiet-pair.html" aria-label="next page"></a>
+<div class="story">
+  <div class="kicker">1 / 5 · THE KEPT LAMP</div>
+  <p>Dear plaza. The lamp is the only step worth keeping. I walked toward it and the page kept that step. I walked away and the page let it go. I walked the same two steps again. The answers matched.</p>
+  <p class="wit" id="wit"></p>
+</div>
+<script>
+"use strict";
+(function(){
+  function $(id){return document.getElementById(id);}
+  try{
+    var STEP=1;
+    var TOTAL=5;
+    var PLATE="art/keeps/lamp.jpg";
+    var PREV="the-thirteenth-mark.html";
+    var NEXT="the-quiet-pair.html";
+    function selfcheck(){
+      if(TOTAL!==5||STEP<1||STEP>TOTAL)throw new Error("step");
+      if(PLATE.indexOf("art/keeps/")!==0||PLATE.slice(-4)!==".jpg")throw new Error("plate");
+      if($("plate").getAttribute("src")!==PLATE)throw new Error("src");
+      if($("prev").getAttribute("href")!==PREV)throw new Error("prev");
+      if($("next").getAttribute("href")!==NEXT)throw new Error("next");
+      var kick=document.querySelector(".kicker").textContent;
+      if(kick.indexOf(STEP+" / "+TOTAL)!==0)throw new Error("kicker");
+    }
+    function prove(){
+    function gap(a, b) {
+      var dx = a[0] - b[0], dy = a[1] - b[1];
+      return Math.sqrt(dx * dx + dy * dy);
+    }
+    function once() {
+      var lamp = [0, 0], pos = [3, 0], kept = 0, dropped = 0;
+      function step(to) {
+        var before = gap(pos, lamp), after = gap(to, lamp);
+        if (after < before) { kept++; pos = to.slice(); return "kept"; }
+        dropped++;
+        return "dropped";
+      }
+      var a = step([2, 0]);
+      var b = step([4, 0]);
+      return a + "|" + b + "|" + kept + "|" + dropped + "|" + pos.join(",");
+    }
+    var w1 = once();
+    var w2 = once();
+    if (w1 !== "kept|dropped|1|1|2,0") throw new Error("walk");
+    if (w1 !== w2) throw new Error("replay");
+    return "LIT · kept 1 · dropped 1";
+  }
+    selfcheck();
+    var line=prove();
+    if(line!=="LIT · kept 1 · dropped 1")throw new Error("witness");
+    $("wit").textContent=line;
+    window.addEventListener("keydown",function(e){
+      if(e.key==="ArrowRight")location.href=NEXT;
+      else if(e.key==="ArrowLeft")location.href=PREV;
+    });
+  }catch(e){
+    var fb=$("failb");
+    if(fb){fb.style.display="block";fb.textContent="FAIL-LOUD — "+(e&&e.message?e.message:e);}
+    throw e;
+  }
+})();
+</script>
+</body>
+</html>

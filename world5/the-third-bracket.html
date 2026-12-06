@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE THIRD BRACKET · THE FIVE KEEPS</title>
+<style>
+
+html,body{margin:0;height:100%;background:#2a2118;overflow:hidden;}
+img{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#2a2118;}
+a.hit{position:fixed;top:0;height:100%;width:22%;z-index:2;display:block;}
+#prev{left:0;} #next{right:0;}
+a.back{position:fixed;z-index:4;top:12px;left:14px;color:#f6efe4;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;text-decoration:none;text-shadow:0 1px 6px #000;}
+.fail{display:none;position:fixed;z-index:5;left:12px;right:12px;top:36px;background:#ff6b8a;color:#1b0730;padding:10px 12px;font:700 14px ui-monospace,Menlo,Consolas,monospace;}
+.wit{margin:10px 0 0;font:12px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:#c47a3a;}
+
+.story{position:fixed;z-index:3;left:0;top:0;bottom:0;width:min(34vw,420px);padding:72px 22px 22px;background:rgba(28,20,14,.78);color:#f6efe4;pointer-events:none;}
+.kicker{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em;color:#c47a3a;margin:0 0 10px;}
+.story p{margin:0;font:18px/1.45 'Segoe UI', sans-serif;}
+@media (max-width:700px){.story{top:auto;width:auto;right:0;padding:36px 6vw 18px;background:linear-gradient(to top,rgba(28,20,14,.94),rgba(28,20,14,0));}}
+
+</style>
+</head>
+<body>
+<div class="fail" id="failb"></div>
+<a class="back" href="./">WORLD V</a>
+<img id="plate" src="art/keeps/arches.jpg" alt="Nested stone arches and a pile of loose blocks">
+<a class="hit" id="prev" href="the-quiet-pair.html" aria-label="previous page"></a>
+<a class="hit" id="next" href="the-even-word.html" aria-label="next page"></a>
+<div class="story">
+  <div class="kicker">3 / 5 · THE THIRD BRACKET</div>
+  <p>Three names sit inside each other. The loose blocks are the fourth, and this page counts it and refuses it. The compiler was not run. The arches are a picture of a count.</p>
+  <p class="wit" id="wit"></p>
+</div>
+<script>
+"use strict";
+(function(){
+  function $(id){return document.getElementById(id);}
+  try{
+    var STEP=3;
+    var TOTAL=5;
+    var PLATE="art/keeps/arches.jpg";
+    var PREV="the-quiet-pair.html";
+    var NEXT="the-even-word.html";
+    function selfcheck(){
+      if(TOTAL!==5||STEP<1||STEP>TOTAL)throw new Error("step");
+      if(PLATE.indexOf("art/keeps/")!==0||PLATE.slice(-4)!==".jpg")throw new Error("plate");
+      if($("plate").getAttribute("src")!==PLATE)throw new Error("src");
+      if($("prev").getAttribute("href")!==PREV)throw new Error("prev");
+      if($("next").getAttribute("href")!==NEXT)throw new Error("next");
+      var kick=document.querySelector(".kicker").textContent;
+      if(kick.indexOf(STEP+" / "+TOTAL)!==0)throw new Error("kicker");
+    }
+    function prove(){
+    function ns(s) {
+      var n = 0;
+      for (var i = 0; i < s.length; i++) {
+        var c = s.charAt(i);
+        if (c === "g" || c === "u" || c === "p" || c === "q") n++;
+      }
+      return n;
+    }
+    var canon = "[g[u[p[(o)]]]]";
+    var fourth = "[g[u[p[q[(o)]]]]]";
+    if (ns(canon) !== 3) throw new Error("three");
+    if (ns(fourth) !== 4) throw new Error("four");
+    return "LIT · three names · fourth refused";
+  }
+    selfcheck();
+    var line=prove();
+    if(line!=="LIT · three names · fourth refused")throw new Error("witness");
+    $("wit").textContent=line;
+    window.addEventListener("keydown",function(e){
+      if(e.key==="ArrowRight")location.href=NEXT;
+      else if(e.key==="ArrowLeft")location.href=PREV;
+    });
+  }catch(e){
+    var fb=$("failb");
+    if(fb){fb.style.display="block";fb.textContent="FAIL-LOUD — "+(e&&e.message?e.message:e);}
+    throw e;
+  }
+})();
+</script>
+</body>
+</html>

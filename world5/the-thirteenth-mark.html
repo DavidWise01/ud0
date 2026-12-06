@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE THIRTEENTH MARK · THE FIVE KEEPS</title>
+<style>
+
+html,body{margin:0;height:100%;background:#3a2418;overflow:hidden;}
+img{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#3a2418;}
+a.hit{position:fixed;top:0;height:100%;width:22%;z-index:2;display:block;}
+#prev{left:0;} #next{right:0;}
+a.back{position:fixed;z-index:4;top:12px;left:14px;color:#fff6ea;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;text-decoration:none;text-shadow:0 1px 6px #000;}
+.fail{display:none;position:fixed;z-index:5;left:12px;right:12px;top:36px;background:#ff6b8a;color:#1b0730;padding:10px 12px;font:700 14px ui-monospace,Menlo,Consolas,monospace;}
+.wit{margin:10px 0 0;font:12px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:#e7a15a;}
+
+.story{position:fixed;z-index:3;left:0;right:0;bottom:0;padding:36px 7vw 20px;background:linear-gradient(to top,rgba(36,18,10,.94),rgba(36,18,10,0));color:#fff6ea;pointer-events:none;}
+.kicker{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;color:#e7a15a;margin:0 0 8px;}
+.story p{margin:0 auto;max-width:40rem;font:16px/1.5 ui-monospace, Menlo, Consolas, monospace;}
+
+</style>
+</head>
+<body>
+<div class="fail" id="failb"></div>
+<a class="back" href="./">WORLD V</a>
+<img id="plate" src="art/keeps/stones.jpg" alt="A ring of pale stones and a small lamp in the center">
+<a class="hit" id="prev" href="the-even-word.html" aria-label="previous page"></a>
+<a class="hit" id="next" href="the-kept-lamp.html" aria-label="next page"></a>
+<div class="story">
+  <div class="kicker">5 / 5 · THE THIRTEENTH MARK</div>
+  <p>Twelve stones in a ring. The lamp in the middle is the keyword. The sand does not say the number. This page does, from the twelve names plus I.</p>
+  <p class="wit" id="wit"></p>
+</div>
+<script>
+"use strict";
+(function(){
+  function $(id){return document.getElementById(id);}
+  try{
+    var STEP=5;
+    var TOTAL=5;
+    var PLATE="art/keeps/stones.jpg";
+    var PREV="the-even-word.html";
+    var NEXT="the-kept-lamp.html";
+    function selfcheck(){
+      if(TOTAL!==5||STEP<1||STEP>TOTAL)throw new Error("step");
+      if(PLATE.indexOf("art/keeps/")!==0||PLATE.slice(-4)!==".jpg")throw new Error("plate");
+      if($("plate").getAttribute("src")!==PLATE)throw new Error("src");
+      if($("prev").getAttribute("href")!==PREV)throw new Error("prev");
+      if($("next").getAttribute("href")!==NEXT)throw new Error("next");
+      var kick=document.querySelector(".kicker").textContent;
+      if(kick.indexOf(STEP+" / "+TOTAL)!==0)throw new Error("kicker");
+    }
+    function prove(){
+    var twelve = ["Name","Constant","Attribute","Assign","Arg","Return","Expr","If","Compare","Call","FunctionDef","BinOp"];
+    var marks = twelve.concat(["I"]);
+    if (twelve.length !== 12) throw new Error("twelve");
+    if (marks.length !== 13) throw new Error("thirteen");
+    if (marks[12] !== "I") throw new Error("keyword");
+    var seen = {};
+    for (var i = 0; i < marks.length; i++) {
+      if (seen[marks[i]]) throw new Error("repeat");
+      seen[marks[i]] = 1;
+    }
+    return "LIT · 12 + I = 13";
+  }
+    selfcheck();
+    var line=prove();
+    if(line!=="LIT · 12 + I = 13")throw new Error("witness");
+    $("wit").textContent=line;
+    window.addEventListener("keydown",function(e){
+      if(e.key==="ArrowRight")location.href=NEXT;
+      else if(e.key==="ArrowLeft")location.href=PREV;
+    });
+  }catch(e){
+    var fb=$("failb");
+    if(fb){fb.style.display="block";fb.textContent="FAIL-LOUD — "+(e&&e.message?e.message:e);}
+    throw e;
+  }
+})();
+</script>
+</body>
+</html>
