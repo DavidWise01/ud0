@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE OUTSIDE CASIMIR · CASIMIR</title>
+<style>
+html,body{margin:0;background:#1a1612;color:#f4f6ff;}
+body{font-family:Georgia,'Palatino Linotype',serif;}
+img.plate{display:block;width:min(680px,100%);max-height:62vh;object-fit:contain;margin:0 auto;background:#1a1612;}
+a.back,a.line{position:absolute;top:12px;color:#f7f4ff;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;text-decoration:none;}
+a.back{left:14px;} a.line{right:14px;}
+main{max-width:42rem;margin:0 auto;padding:18px 18px 64px;}
+.kicker{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;color:#ff8b7a;margin:0 0 8px;}
+h1{font-weight:500;letter-spacing:.12em;font-size:22px;margin:0 0 12px;}
+.lead{font-size:17px;line-height:1.45;margin:0 0 16px;}
+.rebuke{display:block;text-decoration:none;color:#f4f6ff;border-left:3px solid #ff8b7a;padding:8px 12px;margin:8px 0;background:rgba(255,255,255,.04);}
+.rebuke b{display:block;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;color:#ffb0a4;font-weight:500;}
+.rebuke span{display:block;margin-top:4px;font-size:15px;line-height:1.4;}
+#wit{margin-top:16px;font:12px ui-monospace,Menlo,Consolas,monospace;color:#ff8b7a;}
+#failb{display:none;background:#3a1010;color:#fff;padding:18px;font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;}
+</style>
+</head>
+<body>
+<a class="back" href="index.html">WORLD V</a>
+<a class="line" href="the-center-stone.html">THE ONE</a>
+<img class="plate" id="plate" src="art/casimir/critic.jpg" alt="A red silk tassel with one knot on charcoal linen">
+<main>
+  <p class="kicker">OUTSIDE · NOT ONE OF THE 13</p>
+  <h1>THE OUTSIDE CASIMIR</h1>
+  <p class="lead" id="lead">This thirteen is a shelf of pictures taken from the DavidWise01 name index, not a measurement. The account's Casimir is a name in a user-defined pairing, Hilbert/Casimir space beside Jacobi/Kelvin space and the Hotel referent, and that note says the pairing is not an established physical equivalence. This picture is not the Casimir effect. No force was measured. No runtime from that note is implemented here. The focus keeps the one. This thirteen is not the thirteen symbols. I stand outside the ring.</p>
+  <a class="rebuke" data-slug="david-hilbert" href="david-hilbert.html"><b>DAVID HILBERT</b><span>One is the page's count of the plate. The empty cloth is not a second plate, and this is not a biography.</span></a>
+  <a class="rebuke" data-slug="the-carbon-processor" href="the-carbon-processor.html"><b>THE CARBON PROCESSOR</b><span>One is the page's name for the dark block. Calling it a processor does not make it run.</span></a>
+  <a class="rebuke" data-slug="the-two-substrates" href="the-two-substrates.html"><b>THE TWO SUBSTRATES</b><span>Dark and brass stay two on this page. The account's substrates were not built into a machine here.</span></a>
+  <a class="rebuke" data-slug="the-band-gap" href="the-band-gap.html"><b>THE BAND GAP</b><span>One and zero are the page's names for the gap and the missing stone. The band was not measured.</span></a>
+  <a class="rebuke" data-slug="the-center-stone" href="the-center-stone.html"><b>THE CENTER STONE</b><span>The one is kept and a second mark is refused. Zero as a referent state is the account's sentence, and this page does not run it.</span></a>
+  <a class="rebuke" data-slug="jacobi-space" href="jacobi-space.html"><b>JACOBI SPACE</b><span>One stone and zero plates are the page's numbers. The Jacobi instrument was not run.</span></a>
+  <a class="rebuke" data-slug="the-jacobian-lens" href="the-jacobian-lens.html"><b>THE JACOBIAN LENS</b><span>One is the page's name for the glass disk. The disk was not used as a lens.</span></a>
+  <a class="rebuke" data-slug="silicon-three-body" href="silicon-three-body.html"><b>SILICON THREE-BODY</b><span>Three is the page's count of the stones in front. The silicon essay was not rebuilt, and no electron-volt is given.</span></a>
+  <a class="rebuke" data-slug="two-lines-one" href="two-lines-one.html"><b>TWO LINES ONE</b><span>Two lines stay two on this page. The essay that overlays functions was not rebuilt.</span></a>
+  <a class="rebuke" data-slug="the-modes" href="the-modes.html"><b>THE MODES</b><span>Two modes and a refused third are the page's list. The beads in the column were not counted.</span></a>
+  <a class="rebuke" data-slug="mirror-pair" href="mirror-pair.html"><b>MIRROR PAIR</b><span>Two is the page's count of the facing plates. The account's twist was not rebuilt here.</span></a>
+  <a class="rebuke" data-slug="the-substrate-tell" href="the-substrate-tell.html"><b>THE SUBSTRATE TELL</b><span>Cloth meeting plate is the page's rule. The tell in the account was not read from this picture.</span></a>
+  <a class="rebuke" data-slug="one-field-two-poles" href="one-field-two-poles.html"><b>ONE FIELD TWO POLES</b><span>An empty field is kept and a mark inside it is refused. The distance between the plates was not measured.</span></a>
+  <div id="wit"></div>
+</main>
+<div id="failb">THIS PAGE FAILED ITS OWN CHECK.</div>
+<script>
+"use strict";
+var WIT = "LIT · 4 + 1 + 8 = 13 · critic outside";
+var thirteen = ["david-hilbert","the-carbon-processor","the-two-substrates","the-band-gap","the-center-stone","jacobi-space","the-jacobian-lens","silicon-three-body","two-lines-one","the-modes","mirror-pair","the-substrate-tell","one-field-two-poles"];
+function fail(msg){
+  var box = document.getElementById("failb");
+  box.style.display = "block";
+  box.textContent = "THIS PAGE FAILED ITS OWN CHECK. " + msg;
+  throw new Error(msg);
+}
+try {
+  if (thirteen.length !== 13) fail("count");
+  if (thirteen.indexOf("outside-casimir") !== -1) fail("inside");
+  if (thirteen[4] !== "the-center-stone") fail("focus");
+  var lead = document.getElementById("lead").textContent;
+  ["not a measurement", "user-defined", "not an established physical equivalence", "not the Casimir effect", "name index", "not the thirteen symbols", "No runtime"].forEach(function (w) {
+    if (lead.indexOf(w) === -1) fail(w);
+  });
+  if (document.getElementById("plate").getAttribute("src") !== "art/casimir/critic.jpg") fail("plate");
+  var left = 0, right = 0;
+  for (var i = 0; i < thirteen.length; i++) {
+    if (i < 4) left++;
+    else if (i > 4) right++;
+    var node = document.querySelector('.rebuke[data-slug="' + thirteen[i] + '"]');
+    if (!node || node.textContent.replace(/\s/g, "").length < 40) fail("rebuke " + thirteen[i]);
+  }
+  if (left !== 4 || right !== 8) fail("wings");
+  if (document.querySelectorAll(".rebuke").length !== 13) fail("rebukes");
+  document.getElementById("wit").textContent = WIT;
+} catch (err) {
+  if (document.getElementById("failb").style.display !== "block") fail(err && err.message ? err.message : "check");
+}
+</script>
+</body>
+</html>
