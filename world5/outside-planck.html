@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE OUTSIDE PLANCK · PLANCK</title>
+<style>
+html,body{margin:0;background:#1a1428;color:#f4f6ff;}
+body{font-family:Georgia,'Palatino Linotype',serif;}
+img.plate{display:block;width:min(680px,100%);max-height:62vh;object-fit:contain;margin:0 auto;background:#1a1428;}
+a.back,a.line{position:absolute;top:12px;color:#f7f4ff;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;text-decoration:none;}
+a.back{left:14px;} a.line{right:14px;}
+main{max-width:42rem;margin:0 auto;padding:18px 18px 64px;}
+.kicker{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;color:#ff8b7a;margin:0 0 8px;}
+h1{font-weight:500;letter-spacing:.12em;font-size:22px;margin:0 0 12px;}
+.lead{font-size:17px;line-height:1.45;margin:0 0 16px;}
+.rebuke{display:block;text-decoration:none;color:#f4f6ff;border-left:3px solid #ff8b7a;padding:8px 12px;margin:8px 0;background:rgba(255,255,255,.04);}
+.rebuke b{display:block;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;color:#ffb0a4;font-weight:500;}
+.rebuke span{display:block;margin-top:4px;font-size:15px;line-height:1.4;}
+#wit{margin-top:16px;font:12px ui-monospace,Menlo,Consolas,monospace;color:#ff8b7a;}
+#failb{display:none;background:#3a1010;color:#fff;padding:18px;font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;}
+</style>
+</head>
+<body>
+<a class="back" href="index.html">WORLD V</a>
+<a class="line" href="the-planck-grain.html">THE GRAIN</a>
+<img class="plate" id="plate" src="art/planck/critic.jpg" alt="A glass cube and a red thread with one knot">
+<main>
+  <p class="kicker">OUTSIDE · NOT ONE OF THE 13</p>
+  <h1>THE OUTSIDE PLANCK</h1>
+  <p class="lead" id="lead">This thirteen is a shelf of pictures taken from the DavidWise01 name index, not a measurement. Length, time, space, and state are names on the page. The index calls the grain unconfirmed, so it is not confirmed here. Below the Planck length is a name for a view this page does not draw. The page refuses a mark below 1, and that refusal is not a look below the Planck length. The index pages that combine constants were not rebuilt. gravitational-time-dilation was not rebuilt. This thirteen is not the thirteen symbols. I stand outside the ring.</p>
+  <a class="rebuke" data-slug="the-planck-length" href="the-planck-length.html"><b>THE PLANCK LENGTH</b><span>One and four are the page's numbers for the grain and the thread. The thread was not measured, and the constants were not used.</span></a>
+  <a class="rebuke" data-slug="the-planck-time" href="the-planck-time.html"><b>THE PLANCK TIME</b><span>One tick is the page's name for a still grain on the thread. This is not a clock.</span></a>
+  <a class="rebuke" data-slug="below-planck" href="below-planck.html"><b>BELOW PLANCK</b><span>A mark below one is refused. Pieces of thread are not a view below the Planck length. The pieces were not counted.</span></a>
+  <a class="rebuke" data-slug="the-phase-ruler" href="the-phase-ruler.html"><b>THE PHASE RULER</b><span>Four rising marks are the page's list. The thread in the picture sags, and the beads were not measured.</span></a>
+  <a class="rebuke" data-slug="the-time-of-flight" href="the-time-of-flight.html"><b>THE TIME OF FLIGHT</b><span>Three is the page's flight. The thread between the two grains was not timed.</span></a>
+  <a class="rebuke" data-slug="the-time-reversal" href="the-time-reversal.html"><b>THE TIME REVERSAL</b><span>Forward and back match on this page. The warm light sits on the right. No clock reversed the picture.</span></a>
+  <a class="rebuke" data-slug="the-planck-grain" href="the-planck-grain.html"><b>THE PLANCK GRAIN</b><span>A nearer step is kept and a farther step is dropped. The index calls the grain unconfirmed, and this page does not confirm it.</span></a>
+  <a class="rebuke" data-slug="the-phase-space" href="the-phase-space.html"><b>THE PHASE SPACE</b><span>Inside the box is kept and outside is refused. The clear box is not a survey of space.</span></a>
+  <a class="rebuke" data-slug="the-one-dimension" href="the-one-dimension.html"><b>THE ONE DIMENSION</b><span>One line is what this page keeps. The index sentence about three dimensions was not rebuilt here.</span></a>
+  <a class="rebuke" data-slug="silicon-as-space" href="silicon-as-space.html"><b>SILICON AS SPACE</b><span>One is the page's name for the crystal. The faces were not counted, and the law was not tested.</span></a>
+  <a class="rebuke" data-slug="the-scale-space-synthesist" href="the-scale-space-synthesist.html"><b>THE SCALE SPACE SYNTHESIST</b><span>Eight, four, two, and one are the page's terms. The grains in the picture were not counted, and the instrument was not run.</span></a>
+  <a class="rebuke" data-slug="the-finite-state-machine" href="the-finite-state-machine.html"><b>THE FINITE STATE MACHINE</b><span>Three states and a refused next are the page's list. The beads were not counted, and the machine was not run.</span></a>
+  <a class="rebuke" data-slug="the-cube" href="the-cube.html"><b>THE CUBE</b><span>One cube and an empty inside are the page's numbers. Empty is not a measurement of space. The faces were not counted.</span></a>
+  <div id="wit"></div>
+</main>
+<div id="failb">THIS PAGE FAILED ITS OWN CHECK.</div>
+<script>
+"use strict";
+var WIT = "LIT · 6 + 1 + 6 = 13 · critic outside";
+var thirteen = ["the-planck-length","the-planck-time","below-planck","the-phase-ruler","the-time-of-flight","the-time-reversal","the-planck-grain","the-phase-space","the-one-dimension","silicon-as-space","the-scale-space-synthesist","the-finite-state-machine","the-cube"];
+function fail(msg){
+  var box = document.getElementById("failb");
+  box.style.display = "block";
+  box.textContent = "THIS PAGE FAILED ITS OWN CHECK. " + msg;
+  throw new Error(msg);
+}
+try {
+  if (thirteen.length !== 13) fail("count");
+  if (thirteen.indexOf("outside-planck") !== -1) fail("inside");
+  if (thirteen[6] !== "the-planck-grain") fail("focus");
+  var lead = document.getElementById("lead").textContent;
+  ["not a measurement", "not confirmed", "below the Planck length", "name index", "not the thirteen symbols"].forEach(function (w) {
+    if (lead.indexOf(w) === -1) fail(w);
+  });
+  if (document.getElementById("plate").getAttribute("src") !== "art/planck/critic.jpg") fail("plate");
+  for (var i = 0; i < thirteen.length; i++) {
+    var node = document.querySelector('.rebuke[data-slug="' + thirteen[i] + '"]');
+    if (!node || node.textContent.replace(/\s/g, "").length < 40) fail("rebuke " + thirteen[i]);
+  }
+  if (document.querySelectorAll(".rebuke").length !== 13) fail("rebukes");
+  document.getElementById("wit").textContent = WIT;
+} catch (err) {
+  if (document.getElementById("failb").style.display !== "block") fail(err && err.message ? err.message : "check");
+}
+</script>
+</body>
+</html>
