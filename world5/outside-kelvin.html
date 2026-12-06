@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE OUTSIDE KELVIN · KELVIN</title>
+<style>
+html,body{margin:0;background:#161c24;color:#f4f6ff;}
+body{font-family:Georgia,'Palatino Linotype',serif;}
+img.plate{display:block;width:min(680px,100%);max-height:62vh;object-fit:contain;margin:0 auto;background:#161c24;}
+a.back,a.line{position:absolute;top:12px;color:#f7f4ff;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;text-decoration:none;}
+a.back{left:14px;} a.line{right:14px;}
+main{max-width:42rem;margin:0 auto;padding:18px 18px 64px;}
+.kicker{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;color:#ff8b7a;margin:0 0 8px;}
+h1{font-weight:500;letter-spacing:.12em;font-size:22px;margin:0 0 12px;}
+.lead{font-size:17px;line-height:1.45;margin:0 0 16px;}
+.rebuke{display:block;text-decoration:none;color:#f4f6ff;border-left:3px solid #ff8b7a;padding:8px 12px;margin:8px 0;background:rgba(255,255,255,.04);}
+.rebuke b{display:block;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;color:#ffb0a4;font-weight:500;}
+.rebuke span{display:block;margin-top:4px;font-size:15px;line-height:1.4;}
+#wit{margin-top:16px;font:12px ui-monospace,Menlo,Consolas,monospace;color:#ff8b7a;}
+#failb{display:none;background:#3a1010;color:#fff;padding:18px;font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;}
+</style>
+</head>
+<body>
+<a class="back" href="index.html">WORLD V</a>
+<a class="line" href="the-temperature-of-the-source.html">THE ONE</a>
+<img class="plate" id="plate" src="art/kelvin/critic.jpg" alt="A pale blue thread with one knot on charcoal linen">
+<main>
+  <p class="kicker">OUTSIDE · NOT ONE OF THE 13</p>
+  <h1>THE OUTSIDE KELVIN</h1>
+  <p class="lead" id="lead">This thirteen is a shelf of pictures taken from the DavidWise01 name index, not a measurement. The account's Kelvin is a manual signed-shell model, not absolute thermodynamic temperature. That file says the dynamics are not physical, and it forbids inferring physical 0 K. The file was not run here. Jacobi/Kelvin space +1 is a user-defined pairing beside Hilbert/Casimir space, and that note says the pairing is not an established physical equivalence. No runtime from that note is implemented here. The focus keeps the one. The manifest names two cipher labels and this picture does not draw them. This thirteen is not the thirteen symbols. I stand outside the ring.</p>
+  <a class="rebuke" data-slug="the-temperature" href="the-temperature.html"><b>THE TEMPERATURE</b><span>Empty is the page's name for the tube. A temperature was not read from it.</span></a>
+  <a class="rebuke" data-slug="no-mercury" href="no-mercury.html"><b>NO MERCURY</b><span>The glass stays clear on this page. The essay about an outside instrument was not rebuilt.</span></a>
+  <a class="rebuke" data-slug="the-thermostat" href="the-thermostat.html"><b>THE THERMOSTAT</b><span>One pointer on a blank dial, and the dial stays still. The thermostat page was not rebuilt.</span></a>
+  <a class="rebuke" data-slug="the-softmax-temperature" href="the-softmax-temperature.html"><b>THE SOFTMAX TEMPERATURE</b><span>The crowd stays many on this page, and the shells were not counted. The softmax was not set.</span></a>
+  <a class="rebuke" data-slug="the-unsigned" href="the-unsigned.html"><b>THE UNSIGNED</b><span>No bright face is the page's reading of this shell. The unsigned essay was not rebuilt.</span></a>
+  <a class="rebuke" data-slug="nested-shells" href="nested-shells.html"><b>NESTED SHELLS</b><span>Two shells and one hold are the page's count. The note's gates stay shut, and they were not opened.</span></a>
+  <a class="rebuke" data-slug="the-temperature-of-the-source" href="the-temperature-of-the-source.html"><b>THE TEMPERATURE OF THE SOURCE</b><span>The one shell is kept and the many are refused. The source note was not set, and the signed-shell file was not run.</span></a>
+  <a class="rebuke" data-slug="the-light-operator" href="the-light-operator.html"><b>THE LIGHT OPERATOR</b><span>One is the page's name for the lit lip. The operator page was not rebuilt.</span></a>
+  <a class="rebuke" data-slug="cipher-and-shadow" href="cipher-and-shadow.html"><b>CIPHER AND SHADOW</b><span>Shell and shadow stay two on this page. The cipher was not rebuilt.</span></a>
+  <a class="rebuke" data-slug="the-limit-cycle" href="the-limit-cycle.html"><b>THE LIMIT CYCLE</b><span>The spiral stays still. The note's return is a symbol, and this picture does not turn. A spin picture in that note is an analogy only.</span></a>
+  <a class="rebuke" data-slug="the-just-noticeable" href="the-just-noticeable.html"><b>THE JUST NOTICEABLE</b><span>Barely there is the page's name for this shell. No threshold was measured, and the notice page was not rebuilt.</span></a>
+  <a class="rebuke" data-slug="the-magnitude-scale" href="the-magnitude-scale.html"><b>THE MAGNITUDE SCALE</b><span>Large and small stay two on this page. No scale was read, and the magnitude page was not rebuilt.</span></a>
+  <a class="rebuke" data-slug="the-entropy" href="the-entropy.html"><b>THE ENTROPY</b><span>The shell stays whole on this page. The grains beside it were not counted, and the entropy page was not rebuilt.</span></a>
+  <div id="wit"></div>
+</main>
+<div id="failb">THIS PAGE FAILED ITS OWN CHECK.</div>
+<script>
+"use strict";
+var WIT = "LIT · 6 + 1 + 6 = 13 · critic outside";
+var thirteen = ["the-temperature","no-mercury","the-thermostat","the-softmax-temperature","the-unsigned","nested-shells","the-temperature-of-the-source","the-light-operator","cipher-and-shadow","the-limit-cycle","the-just-noticeable","the-magnitude-scale","the-entropy"];
+function fail(msg){
+  var box = document.getElementById("failb");
+  box.style.display = "block";
+  box.textContent = "THIS PAGE FAILED ITS OWN CHECK. " + msg;
+  throw new Error(msg);
+}
+try {
+  if (thirteen.length !== 13) fail("count");
+  if (thirteen.indexOf("outside-kelvin") !== -1) fail("inside");
+  if (thirteen[6] !== "the-temperature-of-the-source") fail("focus");
+  var lead = document.getElementById("lead").textContent;
+  ["not a measurement", "not absolute thermodynamic temperature", "user-defined", "not an established physical equivalence", "physical 0 K", "name index", "not the thirteen symbols", "No runtime", "was not run"].forEach(function (w) {
+    if (lead.indexOf(w) === -1) fail(w);
+  });
+  if (document.getElementById("plate").getAttribute("src") !== "art/kelvin/critic.jpg") fail("plate");
+  var left = 0, right = 0;
+  for (var i = 0; i < thirteen.length; i++) {
+    if (i < 6) left++;
+    else if (i > 6) right++;
+    var node = document.querySelector('.rebuke[data-slug="' + thirteen[i] + '"]');
+    if (!node || node.textContent.replace(/\s/g, "").length < 40) fail("rebuke " + thirteen[i]);
+  }
+  if (left !== 6 || right !== 6) fail("wings");
+  if (document.querySelectorAll(".rebuke").length !== 13) fail("rebukes");
+  document.getElementById("wit").textContent = WIT;
+} catch (err) {
+  if (document.getElementById("failb").style.display !== "block") fail(err && err.message ? err.message : "check");
+}
+</script>
+</body>
+</html>
