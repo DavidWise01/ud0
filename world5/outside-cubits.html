@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE OUTSIDE CUBITS · CUBIT</title>
+<style>
+html,body{margin:0;background:#141210;color:#f4f6ff;}
+body{font-family:Georgia,'Palatino Linotype',serif;}
+img.plate{display:block;width:min(680px,100%);max-height:62vh;object-fit:contain;margin:0 auto;background:#141210;}
+a.back,a.line{position:absolute;top:12px;color:#f7f4ff;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;text-decoration:none;}
+a.back{left:14px;} a.line{right:14px;}
+main{max-width:42rem;margin:0 auto;padding:18px 18px 64px;}
+.kicker{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;color:#ff8b7a;margin:0 0 8px;}
+h1{font-weight:500;letter-spacing:.12em;font-size:22px;margin:0 0 12px;}
+.lead{font-size:17px;line-height:1.45;margin:0 0 16px;}
+.rebuke{display:block;text-decoration:none;color:#f4f6ff;border-left:3px solid #ff8b7a;padding:8px 12px;margin:8px 0;background:rgba(255,255,255,.04);}
+.rebuke b{display:block;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;color:#ffb0a4;font-weight:500;}
+.rebuke span{display:block;margin-top:4px;font-size:15px;line-height:1.4;}
+#wit{margin-top:16px;font:12px ui-monospace,Menlo,Consolas,monospace;color:#ff8b7a;}
+#failb{display:none;background:#3a1010;color:#fff;padding:18px;font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;}
+</style>
+</head>
+<body>
+<a class="back" href="index.html">WORLD V</a>
+<a class="line" href="cubits.html">THE ONE</a>
+<img class="plate" id="plate" src="art/cubit/critic.jpg" alt="Empty charcoal linen, with no rod">
+<main>
+  <p class="kicker">OUTSIDE · NOT ONE OF THE 13</p>
+  <h1>THE OUTSIDE CUBITS</h1>
+  <p class="lead" id="lead">This thirteen is a shelf of pictures from the DavidWise01 name index, a homage, not a count. The left six are one rod. The right six are two rods with linen between them. The cubits page was not copied and was not run. This page did not count the holders and did not draw their letters. The poem's 3/6/9 is this shelf's own line count and is not one of the thirteen. This thirteen is not the thirteen symbols. Note G was not run. There is no portrait. I stand outside the ring and do not join it.</p>
+  <a class="rebuke" data-slug="cubi" href="cubi.html"><b>CUBI</b><span>One pale square rod across the linen. The cubi page was not opened. This picture has no marks.</span></a>
+  <a class="rebuke" data-slug="the-measure-gate" href="the-measure-gate.html"><b>THE MEASURE GATE</b><span>A short pale rod in the middle. The measure-gate page was not opened, and this picture is not a gate.</span></a>
+  <a class="rebuke" data-slug="the-palma" href="the-palma.html"><b>THE PALMA</b><span>A pale rod on a diagonal. The palma page was not opened, and this picture is not a hand.</span></a>
+  <a class="rebuke" data-slug="the-scale-ladder" href="the-scale-ladder.html"><b>THE SCALE LADDER</b><span>A small pale rod stays in the lower right. The scale-ladder page was not opened.</span></a>
+  <a class="rebuke" data-slug="the-impact-measure" href="the-impact-measure.html"><b>THE IMPACT MEASURE</b><span>The pale rod runs up the linen. The impact-measure page was not opened, and this picture did not measure.</span></a>
+  <a class="rebuke" data-slug="the-minimum-spanning-tree" href="the-minimum-spanning-tree.html"><b>THE MINIMUM SPANNING TREE</b><span>A pale rod lies along the bottom. The minimum-spanning-tree page was not opened, and this picture is not a tree.</span></a>
+  <a class="rebuke" data-slug="cubits" href="cubits.html"><b>CUBITS</b><span>One square rod above two round rods. The page was not copied and was not run. The poem's lines are the page's own.</span></a>
+  <a class="rebuke" data-slug="the-hallway" href="the-hallway.html"><b>THE HALLWAY</b><span>Two pale rods, one above the other, with linen between them. The hallway page was not opened. This picture is not a hallway.</span></a>
+  <a class="rebuke" data-slug="the-alphabet-shape" href="the-alphabet-shape.html"><b>THE ALPHABET SHAPE</b><span>The linen between the rods is closer, and the rods leave the frame. The alphabet-shape page was not opened. This picture has no letters.</span></a>
+  <a class="rebuke" data-slug="the-cooper-pair" href="the-cooper-pair.html"><b>THE COOPER PAIR</b><span>Two shorter rods sit smaller, one above the other. The cooper-pair page was not opened. This picture is not that pair.</span></a>
+  <a class="rebuke" data-slug="the-de-morgan-mirror" href="the-de-morgan-mirror.html"><b>THE DE MORGAN MIRROR</b><span>Two pale rods lie near the bottom. The de-morgan-mirror page was not opened. This picture is not a mirror.</span></a>
+  <a class="rebuke" data-slug="the-refused-mirror" href="the-refused-mirror.html"><b>THE REFUSED MIRROR</b><span>Two pale rods sit high, and linen lies below them. The refused-mirror page was not opened. This picture is not a mirror.</span></a>
+  <a class="rebuke" data-slug="the-rule-110" href="the-rule-110.html"><b>THE RULE 110</b><span>Two pale rods sit on the left. The rule page was not opened. This picture is not a rule.</span></a>
+  <div id="wit"></div>
+</main>
+<div id="failb">THIS PAGE FAILED ITS OWN CHECK.</div>
+<script>
+"use strict";
+var WIT = "LIT · 6 + 1 + 6 = 13 · critic outside";
+var thirteen = ["cubi","the-measure-gate","the-palma","the-scale-ladder","the-impact-measure","the-minimum-spanning-tree","cubits","the-hallway","the-alphabet-shape","the-cooper-pair","the-de-morgan-mirror","the-refused-mirror","the-rule-110"];
+function fail(msg){
+  var box = document.getElementById("failb");
+  box.style.display = "block";
+  box.textContent = "THIS PAGE FAILED ITS OWN CHECK. " + msg;
+  throw new Error(msg);
+}
+try {
+  if (thirteen.length !== 13) fail("count");
+  if (thirteen.indexOf("outside-cubits") !== -1) fail("inside");
+  if (thirteen[6] !== "cubits") fail("focus");
+  var leadText = document.getElementById("lead").textContent;
+  ["not a count","was not copied","was not run","did not count","did not draw","3/6/9","not one of the thirteen","not the thirteen symbols","no portrait"].forEach(function (w) {
+    if (leadText.indexOf(w) === -1) fail(w);
+  });
+  if (document.getElementById("plate").getAttribute("src") !== "art/cubit/critic.jpg") fail("plate");
+  var left = 0, right = 0;
+  for (var i = 0; i < thirteen.length; i++) {
+    if (i < 6) left++;
+    else if (i > 6) right++;
+    var node = document.querySelector('.rebuke[data-slug="' + thirteen[i] + '"]');
+    if (!node || node.textContent.replace(/\s/g, "").length < 40) fail("rebuke " + thirteen[i]);
+  }
+  if (left !== 6 || right !== 6) fail("wings");
+  if (document.querySelectorAll(".rebuke").length !== 13) fail("rebukes");
+  document.getElementById("wit").textContent = WIT;
+} catch (err) {
+  if (document.getElementById("failb").style.display !== "block") fail(err && err.message ? err.message : "check");
+}
+</script>
+</body>
+</html>
