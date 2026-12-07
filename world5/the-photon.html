@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE PHOTON · LORD OF LIGHT</title>
+<style>
+html,body{margin:0;height:100%;background:#141210;overflow:hidden;}
+img.plate{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#141210;}
+a.hit{position:fixed;top:0;height:100%;width:22%;z-index:2;display:block;}
+#prev{left:0;} #next{right:0;}
+a.back,a.critic{position:fixed;z-index:4;top:12px;color:#f7f4ff;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;text-decoration:none;text-shadow:0 1px 6px #000;}
+a.back{left:14px;} a.critic{right:14px;}
+#failb{display:none;position:fixed;inset:0;z-index:9;background:#3a1010;color:#fff;padding:18vh 8vw;font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;}
+#wit{margin-top:10px;font:12px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;color:#d7cbb8;}
+.story{position:fixed;z-index:3;top:46px;left:4vw;max-width:min(24rem,70vw);padding:14px 16px;background:rgba(20,18,16,.9);color:#f4e7c3;pointer-events:none;border-left:4px solid #3ee0ff;}
+.kicker{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;color:#3ee0ff;margin:0 0 8px;}
+.story p{margin:0;font:16px/1.45 Georgia,'Palatino Linotype',serif;}
+</style>
+</head>
+<body>
+<img class="plate" id="plate" src="art/light/smaller.jpg" alt="A small pale brass disc in a tall field of wine-colored silk">
+<a class="hit" id="prev" href="the-first-light.html" aria-label="Previous"></a>
+<a class="hit" id="next" href="the-indrawing.html" aria-label="Next"></a>
+<a class="back" href="index.html">WORLD V</a>
+<a class="critic" id="critic" href="outside-the-light.html">THE CRITIC</a>
+<div class="story">
+  <div class="kicker">RIGHT · SPHERE 9 / 14 · THE PHOTON</div>
+  <p>A small pale disc lies in a tall field of dark cloth, cyan light just touching the rim. the-photon names a photon. The page was not run. This page does not teach the crossing.</p>
+  <div id="wit"></div>
+</div>
+<div id="failb">THIS PAGE FAILED ITS OWN CHECK.</div>
+<script>
+"use strict";
+var WIT = "LIT · small in the field · sphere 9 / 14";
+var NEEDLES = ["small pale disc","was not run","does not teach the crossing"];
+function $(id){return document.getElementById(id);}
+function fail(msg){
+  var box = $("failb");
+  box.style.display = "block";
+  box.textContent = "THIS PAGE FAILED ITS OWN CHECK. " + msg;
+  throw new Error(msg);
+}
+function prove(){
+  var story = document.querySelector(".story p").textContent;
+  for (var i = 0; i < NEEDLES.length; i++) {
+    if (story.indexOf(NEEDLES[i]) === -1) throw new Error("claim");
+  }
+  return WIT;
+}
+try {
+  var got = prove();
+  if (got !== WIT) fail("witness");
+  if ($("critic").getAttribute("href") !== "outside-the-light.html") fail("critic");
+  if ($("plate").getAttribute("src") !== "art/light/smaller.jpg") fail("plate");
+  if ($("prev").getAttribute("href") !== "the-first-light.html") fail("prev");
+  if ($("next").getAttribute("href") !== "the-indrawing.html") fail("next");
+  $("wit").textContent = got;
+} catch (err) {
+  if ($("failb").style.display !== "block") fail(err && err.message ? err.message : "check");
+}
+document.addEventListener("keydown", function (ev) {
+  if (ev.key === "ArrowRight") location.href = "the-indrawing.html";
+  if (ev.key === "ArrowLeft") location.href = "the-first-light.html";
+});
+</script>
+</body>
+</html>
