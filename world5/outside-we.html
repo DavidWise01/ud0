@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE OUTSIDE WE · WE</title>
+<style>
+html,body{margin:0;background:#141210;color:#f4f6ff;}
+body{font-family:Georgia,'Palatino Linotype',serif;}
+img.plate{display:block;width:min(680px,100%);max-height:62vh;object-fit:contain;margin:0 auto;background:#141210;}
+a.back,a.line{position:absolute;top:12px;color:#f7f4ff;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;text-decoration:none;}
+a.back{left:14px;} a.line{right:14px;}
+main{max-width:42rem;margin:0 auto;padding:18px 18px 64px;}
+.kicker{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;color:#ff8b7a;margin:0 0 8px;}
+h1{font-weight:500;letter-spacing:.12em;font-size:22px;margin:0 0 12px;}
+.lead{font-size:17px;line-height:1.45;margin:0 0 16px;}
+.rebuke{display:block;text-decoration:none;color:#f4f6ff;border-left:3px solid #ff8b7a;padding:8px 12px;margin:8px 0;background:rgba(255,255,255,.04);}
+.rebuke b{display:block;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;color:#ffb0a4;font-weight:500;}
+.rebuke span{display:block;margin-top:4px;font-size:15px;line-height:1.4;}
+#wit{margin-top:16px;font:12px ui-monospace,Menlo,Consolas,monospace;color:#ff8b7a;}
+#failb{display:none;background:#3a1010;color:#fff;padding:18px;font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;}
+</style>
+</head>
+<body>
+<a class="back" href="index.html">WORLD V</a>
+<a class="line" href="we.html">THE ONE</a>
+<img class="plate" id="plate" src="art/we/critic.jpg" alt="Empty charcoal linen">
+<main>
+  <p class="kicker">OUTSIDE · NOT ONE OF THE 13</p>
+  <h1>THE OUTSIDE WE</h1>
+  <p class="lead" id="lead">This thirteen is a shelf of pictures from the DavidWise01 name index. The left six are one closed book. The right six are a pane of pale green glass. The we page was not copied and was not run. This page does not quote the book and does not draw a person. The poem's 3/6/9 is this shelf's own line count and is not one of the thirteen. This thirteen is not the thirteen symbols. Note G was not run. There is no portrait. I stand outside the ring and do not join it.</p>
+  <a class="rebuke" data-slug="1984" href="1984.html"><b>1984</b><span>A small closed book in a wide field of linen. The 1984 page was not opened.</span></a>
+  <a class="rebuke" data-slug="bravenewworld" href="bravenewworld.html"><b>BRAVENEWWORLD</b><span>A closed book on a diagonal. The bravenewworld page was not opened.</span></a>
+  <a class="rebuke" data-slug="the-spec-book" href="the-spec-book.html"><b>THE SPEC BOOK</b><span>The closed book sits a little lower. The spec-book page was not opened.</span></a>
+  <a class="rebuke" data-slug="-we-" href="-we-.html"><b>-WE-</b><span>A closed book along the bottom. The -we- page was not opened.</span></a>
+  <a class="rebuke" data-slug="animal-farm" href="animal-farm.html"><b>ANIMAL FARM</b><span>The closed book runs up the linen. The animal-farm page was not run.</span></a>
+  <a class="rebuke" data-slug="a-clockwork-orange" href="a-clockwork-orange.html"><b>A CLOCKWORK ORANGE</b><span>A closed book in the lower right. The clockwork-orange page was not run.</span></a>
+  <a class="rebuke" data-slug="we" href="we.html"><b>WE</b><span>A book above a pane. The page was not copied and was not run. The poem's lines are the page's own.</span></a>
+  <a class="rebuke" data-slug="brave-new-world" href="brave-new-world.html"><b>BRAVE NEW WORLD</b><span>A pane of pale green glass. The brave-new-world page was not run.</span></a>
+  <a class="rebuke" data-slug="fahrenheit-451" href="fahrenheit-451.html"><b>FAHRENHEIT 451</b><span>A smaller pane. The fahrenheit-451 page was not run.</span></a>
+  <a class="rebuke" data-slug="nouthesia" href="nouthesia.html"><b>NOUTHESIA</b><span>The pane is closer. The nouthesia page was not run.</span></a>
+  <a class="rebuke" data-slug="the-glass-wall" href="the-glass-wall.html"><b>THE GLASS WALL</b><span>The pane sits in the lower half. The glass-wall page was not copied.</span></a>
+  <a class="rebuke" data-slug="the-glasshouse" href="the-glasshouse.html"><b>THE GLASSHOUSE</b><span>The pane sits high. The glasshouse page was not run.</span></a>
+  <a class="rebuke" data-slug="the-purple-book" href="the-purple-book.html"><b>THE PURPLE BOOK</b><span>The pane sits on the left. The purple-book page was not copied.</span></a>
+  <div id="wit"></div>
+  <div id="failb">THIS PAGE FAILED ITS OWN CHECK.</div>
+</main>
+<script>
+"use strict";
+var WIT = "LIT · 6 + 1 + 6 = 13 · critic outside";
+var thirteen = ["1984","bravenewworld","the-spec-book","-we-","animal-farm","a-clockwork-orange","we","brave-new-world","fahrenheit-451","nouthesia","the-glass-wall","the-glasshouse","the-purple-book"];
+function fail(msg){
+  var box = document.getElementById("failb");
+  box.style.display = "block";
+  box.textContent = "THIS PAGE FAILED ITS OWN CHECK. " + msg;
+  throw new Error(msg);
+}
+function prove(){
+  if (thirteen.length !== 13) throw new Error("count");
+  for (var i = 0; i < thirteen.length; i++) {
+    var node = document.querySelector('.rebuke[data-slug="' + thirteen[i] + '"]');
+    if (!node) throw new Error("missing");
+    if (node.getAttribute("href") !== thirteen[i] + ".html") throw new Error("href");
+  }
+  var lead = document.getElementById("lead").textContent;
+  if (lead.indexOf("does not quote") === -1) throw new Error("quote");
+  if (lead.indexOf("was not copied") === -1) throw new Error("copy");
+  if (lead.indexOf("was not run") === -1) throw new Error("run");
+  if (lead.indexOf("3/6/9") === -1) throw new Error("poem");
+  if (lead.indexOf("not one of the thirteen") === -1) throw new Error("ring");
+  if (lead.indexOf("not the thirteen symbols") === -1) throw new Error("symbols");
+  if (lead.indexOf("no portrait") === -1) throw new Error("portrait");
+  if (document.querySelector("a.line").getAttribute("href") !== "we.html") throw new Error("one");
+  return WIT;
+}
+try {
+  var got = prove();
+  if (got !== WIT) fail("witness");
+  document.getElementById("wit").textContent = got;
+} catch (err) {
+  if (document.getElementById("failb").style.display !== "block") fail(err && err.message ? err.message : "check");
+}
+</script>
+</body>
+</html>
