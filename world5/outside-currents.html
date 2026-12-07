@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE OUTSIDE CURRENTS · CURRENTS</title>
+<style>
+html,body{margin:0;background:#141210;color:#f4f6ff;}
+body{font-family:Georgia,'Palatino Linotype',serif;}
+img.plate{display:block;width:min(680px,100%);max-height:62vh;object-fit:contain;margin:0 auto;background:#141210;}
+a.back,a.line{position:absolute;top:12px;color:#f7f4ff;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;text-decoration:none;}
+a.back{left:14px;} a.line{right:14px;}
+main{max-width:42rem;margin:0 auto;padding:18px 18px 64px;}
+.kicker{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;color:#ff8b7a;margin:0 0 8px;}
+h1{font-weight:500;letter-spacing:.12em;font-size:22px;margin:0 0 12px;}
+.lead{font-size:17px;line-height:1.45;margin:0 0 16px;}
+.rebuke{display:block;text-decoration:none;color:#f4f6ff;border-left:3px solid #ff8b7a;padding:8px 12px;margin:8px 0;background:rgba(255,255,255,.04);}
+.rebuke b{display:block;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;color:#ffb0a4;font-weight:500;}
+.rebuke span{display:block;margin-top:4px;font-size:15px;line-height:1.4;}
+#wit{margin-top:16px;font:12px ui-monospace,Menlo,Consolas,monospace;color:#ff8b7a;}
+#failb{display:none;background:#3a1010;color:#fff;padding:18px;font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;}
+</style>
+</head>
+<body>
+<a class="back" href="index.html">WORLD V</a>
+<a class="line" href="the-full-wave-rectifier.html">THE ONE</a>
+<img class="plate" id="plate" src="art/currents/critic.jpg" alt="Empty charcoal linen, with no bar and no wave">
+<main>
+  <p class="kicker">OUTSIDE · NOT ONE OF THE 13</p>
+  <h1>THE OUTSIDE CURRENTS</h1>
+  <p class="lead" id="lead">This thirteen is a shelf of pictures from the DavidWise01 name index, not a measurement. The left six are a copper bar. The right six are a copper wave. The full-wave-rectifier page was not opened. This page did not build a rectifier and did not pass a current. A public argument about the two currents is not settled here. The poem's 3/6/9 is this shelf's own line count and is not one of the thirteen. This thirteen is not the thirteen symbols. Note G was not run. There is no portrait. I stand outside the ring and do not join it.</p>
+  <a class="rebuke" data-slug="one-current-many-names" href="one-current-many-names.html"><b>ONE CURRENT MANY NAMES</b><span>A copper bar on the linen. The page is an anthology, and it was not rebuilt. This picture is not a measurement.</span></a>
+  <a class="rebuke" data-slug="diode-stack" href="diode-stack.html"><b>DIODE STACK</b><span>The bar is closer and still unlit. The diode-stack page was not opened, and this page did not build a diode.</span></a>
+  <a class="rebuke" data-slug="diode-stack-redux" href="diode-stack-redux.html"><b>DIODE STACK REDUX</b><span>The long face of the bar is toward the light. The redux page was not rebuilt.</span></a>
+  <a class="rebuke" data-slug="the-watt-governor" href="the-watt-governor.html"><b>THE WATT GOVERNOR</b><span>The bar sits small and far. The watt-governor page was not opened, and power was not measured.</span></a>
+  <a class="rebuke" data-slug="switch-v1" href="switch-v1.html"><b>SWITCH V1</b><span>The bar stands on its end. The half-duplex switch was not rebuilt, and this picture is not that switch.</span></a>
+  <a class="rebuke" data-slug="pulse" href="pulse.html"><b>PULSE</b><span>A shorter bar sits in the middle. The pulse page was not opened, and this picture is not a beat.</span></a>
+  <a class="rebuke" data-slug="the-full-wave-rectifier" href="the-full-wave-rectifier.html"><b>THE FULL WAVE RECTIFIER</b><span>The bar and the wave are one picture. No current was passed. The poem's lines are the page's own.</span></a>
+  <a class="rebuke" data-slug="the-standing-wave" href="the-standing-wave.html"><b>THE STANDING WAVE</b><span>A copper wave on the linen, unlit. The standing-wave page was not opened, and the picture does not move.</span></a>
+  <a class="rebuke" data-slug="standing-wave" href="standing-wave.html"><b>STANDING WAVE</b><span>The wave is closer. The page names two hourglasses, and it was not rebuilt.</span></a>
+  <a class="rebuke" data-slug="the-fourier-transform" href="the-fourier-transform.html"><b>THE FOURIER TRANSFORM</b><span>The wave sits small and high. The Fourier-transform page was not opened, and a transform was not run.</span></a>
+  <a class="rebuke" data-slug="harmonic-direction" href="harmonic-direction.html"><b>HARMONIC DIRECTION</b><span>The wave lies across the linen. The direction page was not rebuilt, and this picture did not choose.</span></a>
+  <a class="rebuke" data-slug="switch-v2" href="switch-v2.html"><b>SWITCH V2</b><span>One end of the ribbon curls back. The full-duplex switch was not rebuilt, and this picture is not that switch.</span></a>
+  <a class="rebuke" data-slug="the-unread-phase" href="the-unread-phase.html"><b>THE UNREAD PHASE</b><span>The wave sits high on empty linen. The unread-phase page was not opened, and phase was not measured.</span></a>
+  <div id="wit"></div>
+</main>
+<div id="failb">THIS PAGE FAILED ITS OWN CHECK.</div>
+<script>
+"use strict";
+var WIT = "LIT · 6 + 1 + 6 = 13 · critic outside";
+var thirteen = ["one-current-many-names","diode-stack","diode-stack-redux","the-watt-governor","switch-v1","pulse","the-full-wave-rectifier","the-standing-wave","standing-wave","the-fourier-transform","harmonic-direction","switch-v2","the-unread-phase"];
+function fail(msg){
+  var box = document.getElementById("failb");
+  box.style.display = "block";
+  box.textContent = "THIS PAGE FAILED ITS OWN CHECK. " + msg;
+  throw new Error(msg);
+}
+try {
+  if (thirteen.length !== 13) fail("count");
+  if (thirteen.indexOf("outside-currents") !== -1) fail("inside");
+  if (thirteen[6] !== "the-full-wave-rectifier") fail("focus");
+  var leadText = document.getElementById("lead").textContent;
+  ["not a measurement","was not opened","did not build","did not pass","not settled","3/6/9","not one of the thirteen","not the thirteen symbols","was not run","no portrait"].forEach(function (w) {
+    if (leadText.indexOf(w) === -1) fail(w);
+  });
+  if (document.getElementById("plate").getAttribute("src") !== "art/currents/critic.jpg") fail("plate");
+  var left = 0, right = 0;
+  for (var i = 0; i < thirteen.length; i++) {
+    if (i < 6) left++;
+    else if (i > 6) right++;
+    var node = document.querySelector('.rebuke[data-slug="' + thirteen[i] + '"]');
+    if (!node || node.textContent.replace(/\s/g, "").length < 40) fail("rebuke " + thirteen[i]);
+  }
+  if (left !== 6 || right !== 6) fail("wings");
+  if (document.querySelectorAll(".rebuke").length !== 13) fail("rebukes");
+  document.getElementById("wit").textContent = WIT;
+} catch (err) {
+  if (document.getElementById("failb").style.display !== "block") fail(err && err.message ? err.message : "check");
+}
+</script>
+</body>
+</html>
