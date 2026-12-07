@@ -3,212 +3,64 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BALANCED TERNARY · TERNARY HAMMING DECODER</title>
+<title>TERNARY HAMMING DECODER · BALANCED TERNARY</title>
 <style>
-
-:root{--cell:75vh}
-html,body{margin:0;background:#141210;color:#f4e7c3;}
-a.back,a.critic,a.step{position:fixed;z-index:4;top:12px;color:#f7f4ff;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-decoration:none;text-shadow:0 1px 6px #000;}
-a.back{left:14px}a.prev{left:108px}a.next{left:188px}a.critic{right:14px}
-.ocho{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:var(--cell) var(--cell) var(--cell);gap:10px;margin:46px 8px 12px;}
-.seat{height:var(--cell);overflow:hidden;display:flex;flex-direction:column;min-width:0;background:#221e1a;color:#f4e7c3;border:1px solid #3a342c;}
-.body{flex:1;overflow:auto;padding:10px 12px 16px;}
-.hd{position:relative;padding:8px 10px 0;min-height:78px;}
-.idx{position:absolute;right:8px;top:0;font:600 42px/1 Georgia,serif;color:#f4e7c3;opacity:.18;pointer-events:none;}
-.tri{display:flex;flex-direction:column;gap:3px;margin-bottom:4px;}
-.bar{display:block;width:48px;height:6px;background:#e7d3a1;border-radius:1px;}
-.bar.split{background:linear-gradient(90deg,#e7d3a1 0 38%,transparent 38% 62%,#e7d3a1 62% 100%);}
-.el{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.4em;color:#f4e7c3;}
-h2{margin:2px 0 6px;font:15px/1.2 Georgia,'Palatino Linotype',serif;letter-spacing:.04em;}
-.band{height:4px;margin:0 -10px;}
-button{background:#141210;color:#f7f4ff;border:1px solid #f4e7c3;padding:4px 10px;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;}
-img.plate{display:block;max-width:100%;max-height:34vh;object-fit:contain;background:#141210;margin:0 auto 8px;}
-.kicker{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;color:#e7d3a1;margin:0 0 6px;}
-.story{margin:0 0 8px;font:16px/1.45 Georgia,'Palatino Linotype',serif;}
-#wit,#edges,#verdict,#route-log{font:12px ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;}
-.orn{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em;color:#e7d3a1;margin:8px 0 4px;}
-.dead{color:#ff8b7a;}
-#poem{margin-top:10px;padding-top:8px;border-top:1px solid #3a342c;}
-#poem .who{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;color:#e7d3a1;margin:0 0 6px;}
-#poem .stanza{margin:8px 0 0;}
-#poem .ln{display:block;font:16px/1.45 Georgia,'Palatino Linotype',serif;}
-.rows{font:12px/1.35 ui-monospace,Menlo,Consolas,monospace;margin:0;}
+html,body{margin:0;height:100%;background:#141210;overflow:hidden;}
+img.plate{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#141210;}
+a.hit{position:fixed;top:0;height:100%;width:22%;z-index:2;display:block;}
+#prev{left:0;} #next{right:0;}
+a.back,a.critic{position:fixed;z-index:4;top:12px;color:#f7f4ff;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;text-decoration:none;text-shadow:0 1px 6px #000;}
+a.back{left:14px;} a.critic{right:14px;}
 #failb{display:none;position:fixed;inset:0;z-index:9;background:#3a1010;color:#fff;padding:18vh 8vw;font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;}
-.cc .hd{display:none;}
-@media(max-width:1180px){
-  .ocho{grid-template-columns:1fr;grid-template-rows:none;}
-  .seat{height:auto;min-height:28rem;}
-}
-
+#wit{margin-top:10px;font:12px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;color:#d7cbb8;}
+.story{position:fixed;z-index:3;top:46px;left:4vw;max-width:min(24rem,70vw);padding:14px 16px;background:rgba(20,18,16,.9);color:#f4e7c3;pointer-events:none;border-left:4px solid #ff4fd8;}
+.kicker{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;color:#ff4fd8;margin:0 0 8px;}
+.story p{margin:0;font:16px/1.45 Georgia,'Palatino Linotype',serif;}
 </style>
 </head>
 <body>
+<img class="plate" id="plate" src="art/ternary/lower.jpg" alt="A brass balance sitting low on dark cloth, beam level, dark stone in magenta light and pale stone in cyan light">
+<a class="hit" id="prev" href="ternary-12body.html" aria-label="Previous"></a>
+<a class="hit" id="next" href="ternary-odometer.html" aria-label="Next"></a>
 <a class="back" href="index.html">WORLD V</a>
-<a class="step prev" id="prev" href="ternary-12body.html">PREV</a><a class="step next" id="next" href="ternary-odometer.html">NEXT</a>
 <a class="critic" id="critic" href="outside-ternary.html">THE CRITIC</a>
-<div class="ocho">
-<section class="seat" data-seat="kun"><header class="hd"><b class="idx">1</b><div class="tri"><i class="bar split"></i><i class="bar split"></i><i class="bar split"></i></div><div class="el">EARTH</div><h2>SOURCE</h2><div class="band" style="background:#c4a574"></div></header><div class="body"><div data-void="kun">PLANT:kun MUST-HIT</div><div data-lookalike="kun">MUST-MISS</div><p id="out-kun"></p><p id="hear-kun"></p><button type="button" data-run="kun">run</button></div></section><section class="seat" data-seat="gen"><header class="hd"><b class="idx">2</b><div class="tri"><i class="bar split"></i><i class="bar split"></i><i class="bar"></i></div><div class="el">MOUNTAIN</div><h2>INVARIANTS</h2><div class="band" style="background:#8d8478"></div></header><div class="body"><div data-void="gen">PLANT:gen MUST-HIT</div><div data-lookalike="gen">MUST-MISS</div><p id="out-gen"></p><p id="hear-gen"></p><button type="button" data-run="gen">run</button></div></section><section class="seat" data-seat="zhen"><header class="hd"><b class="idx">3</b><div class="tri"><i class="bar"></i><i class="bar split"></i><i class="bar split"></i></div><div class="el">THUNDER</div><h2>THE STRIKE</h2><div class="band" style="background:#7dce6a"></div></header><div class="body"><div data-void="zhen">PLANT:zhen MUST-HIT</div><div data-lookalike="zhen">MUST-MISS</div><p id="out-zhen"></p><p id="hear-zhen"></p><button type="button" data-run="zhen">run</button></div></section><section class="seat" data-seat="xun"><header class="hd"><b class="idx">4</b><div class="tri"><i class="bar split"></i><i class="bar"></i><i class="bar"></i></div><div class="el">WIND</div><h2>EROSION</h2><div class="band" style="background:#8fd0c8"></div></header><div class="body"><div data-void="xun">PLANT:xun MUST-HIT</div><div data-lookalike="xun">MUST-MISS</div><p id="out-xun"></p><p id="hear-xun"></p><button type="button" data-run="xun">run</button><p class="dead"><s>Three places name every integer.</s> DEAD</p></div></section><section class="seat cc" data-seat="cc"><div class="body"><img class="plate" id="plate" src="art/ternary/lower.jpg" alt="A brass balance a little lower on oatmeal linen, dark stone in the left pan"><div class="kicker">SPHERE 3 / 14 · TERNARY HAMMING DECODER</div><p class="story">The balance sits a little lower, dark stone in the left pan. ternary-hamming-decoder was not opened and was not run. This picture is that balance.</p><p>Ground LINEN.</p><div id="wit"></div><div id="edges"></div><div id="route-log"></div><div id="verdict"></div><p class="orn">ORNAMENT</p><canvas id="orn" width="160" height="72"></canvas></div></section><section class="seat" data-seat="qian"><header class="hd"><b class="idx">5</b><div class="tri"><i class="bar"></i><i class="bar"></i><i class="bar"></i></div><div class="el">HEAVEN</div><h2>THE LAW</h2><div class="band" style="background:#e8e6e1"></div></header><div class="body"><div data-void="qian">PLANT:qian MUST-HIT</div><div data-lookalike="qian">MUST-MISS</div><p id="out-qian"></p><p id="hear-qian"></p><button type="button" data-run="qian">run</button></div></section><section class="seat" data-seat="dui"><header class="hd"><b class="idx">6</b><div class="tri"><i class="bar"></i><i class="bar"></i><i class="bar split"></i></div><div class="el">LAKE</div><h2>RAW ROWS</h2><div class="band" style="background:#9bb4c8"></div></header><div class="body"><div data-void="dui">PLANT:dui MUST-HIT</div><div data-lookalike="dui">MUST-MISS</div><p id="out-dui"></p><p id="hear-dui"></p><button type="button" data-run="dui">run</button></div></section><section class="seat" data-seat="li"><header class="hd"><b class="idx">7</b><div class="tri"><i class="bar"></i><i class="bar split"></i><i class="bar"></i></div><div class="el">FIRE</div><h2>VISIBILITY</h2><div class="band" style="background:#e09a62"></div></header><div class="body"><div data-void="li">PLANT:li MUST-HIT</div><div data-lookalike="li">MUST-MISS</div><p id="out-li"></p><p id="hear-li"></p><button type="button" data-run="li">run</button></div></section><section class="seat" data-seat="kan"><header class="hd"><b class="idx">8</b><div class="tri"><i class="bar split"></i><i class="bar"></i><i class="bar split"></i></div><div class="el">WATER</div><h2>COST</h2><div class="band" style="background:#6d7ea8"></div></header><div class="body"><div data-void="kan">PLANT:kan MUST-HIT</div><div data-lookalike="kan">MUST-MISS</div><p id="out-kan"></p><p id="hear-kan"></p><button type="button" data-run="kan">run</button></div></section>
+<div class="story">
+  <div class="kicker">LEFT · SPHERE 3 / 14 · TERNARY HAMMING DECODER</div>
+  <p>The balance sits a little lower, with dark cloth above the beam. The page was not opened and was not run.</p>
+  <div id="wit"></div>
 </div>
-<div id="failb"></div>
+<div id="failb">THIS PAGE FAILED ITS OWN CHECK.</div>
 <script>
-
-function digitsOf(n) {
-  if (n === 0) return [0];
-  var out = [];
-  var x = n;
-  while (x !== 0) {
-    var r = x % 3;
-    if (r < 0) r += 3;
-    if (r === 2) { out.push(-1); x = (x + 1) / 3; }
-    else { out.push(r); x = (x - r) / 3; }
-  }
-  return out;
-}
-function valueOf(ds) {
-  var v = 0, p = 1, i;
-  for (i = 0; i < ds.length; i++) { v += ds[i] * p; p *= 3; }
-  return v;
-}
-function isVoid(claim) {
-  if (claim.kind === 'digit') return claim.digit !== -1 && claim.digit !== 0 && claim.digit !== 1;
-  if (claim.kind === 'same') return claim.left !== claim.right;
-  if (claim.kind === 'eval') return valueOf(claim.digits) !== claim.says;
-  if (claim.kind === 'every') return claim.places === 3 && claim.unbounded === true;
-  if (claim.kind === 'fence') return claim.stop !== 13;
-  if (claim.kind === 'rows') return !claim.rows || claim.rows.length !== 27;
-  if (claim.kind === 'picture') return claim.saysNumeral === true;
-  if (claim.kind === 'cost') return claim.measured !== true;
-  return true;
-}
-
-var PAGE = {"note":"The balance sits a little lower, dark stone in the left pan. ternary-hamming-decoder was not opened and was not run. This picture is that balance.","focus":false,"critic":false,"wit":"LIT · eight around one · sphere 3 / 14","thirteen":["coding-theory-ternary","ternary-12body","ternary-hamming-decoder","ternary-odometer","trit-kernel","trit-kernel-og","the-balanced-trit","spiral-trit-loom","ternary-spec","ternary-lattice","ternary-generator","sierpinski-ternary","ternary-12body-binary4"]};
-
-var SEATS = ['kun','gen','zhen','xun','qian','dui','li','kan'];
-function fail(msg) {
-  var b = document.getElementById('failb');
-  b.style.display = 'block';
-  b.textContent = msg;
+"use strict";
+var WIT = "LIT · a little lower · sphere 3 / 14";
+var NEEDLES = ["was not opened","was not run"];
+function $(id){return document.getElementById(id);}
+function fail(msg){
+  var box = $("failb");
+  box.style.display = "block";
+  box.textContent = "THIS PAGE FAILED ITS OWN CHECK. " + msg;
   throw new Error(msg);
 }
-function route(from, to, msg) {
-  var line = from + ' -> centre -> ' + to + ' : ' + msg;
-  var log = document.getElementById('route-log');
-  log.textContent += line + '\n';
-  var a = document.getElementById('hear-' + from);
-  var b = document.getElementById('hear-' + to);
-  if (a) a.textContent = line;
-  if (b) b.textContent = line;
-  return line;
+function prove(){
+  var story = document.querySelector(".story p").textContent;
+  for (var i = 0; i < NEEDLES.length; i++) {
+    if (story.indexOf(NEEDLES[i]) === -1) throw new Error("claim");
+  }
+  return WIT;
 }
-function rowsOf() {
-  var rows = [], n, d;
-  for (n = -13; n <= 13; n++) {
-    d = digitsOf(n);
-    if (valueOf(d) !== n) fail('row ' + n);
-    rows.push(n + ' ' + d.join(','));
-  }
-  return rows;
+try {
+  var got = prove();
+  if (got !== WIT) fail("witness");
+  if ($("critic").getAttribute("href") !== "outside-ternary.html") fail("critic");
+  if ($("plate").getAttribute("src") !== "art/ternary/lower.jpg") fail("plate");
+  $("wit").textContent = got;
+} catch (err) {
+  if ($("failb").style.display !== "block") fail(err && err.message ? err.message : "check");
 }
-function paint(id, text, plant, look) {
-  if (isVoid(plant) !== true) fail('silent ' + id);
-  if (isVoid(look) !== false) fail('false ' + id);
-  document.getElementById('out-' + id).textContent = text + ' HIT ' + id + '. QUIET ' + id + '.';
-}
-function runSeat(id) {
-  var rows = rowsOf();
-  var five = digitsOf(5);
-  var rev = five.slice().reverse();
-  var revVals = [];
-  var n, seen = {};
-  for (n = -13; n <= 13; n++) {
-    var key = valueOf(digitsOf(n).slice().reverse());
-    if (!seen[key]) { seen[key] = 1; revVals.push(key); }
-  }
-  var t0 = performance.now();
-  for (n = -13; n <= 13; n++) valueOf(digitsOf(n));
-  var ms = performance.now() - t0;
-  if (id === 'kun') paint('kun', 'Source digits are -1, 0, and 1. Count 3. ' + PAGE.note, {kind:'digit', digit:2}, {kind:'digit', digit:0});
-  if (id === 'gen') paint('gen', 'Reordering the twenty-seven leaves twenty-seven. Reversing the places of five moves ' + valueOf(five) + ' to ' + valueOf(rev) + '. The reversed set has ' + revVals.length + '.', {kind:'same', left:valueOf(five), right:valueOf(rev)}, {kind:'same', left:rows.length, right:27});
-  if (id === 'zhen') paint('zhen', 'Five is places ' + five.join(',') + '. The value is ' + valueOf(five) + '.', {kind:'eval', digits:five, says:4}, {kind:'eval', digits:five, says:5});
-  if (id === 'xun') {
-    var fourteen = digitsOf(14);
-    paint('xun', 'The loud line says three places name every integer. Fourteen is places ' + fourteen.join(',') + ' and the value is ' + valueOf(fourteen) + '. That loud line is dead, and it stays on the page.', {kind:'every', places:3, unbounded:true}, {kind:'every', places:3, unbounded:false});
-    if (fourteen.length < 4 || valueOf(fourteen) !== 14) fail('xun fourteen');
-  }
-  if (id === 'qian') paint('qian', 'The law on this page stops at three places, from -13 through 13. Span ' + ((27 - 1) / 2) + '.', {kind:'fence', stop:null}, {kind:'fence', stop:13});
-  if (id === 'dui') {
-    paint('dui', 'Twenty-seven rows, least place first.', {kind:'rows', rows:null}, {kind:'rows', rows:rows});
-    document.getElementById('out-dui').textContent += '\n' + rows.join('\n');
-  }
-  if (id === 'li') {
-    var plate = document.getElementById('plate');
-    var wh = plate.naturalWidth + ' by ' + plate.naturalHeight;
-    paint('li', 'The picture is the still life in the focal cell. ' + wh + '. It leaves the numerals out.', {kind:'picture', saysNumeral:true}, {kind:'picture', saysNumeral:false});
-    if (plate.naturalWidth > plate.naturalHeight) fail('landscape');
-  }
-  if (id === 'kan') paint('kan', 'Measured ' + ms + ' ms for one pass of the twenty-seven.', {kind:'cost', measured:false}, {kind:'cost', measured:true, ms:ms});
-}
-function run() {
-  if (document.querySelectorAll('[data-seat]').length !== 9) fail('seats');
-  var i, seen = 0;
-  for (i = 0; i < SEATS.length; i++) runSeat(SEATS[i]);
-  for (i = 0; i < SEATS.length; i++) {
-    var j;
-    for (j = 0; j < SEATS.length; j++) if (i !== j) seen++;
-  }
-  var edgeCount = SEATS.length * (SEATS.length - 1);
-  if (seen !== edgeCount) fail('edges');
-  document.getElementById('edges').textContent = String(edgeCount) + ' ordered paths through the focal cell';
-  route('kun', 'kan', 'places');
-  route('zhen', 'dui', 'five');
-  document.getElementById('verdict').textContent = 'Eight seats ran. This centre refuses a verdict.';
-  var plate = document.getElementById('plate');
-  if (!plate.naturalWidth) fail('picture');
-  if (PAGE.focus) {
-    var st = document.querySelectorAll('#poem .stanza');
-    var counts = [];
-    for (i = 0; i < st.length; i++) counts.push(st[i].querySelectorAll('span.ln').length);
-    if (counts.join(',') !== '3,6,9') fail('poem ' + counts.join(','));
-  }
-  if (PAGE.critic) {
-    var thirteen = PAGE.thirteen;
-    for (i = 0; i < thirteen.length; i++) {
-      var node = document.querySelector('.rebuke[data-slug="' + thirteen[i] + '"]');
-      if (!node) fail('rebuke ' + thirteen[i]);
-    }
-    if (thirteen.length !== 13) fail('thirteen');
-  }
-  document.getElementById('wit').textContent = PAGE.wit;
-}
-document.addEventListener('click', function (e) {
-  var t = e.target;
-  if (t && t.getAttribute && t.getAttribute('data-run')) runSeat(t.getAttribute('data-run'));
+document.addEventListener("keydown", function (ev) {
+  if (ev.key === "ArrowRight") location.href = "ternary-odometer.html";
+  if (ev.key === "ArrowLeft") location.href = "ternary-12body.html";
 });
-var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var canvas = document.getElementById('orn');
-var ctx = canvas.getContext('2d');
-var motes = [];
-for (var m = 0; m < 12; m++) motes.push({ x: Math.random() * 160, y: Math.random() * 72, v: 0.3 + Math.random() });
-function drawMotes() {
-  ctx.clearRect(0, 0, 160, 72);
-  ctx.fillStyle = '#e7d3a1';
-  for (var k = 0; k < motes.length; k++) {
-    if (!reduce) motes[k].x = (motes[k].x + motes[k].v) % 160;
-    ctx.fillRect(motes[k].x, motes[k].y, 2, 2);
-  }
-  if (!reduce) requestAnimationFrame(drawMotes);
-}
-drawMotes();
-var prev = document.getElementById('prev');
-var next = document.getElementById('next');
-document.addEventListener('keydown', function (e) {
-  if (e.key === 'ArrowLeft' && prev) location.href = prev.href;
-  if (e.key === 'ArrowRight' && next) location.href = next.href;
-});
-function boot() { run(); }
-if (document.getElementById('plate').complete) boot();
-else document.getElementById('plate').addEventListener('load', boot);
-
 </script>
 </body>
 </html>
