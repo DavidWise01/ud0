@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNIVERSAL GRAVITATION · GRAVITY</title>
+<style>
+html,body{margin:0;background:#141210;color:#f4e7c3;}
+img.plate{display:block;width:min(720px,100%);max-height:52vh;object-fit:contain;margin:52px auto 0;background:#141210;}
+a.hit{position:fixed;top:0;height:100%;width:22%;z-index:2;display:block;}
+#prev{left:0;} #next{right:0;}
+a.back,a.critic{position:fixed;z-index:4;top:12px;color:#f7f4ff;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;text-decoration:none;text-shadow:0 1px 6px #000;}
+a.back{left:14px;} a.critic{right:14px;}
+.wrap{max-width:40rem;margin:0 auto;padding:12px 16px 64px;}
+.story{background:rgba(255,250,242,.94);color:#1a2430;padding:16px;border-left:4px solid #c9a6ff;}
+.kicker{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;color:#5c5346;margin:0 0 8px;}
+.story p{margin:0;font:16px/1.45 Georgia,'Palatino Linotype',serif;}
+#wit{margin-top:10px;font:12px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;color:#5c5346;}
+#poem{margin-top:12px;background:rgba(255,250,242,.94);color:#1a2430;padding:16px;border-left:4px solid #f4e7c3;}
+#poem .who{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;color:#5c5346;margin:0 0 8px;}
+#poem .stanza{margin:10px 0 0;}
+#poem .ln{display:block;font:16px/1.45 Georgia,'Palatino Linotype',serif;}
+#failb{display:none;position:fixed;inset:0;z-index:9;background:#3a1010;color:#fff;padding:18vh 8vw;font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;}
+</style>
+</head>
+<body>
+<img class="plate" id="plate" src="art/gravity/source.jpg" alt="A dark iron weight low on dark cloth in magenta light, and a pale glass sphere up on a brass stand in cyan light">
+<a class="hit" id="prev" href="the-mass-defect.html" aria-label="Previous"></a>
+<a class="hit" id="next" href="orbital-mechanics.html" aria-label="Next"></a>
+<a class="back" href="index.html">WORLD V</a>
+<a class="critic" id="critic" href="outside-gravity.html">THE CRITIC</a>
+<div class="wrap">
+<div class="story">
+  <div class="kicker">FOCUS · SPHERE 7 / 14 · UNIVERSAL GRAVITATION</div>
+  <p>A dark iron weight rests low on dark cloth in magenta light. A pale glass sphere sits up on a thin brass stand in cyan light. Violet light lies along the stand. universal-gravitation names one pull for a stone and a moon. This page does not teach the pull. The page was not run. The lines under this card are this page's own waka, counted five, five, five, seven, seven, five, five, seven, seven, seven, and set as three, then six, then nine. Note G was not run. There is no portrait.</p>
+  <div id="wit"></div>
+</div>
+<div id="poem">
+  <div class="who">3 / 6 / 9 · WAKA · POETICAL SCIENCE · NOT ONE OF THE FOURTEEN</div>
+  <div class="stanza"><span class="ln">Neon holds the weight.</span><span class="ln">Dark weight on the cloth.</span><span class="ln">Pale sphere stays up high.</span></div>
+  <div class="stanza"><span class="ln">Cold light learns the fallen weight.</span><span class="ln">The dark weight keeps a still pull.</span><span class="ln">Nothing here is weighed.</span><span class="ln">Nothing lifts the sphere.</span><span class="ln">The middle keeps one still point.</span><span class="ln">Count stays beside the neon.</span></div>
+  <div class="stanza"><span class="ln">This shelf names the downward pull.</span><span class="ln">Neon paints the dark.</span><span class="ln">Weight is only stone.</span><span class="ln">One sphere is no face.</span><span class="ln">Nothing here is called a face.</span><span class="ln">The machine stays unfinished.</span><span class="ln">Three lines open here.</span><span class="ln">Six lines hold the light.</span><span class="ln">Nine lines close the neon count.</span></div>
+</div>
+</div>
+<div id="failb">THIS PAGE FAILED ITS OWN CHECK.</div>
+<script>
+"use strict";
+var WIT = "LIT · three six nine · waka · sphere 7 / 14";
+var RHYTHM = [5,5,5,7,7,5,5,7,7,7];
+function groups(w) {
+  var m = w.match(/[aeiouy]+/g);
+  return m ? m.length : 0;
+}
+function syl(word) {
+  var w = String(word).toLowerCase().replace(/[^a-z]/g, "");
+  if (!w) return 0;
+  var s = w;
+  if (/[^td]ed$/.test(s)) s = s.slice(0, -2) + "d";
+  if (/[^aeiousxzc]es$/.test(s)) s = s.slice(0, -2) + "s";
+  if (/[^aeiouy]e$/.test(s) && !/[^aeiouy]le$/.test(w)) {
+    var stripped = s.slice(0, -1);
+    if (groups(stripped) > 0) s = stripped;
+  }
+  var gs = s.match(/[aeiouy]+/g) || [];
+  var n = 0;
+  for (var i = 0; i < gs.length; i++) n += gs[i] === "eo" ? 2 : 1;
+  return Math.max(1, n);
+}
+function $(id){return document.getElementById(id);}
+function fail(msg){
+  var box = $("failb");
+  box.style.display = "block";
+  box.textContent = "THIS PAGE FAILED ITS OWN CHECK. " + msg;
+  throw new Error(msg);
+}
+function prove(){
+  var stanzas = document.querySelectorAll("#poem .stanza");
+  if (stanzas.length !== 3) throw new Error("stanzas");
+  var want = [3, 6, 9];
+  var lines = [];
+  for (var i = 0; i < want.length; i++) {
+    var spans = stanzas[i].querySelectorAll("span.ln");
+    if (spans.length !== want[i]) throw new Error("lines");
+    for (var j = 0; j < spans.length; j++) lines.push(spans[j].textContent);
+  }
+  if (lines.length !== 18) throw new Error("eighteen");
+  for (var k = 0; k < lines.length; k++) {
+    var words = lines[k].replace(/[^A-Za-z\s]/g, "").split(/\s+/).filter(Boolean);
+    var sum = 0;
+    for (var w = 0; w < words.length; w++) sum += syl(words[w]);
+    if (sum !== RHYTHM[k % RHYTHM.length]) throw new Error("syllable");
+  }
+  var story = document.querySelector(".story p").textContent;
+  var needles = ["does not teach the pull","was not run","Note G was not run","no portrait","three, then six, then nine"];
+  for (var n = 0; n < needles.length; n++) {
+    if (story.indexOf(needles[n]) === -1) throw new Error("claim");
+  }
+  return WIT;
+}
+try {
+  var got = prove();
+  if (got !== WIT) fail("witness");
+  if ($("critic").getAttribute("href") !== "outside-gravity.html") fail("critic");
+  if ($("plate").getAttribute("src") !== "art/gravity/source.jpg") fail("plate");
+  $("wit").textContent = got;
+} catch (err) {
+  if ($("failb").style.display !== "block") fail(err && err.message ? err.message : "check");
+}
+document.addEventListener("keydown", function (ev) {
+  if (ev.key === "ArrowRight") location.href = "orbital-mechanics.html";
+  if (ev.key === "ArrowLeft") location.href = "the-mass-defect.html";
+});
+</script>
+</body>
+</html>
