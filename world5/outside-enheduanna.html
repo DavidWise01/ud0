@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE OUTSIDE ENHEDUANNA · THE TEMPLE HYMNS</title>
+<style>
+html,body{margin:0;background:#1a1612;color:#f4f6ff;}
+body{font-family:Georgia,'Palatino Linotype',serif;}
+img.plate{display:block;width:min(680px,100%);max-height:62vh;object-fit:contain;margin:0 auto;background:#1a1612;}
+a.back,a.line{position:absolute;top:12px;color:#f7f4ff;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;text-decoration:none;}
+a.back{left:14px;} a.line{right:14px;}
+main{max-width:42rem;margin:0 auto;padding:18px 18px 64px;}
+.kicker{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;color:#ff8b7a;margin:0 0 8px;}
+h1{font-weight:500;letter-spacing:.12em;font-size:22px;margin:0 0 12px;}
+.lead{font-size:17px;line-height:1.45;margin:0 0 16px;}
+.rebuke{display:block;text-decoration:none;color:#f4f6ff;border-left:3px solid #ff8b7a;padding:8px 12px;margin:8px 0;background:rgba(255,255,255,.04);}
+.rebuke b{display:block;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;color:#ffb0a4;font-weight:500;}
+.rebuke span{display:block;margin-top:4px;font-size:15px;line-height:1.4;}
+#wit{margin-top:16px;font:12px ui-monospace,Menlo,Consolas,monospace;color:#ff8b7a;}
+#failb{display:none;background:#3a1010;color:#fff;padding:18px;font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;}
+</style>
+</head>
+<body>
+<a class="back" href="index.html">WORLD V</a>
+<a class="line" href="enheduanna.html">THE ONE</a>
+<img class="plate" id="plate" src="art/enheduanna/critic.jpg" alt="Empty charcoal linen, with no tablet, no reed, and no disk">
+<main>
+  <p class="kicker">OUTSIDE · NOT ONE OF THE 13</p>
+  <h1>THE OUTSIDE ENHEDUANNA</h1>
+  <p class="lead" id="lead">This thirteen is a shelf of pictures from the DavidWise01 name index, not a measurement. The forty-two temple hymns are cited history. This page did not count them. A later subscript calls her the compiler, and authorship of all forty-two is not settled. The poem's 3/6/9 is this shelf's own line count and is not one of the thirteen. This thirteen is not the thirteen symbols. Note G was not run. There is no portrait. I stand outside the ring and do not join it.</p>
+  <a class="rebuke" data-slug="the-anonymous" href="the-anonymous.html"><b>THE ANONYMOUS</b><span>A leaning stack of blank tablets, and no name on them. The page was not opened.</span></a>
+  <a class="rebuke" data-slug="the-first-tablet" href="the-first-tablet.html"><b>THE FIRST TABLET</b><span>One blank tablet stands alone. The myth page was not rebuilt.</span></a>
+  <a class="rebuke" data-slug="the-archive" href="the-archive.html"><b>THE ARCHIVE</b><span>A neat stack, mostly edges. They were not counted. The gallery was not rebuilt.</span></a>
+  <a class="rebuke" data-slug="authorship" href="authorship.html"><b>AUTHORSHIP</b><span>One tablet lies across another. The catalog was not rebuilt.</span></a>
+  <a class="rebuke" data-slug="the-chain" href="the-chain.html"><b>THE CHAIN</b><span>Three blank tablets in a row. This three is the picture, not a hymn count. The chain page was not rebuilt.</span></a>
+  <a class="rebuke" data-slug="the-honest-co-author" href="the-honest-co-author.html"><b>THE HONEST CO-AUTHOR</b><span>A smaller blank tablet rests on a larger one. The audit page was not rebuilt.</span></a>
+  <a class="rebuke" data-slug="enheduanna" href="enheduanna.html"><b>ENHEDUANNA</b><span>The stack, the tablet, the reed, and the disk are one picture. The hymn count was not made here. The poem's lines are the page's own.</span></a>
+  <a class="rebuke" data-slug="the-transcriber" href="the-transcriber.html"><b>THE TRANSCRIBER</b><span>The reed lies across the tablet and the disk. The transcriber stack was not rebuilt.</span></a>
+  <a class="rebuke" data-slug="the-sealing-bench" href="the-sealing-bench.html"><b>THE SEALING BENCH</b><span>Tablet and disk, and the reed is gone. The bench page was not opened.</span></a>
+  <a class="rebuke" data-slug="the-compiler-hourglass" href="the-compiler-hourglass.html"><b>THE COMPILER HOURGLASS</b><span>A neat stack with one reed across the top. Gathered, not timed. The hourglass page was not opened.</span></a>
+  <a class="rebuke" data-slug="the-caesura" href="the-caesura.html"><b>THE CAESURA</b><span>A tablet broken across a clean gap, a reed beside it. The caesura page was not opened.</span></a>
+  <a class="rebuke" data-slug="the-birthplace" href="the-birthplace.html"><b>THE BIRTHPLACE</b><span>The pale disk alone. The tablet and the reed are gone. The birthplace page was not opened.</span></a>
+  <a class="rebuke" data-slug="the-city" href="the-city.html"><b>THE CITY</b><span>A short row of blank tablets and the disk at the right end. They were not counted. The city page was not opened.</span></a>
+  <div id="wit"></div>
+</main>
+<div id="failb">THIS PAGE FAILED ITS OWN CHECK.</div>
+<script>
+"use strict";
+var WIT = "LIT · 6 + 1 + 6 = 13 · critic outside";
+var thirteen = ["the-anonymous","the-first-tablet","the-archive","authorship","the-chain","the-honest-co-author","enheduanna","the-transcriber","the-sealing-bench","the-compiler-hourglass","the-caesura","the-birthplace","the-city"];
+function fail(msg){
+  var box = document.getElementById("failb");
+  box.style.display = "block";
+  box.textContent = "THIS PAGE FAILED ITS OWN CHECK. " + msg;
+  throw new Error(msg);
+}
+try {
+  if (thirteen.length !== 13) fail("count");
+  if (thirteen.indexOf("outside-enheduanna") !== -1) fail("inside");
+  if (thirteen[6] !== "enheduanna") fail("focus");
+  var lead = document.getElementById("lead").textContent;
+  ["not a measurement", "forty-two", "did not count", "compiler", "not settled", "cited history", "not the thirteen symbols", "3/6/9", "not one of the thirteen", "was not run", "no portrait"].forEach(function (w) {
+    if (lead.indexOf(w) === -1) fail(w);
+  });
+  if (document.getElementById("plate").getAttribute("src") !== "art/enheduanna/critic.jpg") fail("plate");
+  var left = 0, right = 0;
+  for (var i = 0; i < thirteen.length; i++) {
+    if (i < 6) left++;
+    else if (i > 6) right++;
+    var node = document.querySelector('.rebuke[data-slug="' + thirteen[i] + '"]');
+    if (!node || node.textContent.replace(/\s/g, "").length < 40) fail("rebuke " + thirteen[i]);
+  }
+  if (left !== 6 || right !== 6) fail("wings");
+  if (document.querySelectorAll(".rebuke").length !== 13) fail("rebukes");
+  document.getElementById("wit").textContent = WIT;
+} catch (err) {
+  if (document.getElementById("failb").style.display !== "block") fail(err && err.message ? err.message : "check");
+}
+</script>
+</body>
+</html>
