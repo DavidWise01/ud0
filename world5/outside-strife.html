@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE OUTSIDE STRIFE · STRIFE</title>
+<style>
+html,body{margin:0;background:#141210;color:#f4f6ff;}
+body{font-family:Georgia,'Palatino Linotype',serif;}
+img.plate{display:block;width:min(680px,100%);max-height:62vh;object-fit:contain;margin:0 auto;background:#141210;}
+a.back,a.line{position:absolute;top:12px;color:#f7f4ff;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;text-decoration:none;}
+a.back{left:14px;} a.line{right:14px;}
+main{max-width:42rem;margin:0 auto;padding:18px 18px 64px;}
+.kicker{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;color:#ff8b7a;margin:0 0 8px;}
+h1{font-weight:500;letter-spacing:.12em;font-size:22px;margin:0 0 12px;}
+.lead{font-size:17px;line-height:1.45;margin:0 0 16px;}
+.rebuke{display:block;text-decoration:none;color:#f4f6ff;border-left:3px solid #ff8b7a;padding:8px 12px;margin:8px 0;background:rgba(255,255,255,.04);}
+.rebuke b{display:block;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;color:#ffb0a4;font-weight:500;}
+.rebuke span{display:block;margin-top:4px;font-size:15px;line-height:1.4;}
+#wit{margin-top:16px;font:12px ui-monospace,Menlo,Consolas,monospace;color:#ff8b7a;}
+#failb{display:none;background:#3a1010;color:#fff;padding:18px;font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;}
+</style>
+</head>
+<body>
+<a class="back" href="index.html">WORLD V</a>
+<a class="line" href="strife.html">THE ONE</a>
+<img class="plate" id="plate" src="art/strife/critic.jpg" alt="Empty charcoal linen, with no stone">
+<main>
+  <p class="kicker">OUTSIDE · NOT ONE OF THE 13</p>
+  <h1>THE OUTSIDE STRIFE</h1>
+  <p class="lead" id="lead">This thirteen is a shelf of pictures from the DavidWise01 name index, not a strategy. The draw was strife. The left six are one stone. The right six are two stones and a gap. The strife page was not run. This page did not play a game and did not fight a war. The poem's 3/6/9 is this shelf's own line count and is not one of the thirteen. This thirteen is not the thirteen symbols. Note G was not run. There is no portrait. I stand outside the ring and do not join it.</p>
+  <a class="rebuke" data-slug="the-rarefaction" href="the-rarefaction.html"><b>THE RAREFACTION</b><span>One pale stone in the middle of the linen. The rarefaction page was not opened. This picture is not a measured thinning.</span></a>
+  <a class="rebuke" data-slug="the-tension-model" href="the-tension-model.html"><b>THE TENSION MODEL</b><span>The stone is closer and still whole. The tension-model page was not opened, and a model was not run.</span></a>
+  <a class="rebuke" data-slug="the-attention-fracture" href="the-attention-fracture.html"><b>THE ATTENTION FRACTURE</b><span>The stone sits a little lower, and the stone is whole. The attention-fracture page was not opened.</span></a>
+  <a class="rebuke" data-slug="deterrence" href="deterrence.html"><b>DETERRENCE</b><span>A small stone stays in the lower right. The page names not-fighting, and it was not run.</span></a>
+  <a class="rebuke" data-slug="the-mediator" href="the-mediator.html"><b>THE MEDIATOR</b><span>The long way of the stone runs up the linen. The mediator page was not opened, and this picture settles nothing.</span></a>
+  <a class="rebuke" data-slug="the-minimax" href="the-minimax.html"><b>THE MINIMAX</b><span>A smaller rounder stone sits in the middle. The minimax page was not opened. This picture is not a search.</span></a>
+  <a class="rebuke" data-slug="strife" href="strife.html"><b>STRIFE</b><span>One stone above two stones, on one cloth. The page was not run. The poem's lines are the page's own.</span></a>
+  <a class="rebuke" data-slug="the-war-of-attrition" href="the-war-of-attrition.html"><b>THE WAR OF ATTRITION</b><span>Two stones sit apart, one higher than the other. The war-of-attrition page was not opened. This picture is not a campaign.</span></a>
+  <a class="rebuke" data-slug="the-hawk-dove" href="the-hawk-dove.html"><b>THE HAWK DOVE</b><span>The two stones are closer, and linen lies between them. The hawk-dove page was not opened.</span></a>
+  <a class="rebuke" data-slug="the-prisoners-dilemma" href="the-prisoners-dilemma.html"><b>THE PRISONERS DILEMMA</b><span>The two stones sit farther apart. The prisoners-dilemma page was not opened. This picture is not a choice.</span></a>
+  <a class="rebuke" data-slug="the-war-of-the-flowers" href="the-war-of-the-flowers.html"><b>THE WAR OF THE FLOWERS</b><span>Two small stones sit near the bottom. The page is a catalogued book, and it was not opened here.</span></a>
+  <a class="rebuke" data-slug="strung-between" href="strung-between.html"><b>STRUNG BETWEEN</b><span>Linen fills the span between two stones. The page was not run. These stones do not sing.</span></a>
+  <a class="rebuke" data-slug="game-theory" href="game-theory.html"><b>GAME THEORY</b><span>Two stones sit across from each other. The page names rivals, and it was not run. This picture is not a strategy.</span></a>
+  <div id="wit"></div>
+</main>
+<div id="failb">THIS PAGE FAILED ITS OWN CHECK.</div>
+<script>
+"use strict";
+var WIT = "LIT · 6 + 1 + 6 = 13 · critic outside";
+var thirteen = ["the-rarefaction","the-tension-model","the-attention-fracture","deterrence","the-mediator","the-minimax","strife","the-war-of-attrition","the-hawk-dove","the-prisoners-dilemma","the-war-of-the-flowers","strung-between","game-theory"];
+function fail(msg){
+  var box = document.getElementById("failb");
+  box.style.display = "block";
+  box.textContent = "THIS PAGE FAILED ITS OWN CHECK. " + msg;
+  throw new Error(msg);
+}
+try {
+  if (thirteen.length !== 13) fail("count");
+  if (thirteen.indexOf("outside-strife") !== -1) fail("inside");
+  if (thirteen[6] !== "strife") fail("focus");
+  var leadText = document.getElementById("lead").textContent;
+  ["not a strategy","was not run","did not play","did not fight","3/6/9","not one of the thirteen","not the thirteen symbols","no portrait"].forEach(function (w) {
+    if (leadText.indexOf(w) === -1) fail(w);
+  });
+  if (document.getElementById("plate").getAttribute("src") !== "art/strife/critic.jpg") fail("plate");
+  var left = 0, right = 0;
+  for (var i = 0; i < thirteen.length; i++) {
+    if (i < 6) left++;
+    else if (i > 6) right++;
+    var node = document.querySelector('.rebuke[data-slug="' + thirteen[i] + '"]');
+    if (!node || node.textContent.replace(/\s/g, "").length < 40) fail("rebuke " + thirteen[i]);
+  }
+  if (left !== 6 || right !== 6) fail("wings");
+  if (document.querySelectorAll(".rebuke").length !== 13) fail("rebukes");
+  document.getElementById("wit").textContent = WIT;
+} catch (err) {
+  if (document.getElementById("failb").style.display !== "block") fail(err && err.message ? err.message : "check");
+}
+</script>
+</body>
+</html>
