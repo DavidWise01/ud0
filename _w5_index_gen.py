@@ -20,8 +20,10 @@ old_n=len(re.findall(r'<a class="sph"',blk)); n=len(sp)
 new=re.sub(r'<span class="wcount">\d+ spheres',f'<span class="wcount">{n} spheres',new)
 new=re.sub(r'(<span class="apc">5 rooms &middot; )\d+',rf'\g<1>{n}',new)
 t=s[:a]+new+s[b:]
-if n!=old_n:
-    def bump(m): v=int(m.group(1).replace(',',''))+n-old_n; return f'{v:,}'+m.group(2)
-    t=re.sub(r"(4,181)( spheres)",bump,t); t=re.sub(r"<b>(4,181)</b>( spheres)",lambda m: "<b>"+f"{int(m.group(1).replace(',',''))+n-old_n:,}"+"</b>"+m.group(2),t)
+if n!=old_n:  # shift the corpus totals by the change in World V entries (works for any current total)
+    shift=lambda v: f"{int(v.replace(',',''))+n-old_n:,}"
+    t=re.sub(r'(\d[\d,]*)( spheres \+ 8 stewards)',lambda m: shift(m.group(1))+m.group(2),t)
+    t=re.sub(r'<b>(\d[\d,]*)</b>( spheres \+ 8 stewards)',lambda m: '<b>'+shift(m.group(1))+'</b>'+m.group(2),t)
+    t=re.sub(r'(\d[\d,]*)( spheres &mdash; name, domain)',lambda m: shift(m.group(1))+m.group(2),t)
 open(out,'w',encoding='utf-8').write(t)
 print('entries',old_n,'->',n,'| block identical to input:',new==blk)
