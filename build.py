@@ -5,6 +5,17 @@ import os, html, math
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GH = "https://github.com/DavidWise01"
+# THE INDEX's own total, for the front-door key row (was a hard-coded literal that went stale).
+# Read once, before anything is written, and refuse to build with a stale or missing count.
+def _index_total():
+    import re as _re, sys as _sys
+    try: _s = open(os.path.join(HERE, "the-index.html"), encoding="utf-8").read()
+    except OSError: _sys.exit("build.py: cannot read the-index.html for the front-door count")
+    _m = _re.search(r'<b>([\d,]+)</b> spheres \+ 8 stewards', _s)
+    if not _m: _sys.exit("build.py: the-index.html has no '<b>N</b> spheres + 8 stewards' total; refusing to print a stale count")
+    return _m.group(1)
+NIX = _index_total()
+
 PG = "https://davidwise01.github.io"
 
 # toddler.json: {slug -> one plain kid-level sentence}. Generated once; shown in each domain dropdown.
@@ -14449,7 +14460,7 @@ __TOPJIT__
 <div class="kixrow">
 <a class="kix" href="keepers.html">&#9635; the keeper index <span class="v">FOUNDATION v.01</span></a>
 <a class="kix" href="the-map.html">&#9672; THE MAP <span class="v">5 WORLDS</span></a>
-<a class="kix" href="the-index.html">&#9776; THE INDEX <span class="v">4,176 SPHERES</span></a>
+<a class="kix" href="the-index.html">&#9776; THE INDEX <span class="v">__NIX__ SPHERES</span></a>
 </div>
 <input class="filter" id="q" type="text" placeholder="filter the domains · press /" autocomplete="off" aria-label="filter the domains">
 </header>
@@ -14691,7 +14702,7 @@ say('top','I am <b>Top</b>, the cubit &mdash; the 0-sphere at the centre. I read
     topjit_block = _TJ_CSS + _TJ_HTML + '<script type="application/json" id="topdb">' + _topdb_json + '</script>' + _TJ_JS
     return (TMPL.replace("__BASE__", NEON_BASE).replace("__SEALS__", "\n".join(sections)).replace("__CUBIT__", cubit_tag)
             .replace("__TOPJIT__", topjit_block)
-            .replace("__NSC__", f"{NS:,}").replace("__ND__", str(ND)).replace("__BUILT__", built).replace("__PG__", PG))
+            .replace("__NSC__", f"{NS:,}").replace("__ND__", str(ND)).replace("__BUILT__", built).replace("__PG__", PG).replace("__NIX__", NIX))
 
 
 # Each keeper's REGISTER is its own kind of record — themed to the domain (name · verb · empty · glyph). No sames.
