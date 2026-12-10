@@ -14461,6 +14461,11 @@ __TOPJIT__
 <a class="kix" href="keepers.html">&#9635; the keeper index <span class="v">FOUNDATION v.01</span></a>
 <a class="kix" href="the-map.html">&#9672; THE MAP <span class="v">5 WORLDS</span></a>
 <a class="kix" href="the-index.html">&#9776; THE INDEX <span class="v">__NIX__ SPHERES</span></a>
+<a class="kix" href="the-volume.html">&#9671; THE VOLUME <span class="v">THE DIAMOND</span></a>
+<a class="kix" href="the-i13-constellation.html">&#10022; THE i13 CONSTELLATION <span class="v">compIle 13 &middot; the cosmos</span></a>
+<a class="kix" href="the-loom.html">&#9636; THE LOOM <span class="v">the hyper-bridges &middot; worlds woven</span></a>
+<a class="kix" href="palindromeda-suggestion-box.html">&#9672; THE SUGGESTION BOX <span class="v">PALINDROMEDA &middot; running</span></a>
+<a class="kix" href="world2/agent-grounding.html">&#9635; AGENT GROUNDING <span class="v">FORMAL VALIDITY ≠ EMPIRICAL TRUTH</span></a>
 </div>
 <input class="filter" id="q" type="text" placeholder="filter the domains · press /" autocomplete="off" aria-label="filter the domains">
 </header>
