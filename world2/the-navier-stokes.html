@@ -133,7 +133,7 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);color:v
   <div class="flow">&#9660; &nbsp; the balance emits a residual &nbsp; &#9660;</div>
 
   <div class="win panel"><span class="no">8</span><h2>DATA OUT — the result <span class="tag t-out">out &#8595;</span></h2>
-   <p>What the machine proves: the exact Poiseuille profile makes the steady momentum residual <b>G + &mu;v<sub>x</sub>&Prime;(y)</b> vanish to a finite-difference tolerance of <b class="k">1e&minus;9</b> at every y; setting <b>&mu;=0</b> removes the viscous term exactly (Euler); at low Reynolds number the inertial-to-viscous ratio equals <b>Re</b> and vanishes (Stokes); and the convective term scales as <b>a&sup2;</b> under v &rarr; a&middot;v &mdash; nonlinear, by measurement.</p>
+   <p>What the machine proves: the exact Poiseuille profile makes the steady momentum residual <b>G + &mu;v<sub>x</sub>&Prime;(y)</b> vanish to a rounding-scaled tolerance (max(1e&minus;9, 8&epsilon;GH&sup2;/h&sup2;), at most 1.6e&minus;8 here) at every y; setting <b>&mu;=0</b> removes the viscous term exactly (Euler); at low Reynolds number the inertial-to-viscous ratio equals <b>Re</b> and vanishes (Stokes); and the convective term scales as <b>a&sup2;</b> under v &rarr; a&middot;v &mdash; nonlinear, by measurement.</p>
    <div id="litbadge"></div>
    <p class="small">The blue team's witness (left) re-checks these live; the red team (right) tries to make them wrong.</p>
   </div>
@@ -173,6 +173,11 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);color:v
 
 let DROP_VISCOUS = false;   // TAMPER flag: drops mu*lap(v); the witness must catch it
 
+// v0+1 fix (2026-12-10): the steady residual is compared against a rounding-scaled tolerance, not a fixed 1e-9.
+// A centred second difference of a parabola carries rounding of about eps*G*H^2/h^2; the worst measured ratio over all
+// 20,280 slider settings is 1.26, so k = 8 gives 6x margin. The largest tolerance (1.6e-8) is still far below any
+// tampered residual (G >= 0.2), so dropping the viscous term still turns the witness red.
+function resTol(G, H, h){ return Math.max(1e-9, 8*Number.EPSILON*G*H*H/(h*h)); }
 function vxProfile(y, G, mu, H){ return (G/(2*mu))*(H*H - y*y); }        // exact parabola
 function d2vx(y, G, mu, H, h){                                            // finite-difference v_x''(y)
  return (vxProfile(y+h,G,mu,H) - 2*vxProfile(y,G,mu,H) + vxProfile(y-h,G,mu,H))/(h*h);
@@ -222,10 +227,10 @@ function selfcheck(){
  const save=DROP_VISCOUS; DROP_VISCOUS=false;
  const G=2.0, mu=0.5, H=1.0, h=1e-3;
 
- // (A) exact Poiseuille solution drives the steady residual to zero to the 1e-9 FD tolerance
+ // (A) exact Poiseuille solution drives the steady residual to zero to the rounding tolerance resTol (v0+1)
  let maxres=0;
  for(let y=-0.9; y<=0.9001; y+=0.3){ maxres=Math.max(maxres, Math.abs(poiseuilleResidual(y,G,mu,H,h))); }
- t(maxres<1e-9, "Poiseuille residual must vanish to 1e-9, got "+maxres);
+ t(maxres<resTol(G,H,h), "Poiseuille residual must vanish to the rounding tolerance, got "+maxres);
  t(Math.abs(vxProfile(0,G,mu,H)-2.0)<1e-12, "centreline v_max must equal G*H^2/(2 mu)=2");
 
  // (B) EULER limit: mu=0 removes the viscous term exactly; mu>0 it is present
@@ -313,7 +318,7 @@ function render(){
  const vmax = vxProfile(0,G,mu,H);
  const Re = reynolds(rho, vmax, H, mu);
 
- const balanced = Math.abs(res)<1e-9;
+ const balanced = Math.abs(res)<resTol(G,H,1e-3);
  $("verdict").textContent = balanced ? "BALANCED · residual ≈ 0" : "UNBALANCED · residual = "+res.toFixed(3);
  $("verdict").className = "verdict "+(balanced?"ok":"no");
 
@@ -361,7 +366,7 @@ function audit(){
  const reOK = Math.abs(inertViscRatio(1,1,1,0.5)-reynolds(1,1,1,0.5))<1e-12;
  const c1=convectiveTG([0.7,0.4],1), ca=convectiveTG([0.7,0.4],3);
  const nonlin = Math.abs(ca[0]-9*c1[0])<1e-9;
- const resOK = Math.abs(res)<1e-9;
+ const resOK = Math.abs(res)<resTol(G,H,h);
  const ok = resOK && euler0 && reOK && nonlin;
  el.innerHTML = '<span class="badge '+(ok?'pass':'failb')+'">'+(ok?'✓ WITNESS — holds':'✗ WITNESS — broken')+'</span>'
   + '<div class="small" style="margin-top:6px">Poiseuille residual: <b style="color:'+(resOK?'var(--gr)':'var(--wall)')+'">'+res.toFixed(3)+'</b> (want 0) &nbsp;·&nbsp; Euler &mu;=0 &rarr; 0: <b class="k">'+euler0+'</b> &nbsp;·&nbsp; ratio=Re: <b class="k">'+reOK+'</b> &nbsp;·&nbsp; conv &prop; a&sup2;: <b class="k">'+nonlin+'</b>'
