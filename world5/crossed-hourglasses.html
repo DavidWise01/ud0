@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CROSSED HOURGLASSES · HOURGLASS</title>
+<style>
+html,body{margin:0;background:#efe6d4;color:#1c1915;}
+body{font-family:Georgia,'Palatino Linotype',serif;}
+a.hit{position:fixed;top:0;height:100%;width:18%;z-index:2;display:block;}
+#prev{left:0;} #next{right:0;}
+a.back,a.critic{position:fixed;z-index:4;top:14px;color:#1c1915;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-decoration:none;background:#efe6d4;padding:4px 6px;}
+a.back{left:14px;} a.critic{right:14px;}
+article{max-width:40rem;margin:0 auto;padding:56px 18px 72px;}
+.running{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;border-top:2px solid #1c1915;border-bottom:1px solid #1c1915;padding:8px 0;margin:0 0 16px;}
+.kicker{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;color:#6b4b2a;margin:0 0 8px;}
+h1{font-weight:500;font-size:28px;letter-spacing:.04em;margin:0 0 8px;line-height:1.15;}
+.by{font:12px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;margin:0 0 16px;color:#3d3428;}
+.label{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase;margin:16px 0 6px;}
+.abs,.note{margin:0;font:17px/1.45 Georgia,'Palatino Linotype',serif;}
+.abs{border-left:4px solid #c2185b;padding-left:12px;}
+figure{margin:8px 0 0;}
+canvas.plate{display:block;width:100%;height:auto;background:#f4efe6;border:1px solid #1c1915;}
+figcaption{font:14px/1.4 Georgia,'Palatino Linotype',serif;margin-top:8px;}
+#wit{margin-top:14px;font:12px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;color:#3d3428;}
+#poem{margin-top:16px;padding:12px 0 0;border-top:1px solid #1c1915;}
+#poem .who{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;color:#6b4b2a;margin:0 0 8px;}
+#poem .stanza{margin:10px 0 0;}
+#poem .ln{display:block;font:16px/1.45 Georgia,'Palatino Linotype',serif;}
+#failb{display:none;position:fixed;inset:0;z-index:9;background:#6b1d1d;color:#fff;padding:18vh 8vw;font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;}
+
+</style>
+</head>
+<body>
+<article>
+  <div class="running">World V Journal · Hourglass · Sphere 5 / 14 · 15 December 2026</div>
+  <p class="kicker">MINUS · SPHERE 5 / 14 · CROSSED HOURGLASSES</p>
+  <h1>Crossed Hourglasses</h1>
+  <p class="by">AMBER · crossed-hourglasses · the index name · the page was not opened</p>
+  <p class="label">Abstract</p>
+  <p class="abs" id="abs">Two necks cross on the cloth. crossed-hourglasses is a name on the index. The page was not opened. This page does not teach the cross. No length was measured. This is not a published measurement. There is no portrait.</p>
+  <p class="label">Plate</p>
+  <figure>
+    <canvas class="plate" id="plate" width="640" height="800" aria-label="A journal plate with two necks crossing"></canvas>
+    <figcaption>Fig. 1. Two necks cross. The cross is a picture.</figcaption>
+  </figure>
+  <p class="label">Note</p>
+  <p class="note" id="note">The plate is a picture. It is not a published measurement.</p>
+  
+  <div id="wit"></div>
+</article>
+<a class="hit" id="prev" href="the-mirror-hourglass.html" aria-label="Previous"></a>
+<a class="hit" id="next" href="attention-hourglass.html" aria-label="Next"></a>
+<a class="back" href="index.html#hourglass">WORLD V</a>
+<a class="critic" id="critic" href="outside-hourglass.html">THE CRITIC</a>
+<div id="failb">THIS PAGE FAILED ITS OWN CHECK.</div>
+<script>
+"use strict";
+var WIT = "LIT \u00b7 two necks cross \u00b7 sphere 5 / 14";
+function px(ctx, x, y) {
+  var d = ctx.getImageData(x, y, 1, 1).data;
+  return [d[0], d[1], d[2]];
+}
+function isCyan(p) { return p[0] < 40 && p[1] > 110 && p[2] > 140; }
+function isMag(p) { return p[0] > 160 && p[1] < 60 && p[2] > 60 && p[2] < 140; }
+function isPaper(p) { return p[0] > 220 && p[1] > 210 && p[2] > 200; }
+function isInk(p) { return p[0] < 50 && p[1] < 50 && p[2] < 50; }
+function isViolet(p) { return p[0] > 80 && p[0] < 150 && p[1] < 70 && p[2] > 180; }
+function paper(ctx) {
+  ctx.fillStyle = "#f4efe6";
+  ctx.fillRect(0, 0, 640, 800);
+  ctx.fillStyle = "#1c1915";
+  ctx.fillRect(16, 16, 608, 3);
+  ctx.fillRect(16, 781, 608, 3);
+  ctx.fillRect(16, 16, 3, 768);
+  ctx.fillRect(621, 16, 3, 768);
+}
+function glass(ctx) {
+  ctx.fillStyle = "#1c1915";
+  ctx.fillRect(180, 140, 280, 6);
+  ctx.fillRect(180, 140, 6, 206);
+  ctx.fillRect(454, 140, 6, 206);
+  ctx.fillRect(180, 340, 100, 6);
+  ctx.fillRect(360, 340, 100, 6);
+  ctx.fillRect(280, 340, 6, 120);
+  ctx.fillRect(354, 340, 6, 120);
+  ctx.fillRect(180, 454, 100, 6);
+  ctx.fillRect(360, 454, 100, 6);
+  ctx.fillRect(180, 454, 6, 206);
+  ctx.fillRect(454, 454, 6, 206);
+  ctx.fillRect(180, 654, 280, 6);
+}
+function upperSand(ctx) {
+  ctx.fillStyle = "#c2185b";
+  ctx.fillRect(200, 170, 240, 150);
+}
+function lowerSand(ctx) {
+  ctx.fillStyle = "#0891b2";
+  ctx.fillRect(200, 490, 240, 140);
+}
+function neckTick(ctx) {
+  ctx.fillStyle = "#6d28d9";
+  ctx.fillRect(300, 380, 40, 40);
+}
+function smallGlass(ctx, x) {
+  ctx.fillStyle = "#1c1915";
+  ctx.fillRect(x, 150, 200, 5);
+  ctx.fillRect(x, 150, 5, 190);
+  ctx.fillRect(x + 195, 150, 5, 190);
+  ctx.fillRect(x, 335, 65, 5);
+  ctx.fillRect(x + 135, 335, 65, 5);
+  ctx.fillRect(x + 65, 335, 5, 90);
+  ctx.fillRect(x + 130, 335, 5, 90);
+  ctx.fillRect(x, 420, 65, 5);
+  ctx.fillRect(x + 135, 420, 65, 5);
+  ctx.fillRect(x, 420, 5, 190);
+  ctx.fillRect(x + 195, 420, 5, 190);
+  ctx.fillRect(x, 605, 200, 5);
+}
+function smallUpper(ctx, x) {
+  ctx.fillStyle = "#c2185b";
+  ctx.fillRect(x + 24, 180, 152, 130);
+}
+function smallLower(ctx, x) {
+  ctx.fillStyle = "#0891b2";
+  ctx.fillRect(x + 24, 450, 152, 130);
+}
+function stroke(ctx, x0, y0, x1, y1) {
+  ctx.fillStyle = "#1c1915";
+  var n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
+  for (var i = 0; i <= n; i++) {
+    var x = Math.round(x0 + (x1 - x0) * i / n);
+    var y = Math.round(y0 + (y1 - y0) * i / n);
+    ctx.fillRect(x, y, 2, 2);
+  }
+}
+function drawHolds(ctx) {
+  paper(ctx);
+  upperSand(ctx);
+  glass(ctx);
+  if (!isMag(px(ctx, 320, 240))) throw new Error("upper");
+  if (!isPaper(px(ctx, 320, 560))) throw new Error("lower");
+  if (!isPaper(px(ctx, 320, 400))) throw new Error("neck");
+  if (!isInk(px(ctx, 183, 220))) throw new Error("wall");
+  if (!isPaper(px(ctx, 80, 400))) throw new Error("cloth");
+}
+function drawAudit(ctx) {
+  paper(ctx);
+  upperSand(ctx);
+  var ys = [168, 230, 292, 354];
+  ctx.fillStyle = "#1c1915";
+  for (var i = 0; i < ys.length; i++) ctx.fillRect(64, ys[i], 12, 36);
+  glass(ctx);
+  if (ys.length !== 4) throw new Error("four");
+  if (!isMag(px(ctx, 320, 240))) throw new Error("upper");
+  for (var j = 0; j < ys.length; j++) {
+    if (!isInk(px(ctx, 70, ys[j] + 8))) throw new Error("tick");
+  }
+  if (!isPaper(px(ctx, 70, 430))) throw new Error("fifth");
+}
+function drawWave(ctx) {
+  paper(ctx);
+  var ys = [176, 206, 236, 266, 296];
+  ctx.fillStyle = "#c2185b";
+  for (var i = 0; i < ys.length; i++) ctx.fillRect(210, ys[i], 220, 16);
+  glass(ctx);
+  if (ys.length !== 5) throw new Error("five");
+  for (var j = 0; j < ys.length; j++) {
+    if (!isMag(px(ctx, 320, ys[j] + 8))) throw new Error("band");
+  }
+  if (!isPaper(px(ctx, 320, 198))) throw new Error("gap");
+  if (!isPaper(px(ctx, 320, 560))) throw new Error("lower");
+}
+function drawMirror(ctx) {
+  paper(ctx);
+  smallUpper(ctx, 70);
+  smallUpper(ctx, 370);
+  smallGlass(ctx, 70);
+  smallGlass(ctx, 370);
+  if (!isMag(px(ctx, 170, 245))) throw new Error("left");
+  if (!isMag(px(ctx, 470, 245))) throw new Error("right");
+  if (!isPaper(px(ctx, 170, 515))) throw new Error("lowleft");
+  if (!isPaper(px(ctx, 470, 515))) throw new Error("lowright");
+  if (!isInk(px(ctx, 72, 200))) throw new Error("wall");
+  if (!isPaper(px(ctx, 320, 300))) throw new Error("between");
+}
+function drawCrossed(ctx) {
+  paper(ctx);
+  stroke(ctx, 140, 160, 500, 640);
+  stroke(ctx, 500, 160, 140, 640);
+  ctx.fillStyle = "#c2185b";
+  ctx.fillRect(230, 190, 36, 36);
+  ctx.fillRect(374, 190, 36, 36);
+  if (!isInk(px(ctx, 320, 400))) throw new Error("cross");
+  if (!isInk(px(ctx, 200, 240))) throw new Error("arm");
+  if (!isInk(px(ctx, 440, 240))) throw new Error("other");
+  if (!isMag(px(ctx, 248, 208))) throw new Error("leftsand");
+  if (!isMag(px(ctx, 392, 208))) throw new Error("rightsand");
+}
+function drawAttention(ctx) {
+  paper(ctx);
+  upperSand(ctx);
+  neckTick(ctx);
+  glass(ctx);
+  if (!isMag(px(ctx, 320, 240))) throw new Error("upper");
+  if (!isViolet(px(ctx, 320, 400))) throw new Error("tick");
+  if (!isPaper(px(ctx, 320, 560))) throw new Error("lower");
+}
+function drawFocus(ctx) {
+  paper(ctx);
+  upperSand(ctx);
+  lowerSand(ctx);
+  neckTick(ctx);
+  glass(ctx);
+  if (!isMag(px(ctx, 320, 240))) throw new Error("upper");
+  if (!isViolet(px(ctx, 320, 400))) throw new Error("neck");
+  if (!isCyan(px(ctx, 320, 560))) throw new Error("lower");
+  if (!isPaper(px(ctx, 80, 400))) throw new Error("cloth");
+  if (!isInk(px(ctx, 183, 220))) throw new Error("wall");
+}
+function drawLower(ctx) {
+  paper(ctx);
+  lowerSand(ctx);
+  glass(ctx);
+  if (!isCyan(px(ctx, 320, 560))) throw new Error("lower");
+  if (!isPaper(px(ctx, 320, 240))) throw new Error("upper");
+  if (!isPaper(px(ctx, 320, 400))) throw new Error("neck");
+  if (!isInk(px(ctx, 183, 500))) throw new Error("wall");
+}
+function drawDoubled(ctx) {
+  paper(ctx);
+  smallLower(ctx, 70);
+  smallLower(ctx, 370);
+  smallGlass(ctx, 70);
+  smallGlass(ctx, 370);
+  if (!isCyan(px(ctx, 170, 515))) throw new Error("left");
+  if (!isCyan(px(ctx, 470, 515))) throw new Error("right");
+  if (!isPaper(px(ctx, 170, 245))) throw new Error("upleft");
+  if (!isPaper(px(ctx, 470, 245))) throw new Error("upright");
+  if (!isInk(px(ctx, 372, 200))) throw new Error("wall");
+}
+function drawPoints(ctx) {
+  paper(ctx);
+  lowerSand(ctx);
+  var dots = [[48, 48], [576, 48], [48, 728], [576, 728]];
+  ctx.fillStyle = "#1c1915";
+  for (var i = 0; i < dots.length; i++) ctx.fillRect(dots[i][0], dots[i][1], 16, 16);
+  glass(ctx);
+  if (dots.length !== 4) throw new Error("four");
+  if (!isCyan(px(ctx, 320, 560))) throw new Error("lower");
+  if (!isPaper(px(ctx, 320, 240))) throw new Error("upper");
+  for (var j = 0; j < dots.length; j++) {
+    if (!isInk(px(ctx, dots[j][0] + 8, dots[j][1] + 8))) throw new Error("point");
+  }
+}
+function cellGrid(ctx, x0, y0, filled) {
+  var s = 34, g = 18, centers = [];
+  for (var r = 0; r < 3; r++) {
+    for (var c = 0; c < 3; c++) {
+      var x = x0 + c * (s + g);
+      var y = y0 + r * (s + g);
+      centers.push([x + 17, y + 17, x + 17, y + 1]);
+      if (filled) {
+        ctx.fillStyle = "#0891b2";
+        ctx.fillRect(x, y, s, s);
+      } else {
+        ctx.fillStyle = "#1c1915";
+        ctx.fillRect(x, y, s, 3);
+        ctx.fillRect(x, y + s - 3, s, 3);
+        ctx.fillRect(x, y, 3, s);
+        ctx.fillRect(x + s - 3, y, 3, s);
+      }
+    }
+  }
+  return centers;
+}
+function drawPile(ctx) {
+  paper(ctx);
+  var centers = cellGrid(ctx, 210, 500, true);
+  glass(ctx);
+  if (centers.length !== 9) throw new Error("nine");
+  for (var i = 0; i < centers.length; i++) {
+    if (!isCyan(px(ctx, centers[i][0], centers[i][1]))) throw new Error("cell");
+  }
+  if (!isPaper(px(ctx, 400, 517))) throw new Error("tenth");
+  if (!isPaper(px(ctx, 320, 240))) throw new Error("upper");
+}
+function drawMapped(ctx) {
+  paper(ctx);
+  ctx.fillStyle = "#0891b2";
+  ctx.fillRect(206, 496, 228, 140);
+  ctx.fillStyle = "#1c1915";
+  ctx.fillRect(260, 496, 4, 140);
+  ctx.fillRect(320, 496, 4, 140);
+  ctx.fillRect(380, 496, 4, 140);
+  ctx.fillRect(206, 540, 228, 4);
+  ctx.fillRect(206, 590, 228, 4);
+  glass(ctx);
+  if (!isInk(px(ctx, 322, 560))) throw new Error("line");
+  if (!isCyan(px(ctx, 230, 510))) throw new Error("sand");
+  if (!isPaper(px(ctx, 320, 240))) throw new Error("upper");
+}
+function drawEmpty(ctx) {
+  paper(ctx);
+  var upper = cellGrid(ctx, 210, 175, false);
+  var lower = cellGrid(ctx, 210, 500, true);
+  glass(ctx);
+  if (upper.length !== 9 || lower.length !== 9) throw new Error("nine");
+  if (!isPaper(px(ctx, upper[0][0], upper[0][1]))) throw new Error("empty");
+  if (!isInk(px(ctx, upper[0][2], upper[0][3]))) throw new Error("rim");
+  if (!isCyan(px(ctx, lower[0][0], lower[0][1]))) throw new Error("fallen");
+}
+function drawCritic(ctx) {
+  paper(ctx);
+  ctx.fillStyle = "#1c1915";
+  var rows = 0;
+  for (var y = 80; y < 740; y += 28) {
+    ctx.fillRect(60, y, 520, 1);
+    rows++;
+  }
+  if (rows < 20) throw new Error("rules");
+  var img = ctx.getImageData(0, 0, 640, 800).data;
+  for (var i = 0; i < img.length; i += 16) {
+    if (img[i] < 40 && img[i + 1] > 110 && img[i + 2] > 140) throw new Error("cyan");
+    if (img[i] > 160 && img[i + 1] < 60 && img[i + 2] > 60 && img[i + 2] < 140) throw new Error("magenta");
+  }
+}
+var MODES = {
+  holds: drawHolds, audit: drawAudit, wave: drawWave, mirror: drawMirror, crossed: drawCrossed,
+  attention: drawAttention, focus: drawFocus, doubled: drawDoubled, points: drawPoints,
+  lower: drawLower, pile: drawPile, mapped: drawMapped, empty: drawEmpty, critic: drawCritic
+};
+function drawMode(mode) {
+  var canvas = document.getElementById("plate");
+  if (canvas.width !== 640 || canvas.height !== 800) throw new Error("size");
+  MODES[mode](canvas.getContext("2d"));
+}
+
+function $(id){return document.getElementById(id);}
+function fail(msg){
+  var box = $("failb");
+  box.style.display = "block";
+  box.textContent = "THIS PAGE FAILED ITS OWN CHECK. " + msg;
+  throw new Error(msg);
+}
+function prove(){
+  drawMode("crossed");
+  var story = $("abs").textContent;
+  var needles = ["Two necks cross", "was not opened", "does not teach the cross", "not a published measurement", "no portrait"];
+  for (var n = 0; n < needles.length; n++) {
+    if (story.indexOf(needles[n]) === -1) throw new Error("claim");
+  }
+
+  if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) throw new Error("flush");
+  return WIT;
+}
+try {
+  var got = prove();
+  if (got !== WIT) fail("witness");
+  if ($("critic").getAttribute("href") !== "outside-hourglass.html") fail("critic");
+  if ($("plate").getAttribute("width") !== "640") fail("plate");
+  if ($("prev").getAttribute("href") !== "the-mirror-hourglass.html") fail("prev");
+  if ($("next").getAttribute("href") !== "attention-hourglass.html") fail("next");
+  $("wit").textContent = got;
+} catch (err) {
+  if ($("failb").style.display !== "block") fail(err && err.message ? err.message : "check");
+}
+document.addEventListener("keydown", function (ev) {
+  if (ev.key === "ArrowRight") location.href = "attention-hourglass.html";
+  if (ev.key === "ArrowLeft") location.href = "the-mirror-hourglass.html";
+});
+</script>
+</body>
+</html>
