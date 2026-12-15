@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE OUTSIDE SEAM · SEAMS</title>
+<style>
+html,body{margin:0;background:#efe6d4;color:#1c1915;}
+body{font-family:Georgia,'Palatino Linotype',serif;}
+a.back,a.line{position:absolute;top:14px;color:#1c1915;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-decoration:none;}
+a.back{left:14px;} a.line{right:14px;}
+main{max-width:42rem;margin:0 auto;padding:56px 18px 72px;}
+.running{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;border-top:2px solid #1c1915;border-bottom:1px solid #1c1915;padding:8px 0;margin:0 0 16px;}
+.kicker{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;color:#8a3b2a;margin:0 0 8px;}
+h1{font-weight:500;letter-spacing:.06em;font-size:26px;margin:0 0 12px;}
+canvas.plate{display:block;width:100%;height:auto;background:#f4efe6;border:1px solid #1c1915;margin:0 0 14px;}
+.lead{font-size:17px;line-height:1.45;margin:0 0 16px;}
+.rebuke{display:block;text-decoration:none;color:#1c1915;border-left:3px solid #c2185b;padding:8px 12px;margin:8px 0;background:rgba(255,255,255,.35);}
+.rebuke b{display:block;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;color:#8a3b2a;font-weight:500;}
+.rebuke span{display:block;margin-top:4px;font-size:15px;line-height:1.4;}
+#wit{margin-top:16px;font:12px ui-monospace,Menlo,Consolas,monospace;color:#8a3b2a;}
+#failb{display:none;background:#6b1d1d;color:#fff;padding:18px;font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;}
+
+</style>
+</head>
+<body>
+<a class="back" href="index.html#seams">WORLD V</a>
+<a class="line" href="the-loom.html">THE ONE</a>
+<main>
+  <div class="running">World V Journal · Seams · Sphere 15 / 15 · 15 December 2026</div>
+  <p class="kicker">OUTSIDE · SPHERE 15 / 15 · NOT ONE OF THE FOURTEEN</p>
+  <h1>The Outside Seam</h1>
+  <canvas class="plate" id="plate" width="640" height="800" aria-label="Ruled cream paper with no colored marks"></canvas>
+  <p class="lead" id="lead">This fifteen is a shelf of journal notes. Each plate is drawn on a canvas. The left six are the magenta seams: one, two, three, four, five, and six. The right seven are the cyan cloth: one cyan seam, two cyan seams, a short seam inside, a dashed seam, one fold, four folds, and one seam that runs past the others. The middle holds the cloth, the violet seam, and both colors. the-loom is a name on the index and was not opened. This page does not teach the law. No length was measured. The poem's 3/6/9 is this shelf's own line count and is not one of the fifteen. This fourteen is not the thirteen symbols. Note G was not run. There is no portrait. I stand outside the ring and do not join it.</p>
+  <a class="rebuke" data-slug="the-eight-seams-1" href="the-eight-seams-1.html"><b>THE EIGHT SEAMS 1</b><span>One seam sits on the cloth. the-eight-seams-1 is a name on the index. The page was not opened. This page does not teach the count. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="the-eight-seams-2" href="the-eight-seams-2.html"><b>THE EIGHT SEAMS 2</b><span>Two seams sit on the cloth. the-eight-seams-2 is a name on the index. The page was not opened. This page does not teach the count. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="the-eight-seams-3" href="the-eight-seams-3.html"><b>THE EIGHT SEAMS 3</b><span>Three seams sit on the cloth. the-eight-seams-3 is a name on the index. The page was not opened. This page does not teach the count. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="the-eight-seams-4" href="the-eight-seams-4.html"><b>THE EIGHT SEAMS 4</b><span>Four seams sit on the cloth. the-eight-seams-4 is a name on the index. The page was not opened. This page does not teach the count. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="the-eight-seams-5" href="the-eight-seams-5.html"><b>THE EIGHT SEAMS 5</b><span>Five seams sit on the cloth. the-eight-seams-5 is a name on the index. The page was not opened. This page does not teach the count. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="the-eight-seams-6" href="the-eight-seams-6.html"><b>THE EIGHT SEAMS 6</b><span>Six seams sit on the cloth. the-eight-seams-6 is a name on the index. The page was not opened. This page does not teach the count. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="the-loom" href="the-loom.html"><b>THE LOOM</b><span>A violet seam sits on the cloth between two seams. the-loom is a name on the index. The page was not opened. This page does not teach the loom. The lines under this note are this page's own waka, counted five, five, five, seven, seven, five, five, seven, seven, seven, and set as three, then six, then nine. Note G was not run. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="the-eight-seams-7" href="the-eight-seams-7.html"><b>THE EIGHT SEAMS 7</b><span>One cyan seam sits on the cloth. the-eight-seams-7 is a name on the index. The page was not opened. This page does not teach the seam. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="the-eight-seams-8" href="the-eight-seams-8.html"><b>THE EIGHT SEAMS 8</b><span>Two cyan seams sit on the cloth. the-eight-seams-8 is a name on the index. The page was not opened. This page does not teach the count. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="nested-seam" href="nested-seam.html"><b>NESTED SEAM</b><span>A short seam sits inside two seams. nested-seam is a name on the index. The page was not opened. This page does not teach the nesting. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="the-stitch" href="the-stitch.html"><b>THE STITCH</b><span>A dashed seam sits on the cloth. the-stitch is a name on the index. The page was not opened. This page does not teach the stitch. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="split-rail-fold" href="split-rail-fold.html"><b>SPLIT RAIL FOLD</b><span>One fold crosses the cloth. split-rail-fold is a name on the index. The page was not opened. This page does not teach the fold. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="four-fold-transcription" href="four-fold-transcription.html"><b>FOUR FOLD TRANSCRIPTION</b><span>Four folds sit on the cloth. four-fold-transcription is a name on the index. The page was not opened. This page does not teach the fold. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="the-un-cut" href="the-un-cut.html"><b>THE UN-CUT</b><span>One seam runs past the others. the-un-cut is a name on the index. The page was not opened. This page does not teach the cut. No length was measured. This is not a published measurement. There is no portrait.</span></a>
+  <div id="wit"></div>
+  <div id="failb">THIS PAGE FAILED ITS OWN CHECK.</div>
+</main>
+<script>
+"use strict";
+var WIT = "LIT \u00b7 6 + 1 + 7 = 14 \u00b7 critic outside \u00b7 sphere 15 / 15";
+var fourteen = ["the-eight-seams-1", "the-eight-seams-2", "the-eight-seams-3", "the-eight-seams-4", "the-eight-seams-5", "the-eight-seams-6", "the-loom", "the-eight-seams-7", "the-eight-seams-8", "nested-seam", "the-stitch", "split-rail-fold", "four-fold-transcription", "the-un-cut"];
+
+function px(ctx, x, y) {
+  var d = ctx.getImageData(x, y, 1, 1).data;
+  return [d[0], d[1], d[2]];
+}
+function isCyan(p) { return p[0] < 40 && p[1] > 110 && p[2] > 140; }
+function isMag(p) { return p[0] > 160 && p[1] < 60 && p[2] > 60 && p[2] < 140; }
+function isPaper(p) { return p[0] > 220 && p[1] > 210 && p[2] > 200; }
+function isInk(p) { return p[0] < 50 && p[1] < 50 && p[2] < 50; }
+function isViolet(p) { return p[0] > 80 && p[0] < 150 && p[1] < 70 && p[2] > 180; }
+function paper(ctx) {
+  ctx.fillStyle = "#f4efe6";
+  ctx.fillRect(0, 0, 640, 800);
+  ctx.fillStyle = "#1c1915";
+  ctx.fillRect(16, 16, 608, 3);
+  ctx.fillRect(16, 781, 608, 3);
+  ctx.fillRect(16, 16, 3, 768);
+  ctx.fillRect(621, 16, 3, 768);
+}
+function seam(ctx, x, y, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, 4, h);
+}
+var SLOTS = [150, 210, 270, 330, 390, 450];
+function drawCount(ctx, n, color, pred) {
+  paper(ctx);
+  var i;
+  for (i = 0; i < n; i++) seam(ctx, SLOTS[i], 180, 440, color);
+  if (n < 1 || n > 6) throw new Error("n");
+  for (i = 0; i < n; i++) {
+    if (!pred(px(ctx, SLOTS[i] + 1, 400))) throw new Error("seam");
+  }
+  if (n < 6 && pred(px(ctx, SLOTS[n] + 1, 400))) throw new Error("next");
+  if (!isPaper(px(ctx, 80, 400))) throw new Error("cloth");
+  if (n === 6 && !isPaper(px(ctx, 511, 400))) throw new Error("seventh");
+}
+function drawS1(ctx) { drawCount(ctx, 1, "#c2185b", isMag); }
+function drawS2(ctx) { drawCount(ctx, 2, "#c2185b", isMag); }
+function drawS3(ctx) { drawCount(ctx, 3, "#c2185b", isMag); }
+function drawS4(ctx) { drawCount(ctx, 4, "#c2185b", isMag); }
+function drawS5(ctx) { drawCount(ctx, 5, "#c2185b", isMag); }
+function drawS6(ctx) { drawCount(ctx, 6, "#c2185b", isMag); }
+function drawFocus(ctx) {
+  paper(ctx);
+  seam(ctx, 200, 180, 440, "#c2185b");
+  seam(ctx, 320, 180, 440, "#6d28d9");
+  seam(ctx, 440, 180, 440, "#0891b2");
+  if (!isMag(px(ctx, 201, 400))) throw new Error("left");
+  if (!isViolet(px(ctx, 321, 400))) throw new Error("violet");
+  if (!isCyan(px(ctx, 441, 400))) throw new Error("right");
+  if (!isPaper(px(ctx, 80, 400))) throw new Error("cloth");
+  if (!isPaper(px(ctx, 260, 400))) throw new Error("gap");
+}
+function drawC1(ctx) { drawCount(ctx, 1, "#0891b2", isCyan); }
+function drawC2(ctx) { drawCount(ctx, 2, "#0891b2", isCyan); }
+function drawNest(ctx) {
+  paper(ctx);
+  seam(ctx, 200, 160, 480, "#0891b2");
+  seam(ctx, 440, 160, 480, "#0891b2");
+  seam(ctx, 320, 280, 240, "#0891b2");
+  if (!isCyan(px(ctx, 201, 180))) throw new Error("outer");
+  if (!isPaper(px(ctx, 321, 200))) throw new Error("above");
+  if (!isCyan(px(ctx, 321, 400))) throw new Error("inner");
+  if (!isPaper(px(ctx, 280, 400))) throw new Error("gap");
+}
+function drawStitch(ctx) {
+  paper(ctx);
+  ctx.fillStyle = "#0891b2";
+  var y;
+  for (y = 180; y <= 620; y += 40) ctx.fillRect(316, y, 8, 16);
+  if (!isCyan(px(ctx, 320, 188))) throw new Error("dash");
+  if (!isPaper(px(ctx, 320, 206))) throw new Error("gap");
+  if (!isPaper(px(ctx, 80, 400))) throw new Error("cloth");
+}
+function drawFold(ctx) {
+  paper(ctx);
+  ctx.fillStyle = "#1c1915";
+  ctx.fillRect(120, 398, 400, 4);
+  seam(ctx, 460, 180, 440, "#0891b2");
+  if (!isInk(px(ctx, 220, 399))) throw new Error("fold");
+  if (!isCyan(px(ctx, 461, 300))) throw new Error("seam");
+  if (!isPaper(px(ctx, 220, 300))) throw new Error("cloth");
+}
+function drawFolds(ctx) {
+  paper(ctx);
+  ctx.fillStyle = "#0891b2";
+  var ys = [240, 340, 440, 540];
+  var i;
+  for (i = 0; i < ys.length; i++) ctx.fillRect(140, ys[i], 360, 4);
+  if (!isCyan(px(ctx, 300, 241))) throw new Error("one");
+  if (!isCyan(px(ctx, 300, 341))) throw new Error("two");
+  if (!isCyan(px(ctx, 300, 441))) throw new Error("three");
+  if (!isCyan(px(ctx, 300, 541))) throw new Error("four");
+  if (!isPaper(px(ctx, 300, 300))) throw new Error("gap");
+  if (!isPaper(px(ctx, 300, 641))) throw new Error("fifth");
+}
+function drawUncut(ctx) {
+  paper(ctx);
+  var shorts = [140, 200, 260, 380, 440, 500];
+  var i;
+  for (i = 0; i < shorts.length; i++) seam(ctx, shorts[i], 220, 360, "#0891b2");
+  seam(ctx, 320, 60, 680, "#0891b2");
+  if (!isCyan(px(ctx, 321, 80))) throw new Error("long");
+  if (!isPaper(px(ctx, 141, 80))) throw new Error("shorttop");
+  if (!isCyan(px(ctx, 141, 400))) throw new Error("short");
+  if (!isCyan(px(ctx, 321, 400))) throw new Error("through");
+  if (!isPaper(px(ctx, 230, 400))) throw new Error("gap");
+}
+function drawCritic(ctx) {
+  paper(ctx);
+  ctx.fillStyle = "#1c1915";
+  var rows = 0;
+  var y;
+  for (y = 80; y < 740; y += 28) {
+    ctx.fillRect(60, y, 520, 1);
+    rows++;
+  }
+  if (rows < 20) throw new Error("rules");
+  var img = ctx.getImageData(0, 0, 640, 800).data;
+  var i;
+  for (i = 0; i < img.length; i += 16) {
+    if (img[i] < 40 && img[i + 1] > 110 && img[i + 2] > 140) throw new Error("cyan");
+    if (img[i] > 160 && img[i + 1] < 60 && img[i + 2] > 60 && img[i + 2] < 140) throw new Error("magenta");
+  }
+}
+var MODES = {
+  s1: drawS1, s2: drawS2, s3: drawS3, s4: drawS4, s5: drawS5, s6: drawS6,
+  focus: drawFocus, c1: drawC1, c2: drawC2, nest: drawNest, stitch: drawStitch,
+  fold: drawFold, folds: drawFolds, uncut: drawUncut, critic: drawCritic
+};
+function drawMode(mode) {
+  var canvas = document.getElementById("plate");
+  if (canvas.width !== 640 || canvas.height !== 800) throw new Error("size");
+  MODES[mode](canvas.getContext("2d"));
+}
+
+function fail(msg){
+  var box = document.getElementById("failb");
+  box.style.display = "block";
+  box.textContent = "THIS PAGE FAILED ITS OWN CHECK. " + msg;
+  throw new Error(msg);
+}
+function prove(){
+  drawMode("critic");
+  if (fourteen.length !== 14) throw new Error("count");
+  var i;
+  for (i = 0; i < fourteen.length; i++) {
+    var node = document.querySelector('.rebuke[data-slug="' + fourteen[i] + '"]');
+    if (!node) throw new Error("missing");
+    if (node.getAttribute("href") !== fourteen[i] + ".html") throw new Error("href");
+  }
+  var text = document.getElementById("lead").textContent;
+  var needles = ["does not teach the law", "was not opened", "No length was measured", "3/6/9", "not one of the fifteen", "not the thirteen symbols", "no portrait", "outside the ring", "Note G was not run"];
+  var n;
+  for (n = 0; n < needles.length; n++) {
+    if (text.indexOf(needles[n]) === -1) throw new Error("lead");
+  }
+  var six = document.querySelector('.rebuke[data-slug="the-eight-seams-6"]');
+  if (!six || six.textContent.indexOf("Six seams") === -1) throw new Error("six");
+  var folds = document.querySelector('.rebuke[data-slug="four-fold-transcription"]');
+  if (!folds || folds.textContent.indexOf("does not teach the fold") === -1) throw new Error("fold");
+  var one = document.querySelector('.rebuke[data-slug="the-loom"]');
+  if (!one || one.textContent.indexOf("does not teach the loom") === -1) throw new Error("loom");
+  var cut = document.querySelector('.rebuke[data-slug="the-un-cut"]');
+  if (!cut || cut.textContent.indexOf("does not teach the cut") === -1) throw new Error("cut");
+  if (document.querySelector("a.line").getAttribute("href") !== "the-loom.html") throw new Error("one");
+  if (document.getElementById("plate").getAttribute("width") !== "640") throw new Error("plate");
+  if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) throw new Error("flush");
+  return WIT;
+}
+try {
+  var got = prove();
+  if (got !== WIT) fail("witness");
+  document.getElementById("wit").textContent = got;
+} catch (err) {
+  if (document.getElementById("failb").style.display !== "block") fail(err && err.message ? err.message : "check");
+}
+</script>
+</body>
+</html>
