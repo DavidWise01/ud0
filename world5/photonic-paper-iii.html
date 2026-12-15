@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHOTONIC PAPER III · PAPERS</title>
+<style>
+html,body{margin:0;background:#efe6d4;color:#1c1915;}
+body{font-family:Georgia,'Palatino Linotype',serif;}
+a.hit{position:fixed;top:0;height:100%;width:18%;z-index:2;display:block;}
+#prev{left:0;} #next{right:0;}
+a.back,a.critic{position:fixed;z-index:4;top:14px;color:#1c1915;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-decoration:none;background:#efe6d4;padding:4px 6px;}
+a.back{left:14px;} a.critic{right:14px;}
+article{max-width:40rem;margin:0 auto;padding:56px 18px 72px;}
+.running{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;border-top:2px solid #1c1915;border-bottom:1px solid #1c1915;padding:8px 0;margin:0 0 16px;}
+.kicker{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;color:#6b4b2a;margin:0 0 8px;}
+h1{font-weight:500;font-size:28px;letter-spacing:.04em;margin:0 0 8px;line-height:1.15;}
+.by{font:12px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;margin:0 0 16px;color:#3d3428;}
+.label{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase;margin:16px 0 6px;}
+.abs,.note{margin:0;font:17px/1.45 Georgia,'Palatino Linotype',serif;}
+.abs{border-left:4px solid #c2185b;padding-left:12px;}
+figure{margin:8px 0 0;}
+canvas.plate{display:block;width:100%;height:auto;background:#f4efe6;border:1px solid #1c1915;}
+figcaption{font:14px/1.4 Georgia,'Palatino Linotype',serif;margin-top:8px;}
+#wit{margin-top:14px;font:12px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;color:#3d3428;}
+#poem{margin-top:16px;padding:12px 0 0;border-top:1px solid #1c1915;}
+#poem .who{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;color:#6b4b2a;margin:0 0 8px;}
+#poem .stanza{margin:10px 0 0;}
+#poem .ln{display:block;font:16px/1.45 Georgia,'Palatino Linotype',serif;}
+#failb{display:none;position:fixed;inset:0;z-index:9;background:#6b1d1d;color:#fff;padding:18vh 8vw;font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;}
+
+</style>
+</head>
+<body>
+<article>
+  <div class="running">World V Journal · Papers · Sphere 3 / 14 · 15 December 2026</div>
+  <p class="kicker">MINUS · SPHERE 3 / 14 · PHOTONIC PAPER III</p>
+  <h1>Photonic Paper III</h1>
+  <p class="by">AMBER · photonic-paper-iii · the index name · the page was not opened</p>
+  <p class="label">Abstract</p>
+  <p class="abs" id="abs">Three marks stand on the sheet. photonic-paper-iii is a name on the index. The page was not opened. This page does not teach the mark. No length was measured. This is not a published measurement. There is no portrait.</p>
+  <p class="label">Plate</p>
+  <figure>
+    <canvas class="plate" id="plate" width="640" height="800" aria-label="A journal plate. Three marks stand on the sheet."></canvas>
+    <figcaption>Fig. 1. Three marks stand on the sheet. The mark is a picture.</figcaption>
+  </figure>
+  <p class="label">Note</p>
+  <p class="note" id="note">The plate is a picture. It is not a published measurement.</p>
+  
+  <div id="wit"></div>
+</article>
+<a class="hit" id="prev" href="photonic-paper-ii.html" aria-label="Previous"></a>
+<a class="hit" id="next" href="photonic-paper-iv.html" aria-label="Next"></a>
+<a class="back" href="index.html#papers">WORLD V</a>
+<a class="critic" id="critic" href="outside-paper.html">THE CRITIC</a>
+<div id="failb">THIS PAGE FAILED ITS OWN CHECK.</div>
+<script>
+"use strict";
+var WIT = "LIT \u00b7 three marks \u00b7 sphere 3 / 14";
+
+function px(ctx, x, y) {
+  var d = ctx.getImageData(x, y, 1, 1).data;
+  return [d[0], d[1], d[2]];
+}
+function isCyan(p) { return p[0] < 40 && p[1] > 110 && p[2] > 140; }
+function isMag(p) { return p[0] > 160 && p[1] < 60 && p[2] > 60 && p[2] < 140; }
+function isPaper(p) { return p[0] > 220 && p[1] > 210 && p[2] > 200; }
+function isInk(p) { return p[0] < 50 && p[1] < 50 && p[2] < 50; }
+function isViolet(p) { return p[0] > 80 && p[0] < 150 && p[1] < 70 && p[2] > 180; }
+function paper(ctx) {
+  ctx.fillStyle = "#f4efe6";
+  ctx.fillRect(0, 0, 640, 800);
+  ctx.fillStyle = "#1c1915";
+  ctx.fillRect(16, 16, 608, 3);
+  ctx.fillRect(16, 781, 608, 3);
+  ctx.fillRect(16, 16, 3, 768);
+  ctx.fillRect(621, 16, 3, 768);
+}
+function sheet(ctx) {
+  ctx.fillStyle = "#1c1915";
+  ctx.fillRect(150, 120, 340, 5);
+  ctx.fillRect(150, 640, 340, 5);
+  ctx.fillRect(150, 120, 5, 525);
+  ctx.fillRect(485, 120, 5, 525);
+}
+var ROW = [210, 280, 350, 420];
+var COL = [200, 290, 380, 470];
+var CELL = [[228, 248], [368, 248], [228, 428], [368, 428]];
+function drawRow(ctx, n, color) {
+  paper(ctx);
+  ctx.fillStyle = color;
+  for (var i = 0; i < n; i++) ctx.fillRect(ROW[i] - 20, 280, 40, 40);
+  sheet(ctx);
+  var pred = color === "#c2185b" ? isMag : isCyan;
+  for (var j = 0; j < n; j++) {
+    if (!pred(px(ctx, ROW[j], 300))) throw new Error("mark");
+  }
+  if (n < 4 && !isPaper(px(ctx, ROW[n], 300))) throw new Error("next");
+  if (!isInk(px(ctx, 152, 300))) throw new Error("wall");
+  if (!isPaper(px(ctx, 80, 400))) throw new Error("cloth");
+}
+function drawCol(ctx, n, color) {
+  paper(ctx);
+  ctx.fillStyle = color;
+  for (var i = 0; i < n; i++) ctx.fillRect(300, COL[i] - 20, 40, 40);
+  sheet(ctx);
+  var pred = color === "#c2185b" ? isMag : isCyan;
+  for (var j = 0; j < n; j++) {
+    if (!pred(px(ctx, 320, COL[j]))) throw new Error("mark");
+  }
+  if (n < 4 && !isPaper(px(ctx, 320, COL[n]))) throw new Error("next");
+  if (!isInk(px(ctx, 152, 300))) throw new Error("wall");
+}
+function drawCells(ctx, n, color) {
+  paper(ctx);
+  ctx.fillStyle = color;
+  for (var i = 0; i < n; i++) ctx.fillRect(CELL[i][0] - 28, CELL[i][1] - 28, 56, 56);
+  sheet(ctx);
+  var pred = color === "#c2185b" ? isMag : isCyan;
+  for (var j = 0; j < n; j++) {
+    if (!pred(px(ctx, CELL[j][0], CELL[j][1]))) throw new Error("cell");
+  }
+  if (n < 4) {
+    if (!isPaper(px(ctx, CELL[n][0], CELL[n][1]))) throw new Error("next");
+  } else if (!isPaper(px(ctx, 300, 320))) throw new Error("gap");
+  if (!isInk(px(ctx, 152, 300))) throw new Error("wall");
+}
+function drawRow1(ctx) { drawRow(ctx, 1, "#c2185b"); }
+function drawRow2(ctx) { drawRow(ctx, 2, "#c2185b"); }
+function drawRow3(ctx) { drawRow(ctx, 3, "#c2185b"); }
+function drawRow4(ctx) { drawRow(ctx, 4, "#c2185b"); }
+function drawCol1(ctx) { drawCol(ctx, 1, "#c2185b"); }
+function drawCol2(ctx) { drawCol(ctx, 2, "#c2185b"); }
+function drawCol3(ctx) { drawCol(ctx, 3, "#0891b2"); }
+function drawCol4(ctx) { drawCol(ctx, 4, "#0891b2"); }
+function drawCell1(ctx) { drawCells(ctx, 1, "#0891b2"); }
+function drawCell2(ctx) { drawCells(ctx, 2, "#0891b2"); }
+function drawCell3(ctx) { drawCells(ctx, 3, "#0891b2"); }
+function drawCell4(ctx) { drawCells(ctx, 4, "#0891b2"); }
+function drawFocus(ctx) {
+  paper(ctx);
+  ctx.fillStyle = "#c2185b";
+  ctx.fillRect(190, 300, 80, 100);
+  ctx.fillStyle = "#6d28d9";
+  ctx.fillRect(308, 180, 24, 340);
+  ctx.fillStyle = "#0891b2";
+  ctx.fillRect(370, 300, 80, 100);
+  sheet(ctx);
+  if (!isMag(px(ctx, 230, 350))) throw new Error("left");
+  if (!isViolet(px(ctx, 320, 350))) throw new Error("rule");
+  if (!isCyan(px(ctx, 410, 350))) throw new Error("right");
+  if (!isPaper(px(ctx, 320, 150))) throw new Error("above");
+  if (!isInk(px(ctx, 152, 300))) throw new Error("wall");
+  if (!isPaper(px(ctx, 80, 400))) throw new Error("cloth");
+}
+function drawCritic(ctx) {
+  paper(ctx);
+  ctx.fillStyle = "#1c1915";
+  var rows = 0;
+  for (var y = 80; y < 740; y += 28) {
+    ctx.fillRect(60, y, 520, 1);
+    rows++;
+  }
+  if (rows < 20) throw new Error("rules");
+  var img = ctx.getImageData(0, 0, 640, 800).data;
+  for (var i = 0; i < img.length; i += 16) {
+    if (img[i] < 40 && img[i + 1] > 110 && img[i + 2] > 140) throw new Error("cyan");
+    if (img[i] > 160 && img[i + 1] < 60 && img[i + 2] > 60 && img[i + 2] < 140) throw new Error("magenta");
+  }
+}
+var MODES = {
+  row1: drawRow1, row2: drawRow2, row3: drawRow3, row4: drawRow4,
+  col1: drawCol1, col2: drawCol2, col3: drawCol3, col4: drawCol4,
+  cell1: drawCell1, cell2: drawCell2, cell3: drawCell3, cell4: drawCell4,
+  focus: drawFocus, critic: drawCritic
+};
+function drawMode(mode) {
+  var canvas = document.getElementById("plate");
+  if (canvas.width !== 640 || canvas.height !== 800) throw new Error("size");
+  MODES[mode](canvas.getContext("2d"));
+}
+
+function $(id){return document.getElementById(id);}
+function fail(msg){
+  var box = $("failb");
+  box.style.display = "block";
+  box.textContent = "THIS PAGE FAILED ITS OWN CHECK. " + msg;
+  throw new Error(msg);
+}
+function prove(){
+  drawMode("row3");
+  var story = $("abs").textContent;
+  var needles = ["Three marks stand on the sheet", "was not opened", "does not teach the mark", "not a published measurement", "no portrait"];
+  for (var n = 0; n < needles.length; n++) {
+    if (story.indexOf(needles[n]) === -1) throw new Error("claim");
+  }
+
+  if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) throw new Error("flush");
+  return WIT;
+}
+try {
+  var got = prove();
+  if (got !== WIT) fail("witness");
+  if ($("critic").getAttribute("href") !== "outside-paper.html") fail("critic");
+  if ($("plate").getAttribute("width") !== "640") fail("plate");
+  if ($("prev").getAttribute("href") !== "photonic-paper-ii.html") fail("prev");
+  if ($("next").getAttribute("href") !== "photonic-paper-iv.html") fail("next");
+  $("wit").textContent = got;
+} catch (err) {
+  if ($("failb").style.display !== "block") fail(err && err.message ? err.message : "check");
+}
+document.addEventListener("keydown", function (ev) {
+  if (ev.key === "ArrowRight") location.href = "photonic-paper-iv.html";
+  if (ev.key === "ArrowLeft") location.href = "photonic-paper-ii.html";
+});
+</script>
+</body>
+</html>
