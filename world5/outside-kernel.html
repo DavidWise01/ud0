@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE OUTSIDE KERNEL · KERNELS</title>
+<style>
+html,body{margin:0;background:#efe6d4;color:#1c1915;}
+body{font-family:Georgia,'Palatino Linotype',serif;}
+a.back,a.line{position:absolute;top:14px;color:#1c1915;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-decoration:none;}
+a.back{left:14px;} a.line{right:14px;}
+main{max-width:42rem;margin:0 auto;padding:56px 18px 72px;}
+.running{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;border-top:2px solid #1c1915;border-bottom:1px solid #1c1915;padding:8px 0;margin:0 0 16px;}
+.kicker{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;color:#8a3b2a;margin:0 0 8px;}
+h1{font-weight:500;letter-spacing:.06em;font-size:26px;margin:0 0 12px;}
+canvas.plate{display:block;width:100%;height:auto;background:#f4efe6;border:1px solid #1c1915;margin:0 0 14px;}
+.lead{font-size:17px;line-height:1.45;margin:0 0 16px;}
+.rebuke{display:block;text-decoration:none;color:#1c1915;border-left:3px solid #c2185b;padding:8px 12px;margin:8px 0;background:rgba(255,255,255,.35);}
+.rebuke b{display:block;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;color:#8a3b2a;font-weight:500;}
+.rebuke span{display:block;margin-top:4px;font-size:15px;line-height:1.4;}
+#wit{margin-top:16px;font:12px ui-monospace,Menlo,Consolas,monospace;color:#8a3b2a;}
+#failb{display:none;background:#6b1d1d;color:#fff;padding:18px;font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;}
+
+</style>
+</head>
+<body>
+<a class="back" href="index.html#kernels">WORLD V</a>
+<a class="line" href="the-bare-kernel.html">THE ONE</a>
+<main>
+  <div class="running">World V Journal · Kernels · Sphere 16 / 16 · 15 December 2026</div>
+  <p class="kicker">OUTSIDE · SPHERE 16 / 16 · NOT ONE OF THE FIFTEEN</p>
+  <h1>The Outside Kernel</h1>
+  <canvas class="plate" id="plate" width="640" height="800" aria-label="Ruled cream paper with no colored marks"></canvas>
+  <p class="lead" id="lead">This sixteen is a shelf of journal notes. Each plate is drawn on a canvas. The left seven are the magenta stones: one, two, three, four, five, six, and seven. The right seven are the cyan kernel: one cyan stone, two cyan stones, a smaller frame, four corners, one line, one wide stone, and one stone apart from the frame. The middle holds the frame, the violet stone, and both colors. the-bare-kernel is a name on the index and was not opened. This page does not teach the law. No length was measured. The poem's 3/6/9 is this shelf's own line count and is not one of the sixteen. This fifteen is not the thirteen symbols. Note G was not run. There is no portrait. I stand outside the ring and do not join it.</p>
+  <a class="rebuke" data-slug="kernels" href="kernels.html"><b>KERNELS</b><span>One stone sits in the kernel. kernels is a name on the index. The page was not opened. This page does not teach the count. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="toroid-kernel" href="toroid-kernel.html"><b>TOROID KERNEL</b><span>Two stones sit in the kernel. toroid-kernel is a name on the index. The page was not opened. This page does not teach the toroid. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="folded-kernel" href="folded-kernel.html"><b>FOLDED KERNEL</b><span>Three stones sit in the kernel. folded-kernel is a name on the index. The page was not opened. This page does not teach the fold. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="toph-kernel" href="toph-kernel.html"><b>TOPH KERNEL</b><span>Four stones sit in the kernel. toph-kernel is a name on the index. The page was not opened. This page does not teach the kernel. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="noesis-kernel" href="noesis-kernel.html"><b>NOESIS KERNEL</b><span>Five stones sit in the kernel. noesis-kernel is a name on the index. The page was not opened. This page does not teach the kernel. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="seed-kernel" href="seed-kernel.html"><b>SEED KERNEL</b><span>Six stones sit in the kernel. seed-kernel is a name on the index. The page was not opened. This page does not teach the seed. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="lineage-kernel" href="lineage-kernel.html"><b>LINEAGE KERNEL</b><span>Seven stones sit in the kernel. lineage-kernel is a name on the index. The page was not opened. This page does not teach the line. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="the-bare-kernel" href="the-bare-kernel.html"><b>THE BARE KERNEL</b><span>A violet stone sits in the kernel between two stones. the-bare-kernel is a name on the index. The page was not opened. This page does not teach the kernel. The lines under this note are this page's own waka, counted five, five, five, seven, seven, five, five, seven, seven, seven, and set as three, then six, then nine. Note G was not run. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="FractalKernel" href="FractalKernel.html"><b>FRACTAL KERNEL</b><span>One cyan stone sits in the kernel. FractalKernel is a name on the index. The page was not opened. This page does not teach the fractal. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="mobius-kernel" href="mobius-kernel.html"><b>MOBIUS KERNEL</b><span>Two cyan stones sit in the kernel. mobius-kernel is a name on the index. The page was not opened. This page does not teach the turn. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="kernel-27" href="kernel-27.html"><b>KERNEL 27</b><span>A stone sits inside a smaller frame. kernel-27 is a name on the index. The page was not opened. This page does not teach the count. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="lo-kernel-dodeka" href="lo-kernel-dodeka.html"><b>LO KERNEL DODEKA</b><span>Four stones sit at the corners. lo-kernel-dodeka is a name on the index. The page was not opened. This page does not teach the count. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="neural-tangent-kernel" href="neural-tangent-kernel.html"><b>NEURAL TANGENT KERNEL</b><span>One line crosses the stone. neural-tangent-kernel is a name on the index. The page was not opened. This page does not teach the line. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="terra-prime-kernel" href="terra-prime-kernel.html"><b>TERRA PRIME KERNEL</b><span>One wide stone sits in the kernel. terra-prime-kernel is a name on the index. The page was not opened. This page does not teach the stone. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="mobius-11-plus-1-kernel" href="mobius-11-plus-1-kernel.html"><b>MOBIUS 11 PLUS 1 KERNEL</b><span>One stone sits apart from the frame. mobius-11-plus-1-kernel is a name on the index. The page was not opened. This page does not teach the count. No length was measured. This is not a published measurement. There is no portrait.</span></a>
+  <div id="wit"></div>
+  <div id="failb">THIS PAGE FAILED ITS OWN CHECK.</div>
+</main>
+<script>
+"use strict";
+var WIT = "LIT \u00b7 7 + 1 + 7 = 15 \u00b7 critic outside \u00b7 sphere 16 / 16";
+var fifteen = ["kernels", "toroid-kernel", "folded-kernel", "toph-kernel", "noesis-kernel", "seed-kernel", "lineage-kernel", "the-bare-kernel", "FractalKernel", "mobius-kernel", "kernel-27", "lo-kernel-dodeka", "neural-tangent-kernel", "terra-prime-kernel", "mobius-11-plus-1-kernel"];
+
+function px(ctx, x, y) {
+  var d = ctx.getImageData(x, y, 1, 1).data;
+  return [d[0], d[1], d[2]];
+}
+function isCyan(p) { return p[0] < 40 && p[1] > 110 && p[2] > 140; }
+function isMag(p) { return p[0] > 160 && p[1] < 60 && p[2] > 60 && p[2] < 140; }
+function isPaper(p) { return p[0] > 220 && p[1] > 210 && p[2] > 200; }
+function isInk(p) { return p[0] < 50 && p[1] < 50 && p[2] < 50; }
+function isViolet(p) { return p[0] > 80 && p[0] < 150 && p[1] < 70 && p[2] > 180; }
+function paper(ctx) {
+  ctx.fillStyle = "#f4efe6";
+  ctx.fillRect(0, 0, 640, 800);
+  ctx.fillStyle = "#1c1915";
+  ctx.fillRect(16, 16, 608, 3);
+  ctx.fillRect(16, 781, 608, 3);
+  ctx.fillRect(16, 16, 3, 768);
+  ctx.fillRect(621, 16, 3, 768);
+}
+function frame(ctx) {
+  paper(ctx);
+  ctx.fillStyle = "#1c1915";
+  ctx.fillRect(120, 200, 400, 4);
+  ctx.fillRect(120, 596, 400, 4);
+  ctx.fillRect(120, 200, 4, 400);
+  ctx.fillRect(516, 200, 4, 400);
+}
+function stone(ctx, x, y, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, 18, 18);
+}
+var SLOTS = [150, 198, 246, 294, 342, 390, 438];
+function drawCount(ctx, n, color, pred) {
+  frame(ctx);
+  var i;
+  for (i = 0; i < n; i++) stone(ctx, SLOTS[i], 392, color);
+  if (n < 1 || n > 7) throw new Error("n");
+  for (i = 0; i < n; i++) {
+    if (!pred(px(ctx, SLOTS[i] + 8, 400))) throw new Error("stone");
+  }
+  if (n < 7 && pred(px(ctx, SLOTS[n] + 8, 400))) throw new Error("next");
+  if (!isPaper(px(ctx, 80, 80))) throw new Error("cloth");
+  if (!isInk(px(ctx, 122, 202))) throw new Error("frame");
+  if (n === 7 && !isPaper(px(ctx, 494, 400))) throw new Error("eighth");
+}
+function drawS1(ctx) { drawCount(ctx, 1, "#c2185b", isMag); }
+function drawS2(ctx) { drawCount(ctx, 2, "#c2185b", isMag); }
+function drawS3(ctx) { drawCount(ctx, 3, "#c2185b", isMag); }
+function drawS4(ctx) { drawCount(ctx, 4, "#c2185b", isMag); }
+function drawS5(ctx) { drawCount(ctx, 5, "#c2185b", isMag); }
+function drawS6(ctx) { drawCount(ctx, 6, "#c2185b", isMag); }
+function drawS7(ctx) { drawCount(ctx, 7, "#c2185b", isMag); }
+function drawFocus(ctx) {
+  frame(ctx);
+  stone(ctx, 200, 392, "#c2185b");
+  stone(ctx, 311, 392, "#6d28d9");
+  stone(ctx, 422, 392, "#0891b2");
+  if (!isMag(px(ctx, 208, 400))) throw new Error("left");
+  if (!isViolet(px(ctx, 319, 400))) throw new Error("violet");
+  if (!isCyan(px(ctx, 430, 400))) throw new Error("right");
+  if (!isPaper(px(ctx, 270, 400))) throw new Error("gap");
+  if (!isInk(px(ctx, 122, 202))) throw new Error("frame");
+}
+function drawC1(ctx) { drawCount(ctx, 1, "#0891b2", isCyan); }
+function drawC2(ctx) { drawCount(ctx, 2, "#0891b2", isCyan); }
+function drawInner(ctx) {
+  frame(ctx);
+  ctx.fillStyle = "#1c1915";
+  ctx.fillRect(230, 310, 180, 4);
+  ctx.fillRect(230, 486, 180, 4);
+  ctx.fillRect(230, 310, 4, 180);
+  ctx.fillRect(406, 310, 4, 180);
+  stone(ctx, 311, 392, "#0891b2");
+  if (!isInk(px(ctx, 250, 312))) throw new Error("inner");
+  if (!isCyan(px(ctx, 319, 400))) throw new Error("stone");
+  if (!isPaper(px(ctx, 180, 400))) throw new Error("gap");
+  if (!isInk(px(ctx, 122, 202))) throw new Error("frame");
+}
+function drawCorners(ctx) {
+  frame(ctx);
+  stone(ctx, 160, 250, "#0891b2");
+  stone(ctx, 450, 250, "#0891b2");
+  stone(ctx, 160, 530, "#0891b2");
+  stone(ctx, 450, 530, "#0891b2");
+  if (!isCyan(px(ctx, 168, 258))) throw new Error("a");
+  if (!isCyan(px(ctx, 458, 258))) throw new Error("b");
+  if (!isCyan(px(ctx, 168, 538))) throw new Error("c");
+  if (!isCyan(px(ctx, 458, 538))) throw new Error("d");
+  if (!isPaper(px(ctx, 320, 400))) throw new Error("center");
+}
+function drawLine(ctx) {
+  frame(ctx);
+  ctx.fillStyle = "#1c1915";
+  ctx.fillRect(150, 398, 340, 4);
+  stone(ctx, 311, 392, "#0891b2");
+  if (!isInk(px(ctx, 170, 399))) throw new Error("line");
+  if (!isCyan(px(ctx, 319, 400))) throw new Error("stone");
+  if (!isPaper(px(ctx, 170, 280))) throw new Error("cloth");
+}
+function drawWide(ctx) {
+  frame(ctx);
+  ctx.fillStyle = "#0891b2";
+  ctx.fillRect(240, 360, 160, 80);
+  if (!isCyan(px(ctx, 320, 400))) throw new Error("wide");
+  if (!isPaper(px(ctx, 200, 400))) throw new Error("side");
+  if (!isPaper(px(ctx, 320, 300))) throw new Error("above");
+  if (!isPaper(px(ctx, 320, 500))) throw new Error("below");
+}
+function drawApart(ctx) {
+  frame(ctx);
+  stone(ctx, 311, 640, "#0891b2");
+  if (!isCyan(px(ctx, 319, 648))) throw new Error("apart");
+  if (!isPaper(px(ctx, 320, 400))) throw new Error("inside");
+  if (!isInk(px(ctx, 122, 202))) throw new Error("frame");
+  if (!isPaper(px(ctx, 80, 400))) throw new Error("cloth");
+}
+function drawCritic(ctx) {
+  paper(ctx);
+  ctx.fillStyle = "#1c1915";
+  var rows = 0;
+  var y;
+  for (y = 80; y < 740; y += 28) {
+    ctx.fillRect(60, y, 520, 1);
+    rows++;
+  }
+  if (rows < 20) throw new Error("rules");
+  var img = ctx.getImageData(0, 0, 640, 800).data;
+  var i;
+  for (i = 0; i < img.length; i += 16) {
+    if (img[i] < 40 && img[i + 1] > 110 && img[i + 2] > 140) throw new Error("cyan");
+    if (img[i] > 160 && img[i + 1] < 60 && img[i + 2] > 60 && img[i + 2] < 140) throw new Error("magenta");
+  }
+}
+var MODES = {
+  s1: drawS1, s2: drawS2, s3: drawS3, s4: drawS4, s5: drawS5, s6: drawS6, s7: drawS7,
+  focus: drawFocus, c1: drawC1, c2: drawC2, inner: drawInner, corners: drawCorners,
+  line: drawLine, wide: drawWide, apart: drawApart, critic: drawCritic
+};
+function drawMode(mode) {
+  var canvas = document.getElementById("plate");
+  if (canvas.width !== 640 || canvas.height !== 800) throw new Error("size");
+  MODES[mode](canvas.getContext("2d"));
+}
+
+function fail(msg){
+  var box = document.getElementById("failb");
+  box.style.display = "block";
+  box.textContent = "THIS PAGE FAILED ITS OWN CHECK. " + msg;
+  throw new Error(msg);
+}
+function prove(){
+  drawMode("critic");
+  if (fifteen.length !== 15) throw new Error("count");
+  var i;
+  for (i = 0; i < fifteen.length; i++) {
+    var node = document.querySelector('.rebuke[data-slug="' + fifteen[i] + '"]');
+    if (!node) throw new Error("missing");
+    if (node.getAttribute("href") !== fifteen[i] + ".html") throw new Error("href");
+  }
+  var text = document.getElementById("lead").textContent;
+  var needles = ["does not teach the law", "was not opened", "No length was measured", "3/6/9", "not one of the sixteen", "not the thirteen symbols", "no portrait", "outside the ring", "Note G was not run"];
+  var n;
+  for (n = 0; n < needles.length; n++) {
+    if (text.indexOf(needles[n]) === -1) throw new Error("lead");
+  }
+  var seven = document.querySelector('.rebuke[data-slug="lineage-kernel"]');
+  if (!seven || seven.textContent.indexOf("Seven stones") === -1) throw new Error("seven");
+  var fractal = document.querySelector('.rebuke[data-slug="FractalKernel"]');
+  if (!fractal || fractal.textContent.indexOf("does not teach the fractal") === -1) throw new Error("fractal");
+  var one = document.querySelector('.rebuke[data-slug="the-bare-kernel"]');
+  if (!one || one.textContent.indexOf("does not teach the kernel") === -1) throw new Error("kernel");
+  var apart = document.querySelector('.rebuke[data-slug="mobius-11-plus-1-kernel"]');
+  if (!apart || apart.textContent.indexOf("does not teach the count") === -1) throw new Error("apart");
+  if (document.querySelector("a.line").getAttribute("href") !== "the-bare-kernel.html") throw new Error("one");
+  if (document.getElementById("plate").getAttribute("width") !== "640") throw new Error("plate");
+  if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) throw new Error("flush");
+  return WIT;
+}
+try {
+  var got = prove();
+  if (got !== WIT) fail("witness");
+  document.getElementById("wit").textContent = got;
+} catch (err) {
+  if (document.getElementById("failb").style.display !== "block") fail(err && err.message ? err.message : "check");
+}
+</script>
+</body>
+</html>
