@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE OUTSIDE PARALLAX · PARALLAX</title>
+<style>
+html,body{margin:0;background:#efe6d4;color:#1c1915;}
+body{font-family:Georgia,'Palatino Linotype',serif;}
+a.back,a.line{position:absolute;top:14px;color:#1c1915;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-decoration:none;}
+a.back{left:14px;} a.line{right:14px;}
+main{max-width:42rem;margin:0 auto;padding:56px 18px 72px;}
+.running{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;border-top:2px solid #1c1915;border-bottom:1px solid #1c1915;padding:8px 0;margin:0 0 16px;}
+.kicker{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;color:#8a3b2a;margin:0 0 8px;}
+h1{font-weight:500;letter-spacing:.06em;font-size:26px;margin:0 0 12px;}
+canvas.plate{display:block;width:100%;height:auto;background:#f4efe6;border:1px solid #1c1915;margin:0 0 14px;}
+.lead{font-size:17px;line-height:1.45;margin:0 0 16px;}
+.rebuke{display:block;text-decoration:none;color:#1c1915;border-left:3px solid #c2185b;padding:8px 12px;margin:8px 0;background:rgba(255,255,255,.35);}
+.rebuke b{display:block;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;color:#8a3b2a;font-weight:500;}
+.rebuke span{display:block;margin-top:4px;font-size:15px;line-height:1.4;}
+#wit{margin-top:16px;font:12px ui-monospace,Menlo,Consolas,monospace;color:#8a3b2a;}
+#failb{display:none;background:#6b1d1d;color:#fff;padding:18px;font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;}
+</style>
+</head>
+<body>
+<a class="back" href="index.html#parallax">WORLD V</a>
+<a class="line" href="the-parallax.html">THE ONE</a>
+<main>
+  <div class="running">World V Journal · Parallax · Sphere 14 / 14 · 15 December 2026</div>
+  <p class="kicker">OUTSIDE · SPHERE 14 / 14 · NOT ONE OF THE THIRTEEN</p>
+  <h1>The Outside Parallax</h1>
+  <canvas class="plate" id="plate" width="640" height="800" aria-label="Ruled cream paper with no cyan marks"></canvas>
+  <p class="lead" id="lead">This fourteen is a shelf of journal notes. Each plate is drawn on a canvas. The left six are the dark disc: a disc beside, three in a line, a disc on the rim, a disc inside, five crests, and four marks. The right six are the pale record: seven lines, three rings, a path that stops, three lines that meet, one ring, and five marks. The middle holds two places of the disc and the violet between them. the-parallax is a name on the index and was not opened. This page does not teach the law. No length was measured. The poem's 3/6/9 is this shelf's own line count and is not one of the fourteen. This thirteen is not the thirteen symbols. Note G was not run. There is no portrait. I stand outside the ring and do not join it.</p>
+  <a class="rebuke" data-slug="the-penumbra" href="the-penumbra.html"><b>THE PENUMBRA</b><span>A dark disc stands beside a pale disc. the-penumbra is a name on the index. The page was not opened. This page does not teach the shadow. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="syzygy" href="syzygy.html"><b>SYZYGY</b><span>Three discs stand in one line. syzygy is a name on the index. The page was not opened. This page does not teach the alignment. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="the-transit-method" href="the-transit-method.html"><b>THE TRANSIT METHOD</b><span>A small disc sits on the rim. the-transit-method is a name on the index. The page was not opened. This page does not teach the crossing. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="jovian-transit" href="jovian-transit.html"><b>JOVIAN TRANSIT</b><span>A small disc sits inside the pale disc. jovian-transit is a name on the index. The page was not opened. This page does not teach the depth. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="the-doppler-effect" href="the-doppler-effect.html"><b>THE DOPPLER EFFECT</b><span>Five crests stand under the pale disc. the-doppler-effect is a name on the index. The page was not opened. This page does not teach the shift. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="the-doppler-fix" href="the-doppler-fix.html"><b>THE DOPPLER FIX</b><span>Four marks stand on a line. A fifth place stays empty. the-doppler-fix is a name on the index. The page was not opened. This page does not teach the fix. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="the-parallax" href="the-parallax.html"><b>THE PARALLAX</b><span>Two places of one disc stand on the cloth. Violet sits between them. the-parallax is a name on the index. The page was not opened. The lines under this note are this page's own waka, counted five, five, five, seven, seven, five, five, seven, seven, seven, and set as three, then six, then nine. Note G was not run. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="the-celestial-fix" href="the-celestial-fix.html"><b>THE CELESTIAL FIX</b><span>A square plate holds seven lines. the-celestial-fix is a name on the index. The page was not opened. This page does not teach the record. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="the-trilateration" href="the-trilateration.html"><b>THE TRILATERATION</b><span>Three rings are drawn. The centers stay empty. the-trilateration is a name on the index. The page was not opened. This page does not teach the meeting. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="the-dead-reckoning" href="the-dead-reckoning.html"><b>THE DEAD RECKONING</b><span>The ink path stops. The continuation is empty. the-dead-reckoning is a name on the index. The page was not opened. This page does not teach the course. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="the-resection" href="the-resection.html"><b>THE RESECTION</b><span>Three lines meet at one point. the-resection is a name on the index. The page was not opened. This page does not teach the angle. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="the-precession" href="the-precession.html"><b>THE PRECESSION</b><span>One ring is drawn. One tick sits on it. the-precession is a name on the index. The page was not opened. This page does not teach the rate. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="lagrange-points" href="lagrange-points.html"><b>LAGRANGE POINTS</b><span>Five marks are kept. A sixth place stays empty. lagrange-points is a name on the index. The page was not opened. This page does not teach the points. No length was measured. This is not a published measurement. There is no portrait.</span></a>
+  <div id="wit"></div>
+  <div id="failb">THIS PAGE FAILED ITS OWN CHECK.</div>
+</main>
+<script>
+"use strict";
+var WIT = "LIT · 6 + 1 + 6 = 13 · critic outside · sphere 14 / 14";
+var thirteen = ["the-penumbra", "syzygy", "the-transit-method", "jovian-transit", "the-doppler-effect", "the-doppler-fix", "the-parallax", "the-celestial-fix", "the-trilateration", "the-dead-reckoning", "the-resection", "the-precession", "lagrange-points"];
+
+function px(ctx, x, y) {
+  var d = ctx.getImageData(x, y, 1, 1).data;
+  return [d[0], d[1], d[2]];
+}
+function isCyan(p) { return p[0] < 40 && p[1] > 110 && p[2] > 140; }
+function isMag(p) { return p[0] > 160 && p[1] < 60 && p[2] > 60 && p[2] < 140; }
+function isPaper(p) { return p[0] > 220 && p[1] > 210 && p[2] > 200; }
+function isInk(p) { return p[0] < 50 && p[1] < 50 && p[2] < 50; }
+function isViolet(p) { return p[0] > 80 && p[0] < 150 && p[1] < 70 && p[2] > 180; }
+function paper(ctx) {
+  ctx.fillStyle = "#f4efe6";
+  ctx.fillRect(0, 0, 640, 800);
+  ctx.fillStyle = "#1c1915";
+  ctx.fillRect(16, 16, 608, 3);
+  ctx.fillRect(16, 781, 608, 3);
+  ctx.fillRect(16, 16, 3, 768);
+  ctx.fillRect(621, 16, 3, 768);
+}
+function disc(ctx, cx, cy, r, color) {
+  ctx.fillStyle = color;
+  for (var y = -r; y <= r; y++) {
+    var span = Math.round(Math.sqrt(r * r - y * y));
+    ctx.fillRect(cx - span, cy + y, span * 2 + 1, 1);
+  }
+}
+function ringAt(ctx, cx, cy, r) {
+  ctx.fillStyle = "#1c1915";
+  for (var a = 0; a < 1440; a++) {
+    var t = a / 1440 * Math.PI * 2;
+    var x = Math.round(cx + r * Math.cos(t));
+    var y = Math.round(cy + r * Math.sin(t));
+    ctx.fillRect(x, y, 3, 3);
+  }
+}
+function stroke(ctx, x0, y0, x1, y1) {
+  ctx.fillStyle = "#1c1915";
+  var n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
+  for (var i = 0; i <= n; i++) {
+    var x = Math.round(x0 + (x1 - x0) * i / n);
+    var y = Math.round(y0 + (y1 - y0) * i / n);
+    ctx.fillRect(x, y, 2, 2);
+  }
+}
+function drawBeside(ctx) {
+  paper(ctx);
+  disc(ctx, 430, 400, 100, "#0891b2");
+  disc(ctx, 160, 400, 48, "#c2185b");
+  if (!isMag(px(ctx, 160, 400))) throw new Error("dark");
+  if (!isCyan(px(ctx, 430, 400))) throw new Error("pale");
+  if (!isPaper(px(ctx, 270, 400))) throw new Error("gap");
+}
+function drawLine(ctx) {
+  paper(ctx);
+  var xs = [140, 320, 500];
+  for (var i = 0; i < xs.length; i++) disc(ctx, xs[i], 400, 40, "#c2185b");
+  if (xs.length !== 3) throw new Error("three");
+  for (var j = 0; j < xs.length; j++) {
+    if (!isMag(px(ctx, xs[j], 400))) throw new Error("disc");
+  }
+  if (!isPaper(px(ctx, 230, 400))) throw new Error("between");
+}
+function drawRim(ctx) {
+  paper(ctx);
+  disc(ctx, 360, 400, 130, "#0891b2");
+  disc(ctx, 230, 400, 26, "#c2185b");
+  if (!isMag(px(ctx, 230, 400))) throw new Error("rim");
+  if (!isCyan(px(ctx, 450, 400))) throw new Error("pale");
+  if (!isPaper(px(ctx, 80, 400))) throw new Error("outside");
+}
+function drawInside(ctx) {
+  paper(ctx);
+  disc(ctx, 320, 400, 150, "#0891b2");
+  disc(ctx, 320, 400, 30, "#c2185b");
+  if (!isMag(px(ctx, 320, 400))) throw new Error("inner");
+  if (!isCyan(px(ctx, 320, 320))) throw new Error("pale");
+  if (!isPaper(px(ctx, 40, 400))) throw new Error("outside");
+}
+function drawCrests(ctx) {
+  paper(ctx);
+  disc(ctx, 320, 200, 60, "#0891b2");
+  var xs = [140, 230, 320, 410, 500];
+  ctx.fillStyle = "#0891b2";
+  for (var i = 0; i < xs.length; i++) ctx.fillRect(xs[i] - 7, 520, 14, 70);
+  if (xs.length !== 5) throw new Error("five");
+  if (!isCyan(px(ctx, 320, 200))) throw new Error("pale");
+  for (var j = 0; j < xs.length; j++) {
+    if (!isCyan(px(ctx, xs[j], 550))) throw new Error("crest");
+  }
+  if (!isPaper(px(ctx, 580, 550))) throw new Error("sixth");
+}
+function drawTicks(ctx) {
+  paper(ctx);
+  ctx.fillStyle = "#1c1915";
+  ctx.fillRect(80, 420, 480, 4);
+  var xs = [140, 250, 360, 470];
+  for (var i = 0; i < xs.length; i++) ctx.fillRect(xs[i], 360, 4, 120);
+  if (xs.length !== 4) throw new Error("four");
+  for (var j = 0; j < xs.length; j++) {
+    if (!isInk(px(ctx, xs[j] + 1, 400))) throw new Error("tick");
+  }
+  if (!isPaper(px(ctx, 560, 400))) throw new Error("fifth");
+}
+function drawFocus(ctx) {
+  paper(ctx);
+  disc(ctx, 200, 420, 64, "#0891b2");
+  disc(ctx, 440, 420, 64, "#c2185b");
+  ctx.fillStyle = "#6d28d9";
+  ctx.fillRect(300, 390, 40, 60);
+  if (!isCyan(px(ctx, 200, 420))) throw new Error("pale");
+  if (!isViolet(px(ctx, 320, 420))) throw new Error("violet");
+  if (!isMag(px(ctx, 440, 420))) throw new Error("dark");
+  if (!isPaper(px(ctx, 320, 200))) throw new Error("cloth");
+}
+function drawRecord(ctx) {
+  paper(ctx);
+  ctx.fillStyle = "#1c1915";
+  ctx.fillRect(100, 160, 440, 3);
+  ctx.fillRect(100, 640, 440, 3);
+  ctx.fillRect(100, 160, 3, 483);
+  ctx.fillRect(537, 160, 3, 483);
+  var ys = [220, 280, 340, 400, 460, 520, 580];
+  for (var i = 0; i < ys.length; i++) ctx.fillRect(120, ys[i], 400, 3);
+  if (ys.length !== 7) throw new Error("seven");
+  for (var j = 0; j < ys.length; j++) {
+    if (!isInk(px(ctx, 200, ys[j] + 1))) throw new Error("line");
+  }
+  if (!isPaper(px(ctx, 200, 250))) throw new Error("between");
+}
+function drawRings(ctx) {
+  paper(ctx);
+  var cs = [[180, 500], [460, 500], [320, 300]];
+  for (var i = 0; i < cs.length; i++) ringAt(ctx, cs[i][0], cs[i][1], 78);
+  if (cs.length !== 3) throw new Error("three");
+  for (var j = 0; j < cs.length; j++) {
+    if (!isPaper(px(ctx, cs[j][0], cs[j][1]))) throw new Error("center");
+    if (!isInk(px(ctx, cs[j][0], cs[j][1] - 78))) throw new Error("ring");
+  }
+}
+function drawPath(ctx) {
+  paper(ctx);
+  ctx.fillStyle = "#1c1915";
+  ctx.fillRect(80, 398, 320, 4);
+  if (!isInk(px(ctx, 200, 400))) throw new Error("path");
+  if (!isPaper(px(ctx, 480, 400))) throw new Error("stop");
+}
+function drawMeet(ctx) {
+  paper(ctx);
+  stroke(ctx, 80, 400, 320, 400);
+  stroke(ctx, 320, 160, 320, 400);
+  stroke(ctx, 560, 240, 320, 400);
+  if (!isInk(px(ctx, 320, 400))) throw new Error("meet");
+  if (!isInk(px(ctx, 200, 400))) throw new Error("flat");
+  if (!isInk(px(ctx, 320, 280))) throw new Error("up");
+  if (!isInk(px(ctx, 440, 320))) throw new Error("slant");
+  if (!isPaper(px(ctx, 450, 480))) throw new Error("open");
+}
+function drawSpin(ctx) {
+  paper(ctx);
+  ringAt(ctx, 320, 400, 130);
+  ctx.fillStyle = "#0891b2";
+  ctx.fillRect(314, 258, 14, 18);
+  if (!isInk(px(ctx, 450, 400))) throw new Error("ring");
+  if (!isPaper(px(ctx, 320, 400))) throw new Error("center");
+  if (!isCyan(px(ctx, 320, 262))) throw new Error("tick");
+}
+function drawFive(ctx) {
+  paper(ctx);
+  var dots = [[150, 280], [320, 280], [490, 280], [230, 460], [410, 460]];
+  ctx.fillStyle = "#0891b2";
+  for (var i = 0; i < dots.length; i++) ctx.fillRect(dots[i][0], dots[i][1], 18, 18);
+  if (dots.length !== 5) throw new Error("five");
+  for (var j = 0; j < dots.length; j++) {
+    if (!isCyan(px(ctx, dots[j][0] + 8, dots[j][1] + 8))) throw new Error("mark");
+  }
+  if (!isPaper(px(ctx, 320, 620))) throw new Error("sixth");
+}
+function drawCritic(ctx) {
+  paper(ctx);
+  ctx.fillStyle = "#1c1915";
+  var rows = 0;
+  for (var y = 80; y < 740; y += 28) {
+    ctx.fillRect(60, y, 520, 1);
+    rows++;
+  }
+  if (rows < 20) throw new Error("rules");
+  var img = ctx.getImageData(0, 0, 640, 800).data;
+  for (var i = 0; i < img.length; i += 16) {
+    if (img[i] < 40 && img[i + 1] > 110 && img[i + 2] > 140) throw new Error("cyan");
+  }
+}
+var MODES = {
+  beside: drawBeside, line: drawLine, rim: drawRim, inside: drawInside, crests: drawCrests,
+  ticks: drawTicks, focus: drawFocus, record: drawRecord, rings: drawRings, path: drawPath,
+  meet: drawMeet, spin: drawSpin, five: drawFive, critic: drawCritic
+};
+function drawMode(mode) {
+  var canvas = document.getElementById("plate");
+  if (canvas.width !== 640 || canvas.height !== 800) throw new Error("size");
+  MODES[mode](canvas.getContext("2d"));
+}
+
+function fail(msg){
+  var box = document.getElementById("failb");
+  box.style.display = "block";
+  box.textContent = "THIS PAGE FAILED ITS OWN CHECK. " + msg;
+  throw new Error(msg);
+}
+function prove(){
+  drawMode("critic");
+  if (thirteen.length !== 13) throw new Error("count");
+  for (var i = 0; i < thirteen.length; i++) {
+    var node = document.querySelector('.rebuke[data-slug="' + thirteen[i] + '"]');
+    if (!node) throw new Error("missing");
+    if (node.getAttribute("href") !== thirteen[i] + ".html") throw new Error("href");
+  }
+  var text = document.getElementById("lead").textContent;
+  if (text.indexOf("does not teach the law") === -1) throw new Error("law");
+  if (text.indexOf("was not opened") === -1) throw new Error("opened");
+  if (text.indexOf("No length was measured") === -1) throw new Error("measure");
+  if (text.indexOf("3/6/9") === -1) throw new Error("poem");
+  if (text.indexOf("not one of the fourteen") === -1) throw new Error("ring");
+  if (text.indexOf("not the thirteen symbols") === -1) throw new Error("symbols");
+  if (text.indexOf("no portrait") === -1) throw new Error("portrait");
+  if (text.indexOf("outside the ring") === -1) throw new Error("outside");
+  if (text.indexOf("Note G was not run") === -1) throw new Error("note");
+  var shift = document.querySelector('.rebuke[data-slug="the-doppler-effect"]');
+  if (!shift || shift.textContent.indexOf("does not teach the shift") === -1) throw new Error("shift");
+  var angle = document.querySelector('.rebuke[data-slug="the-resection"]');
+  if (!angle || angle.textContent.indexOf("does not teach the angle") === -1) throw new Error("angle");
+  var six = document.querySelector('.rebuke[data-slug="lagrange-points"]');
+  if (!six || six.textContent.indexOf("A sixth place") === -1) throw new Error("six");
+  if (document.querySelector("a.line").getAttribute("href") !== "the-parallax.html") throw new Error("one");
+  if (document.getElementById("plate").getAttribute("width") !== "640") throw new Error("plate");
+  if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) throw new Error("flush");
+  return WIT;
+}
+try {
+  var got = prove();
+  if (got !== WIT) fail("witness");
+  document.getElementById("wit").textContent = got;
+} catch (err) {
+  if (document.getElementById("failb").style.display !== "block") fail(err && err.message ? err.message : "check");
+}
+</script>
+</body>
+</html>
