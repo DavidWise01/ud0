@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE LANCHESTER LAW · LAWS</title>
+<style>
+
+html,body{margin:0;background:#efe6d4;color:#1c1915;}
+body{font-family:Georgia,'Palatino Linotype',serif;}
+a.hit{position:fixed;top:0;height:100%;width:18%;z-index:2;display:block;}
+#prev{left:0;} #next{right:0;}
+a.back,a.critic{position:fixed;z-index:4;top:14px;color:#1c1915;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-decoration:none;background:#efe6d4;padding:4px 6px;}
+a.back{left:14px;} a.critic{right:14px;}
+article{max-width:40rem;margin:0 auto;padding:56px 18px 72px;}
+.running{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;border-top:2px solid #1c1915;border-bottom:1px solid #1c1915;padding:8px 0;margin:0 0 16px;}
+.kicker{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;color:#6b4b2a;margin:0 0 8px;}
+h1{font-weight:500;font-size:28px;letter-spacing:.04em;margin:0 0 8px;line-height:1.15;}
+.by{font:12px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;margin:0 0 16px;color:#3d3428;}
+.label{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase;margin:16px 0 6px;}
+.abs,.note{margin:0;font:17px/1.45 Georgia,'Palatino Linotype',serif;}
+.abs{border-left:4px solid #0891b2;padding-left:12px;}
+figure{margin:8px 0 0;}
+canvas.plate{display:block;width:100%;height:auto;background:#f4efe6;border:1px solid #1c1915;}
+figcaption{font:14px/1.4 Georgia,'Palatino Linotype',serif;margin-top:8px;}
+#wit{margin-top:14px;font:12px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;color:#3d3428;}
+#poem{margin-top:16px;padding:12px 0 0;border-top:1px solid #1c1915;}
+#poem .who{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;color:#6b4b2a;margin:0 0 8px;}
+#poem .stanza{margin:10px 0 0;}
+#poem .ln{display:block;font:16px/1.45 Georgia,'Palatino Linotype',serif;}
+#failb{display:none;position:fixed;inset:0;z-index:9;background:#6b1d1d;color:#fff;padding:18vh 8vw;font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;}
+
+</style>
+</head>
+<body>
+<article>
+  <div class="running">World V Journal · Laws · Sphere 12 / 17 · 15 December 2026</div>
+  <p class="kicker">PLUS · SPHERE 12 / 17 · THE LANCHESTER LAW</p>
+  <h1>The Lanchester Law</h1>
+  <p class="by">AMBER · the-lanchester-law · the index name · the page was not opened</p>
+  <p class="label">Abstract</p>
+  <p class="abs" id="abs">One bar is split by the cloth. the-lanchester-law is a name on the index. The page was not opened. This page does not teach the law. No length was measured. This is not a published measurement. There is no portrait.</p>
+  <p class="label">Plate</p>
+  <figure>
+    <canvas class="plate" id="plate" width="640" height="800" aria-label="A journal plate. One bar is split by the cloth."></canvas>
+    <figcaption>Fig. 12. One bar is split by the cloth. The count is a picture.</figcaption>
+  </figure>
+  <p class="label">Note</p>
+  <p class="note" id="note">The plate is a picture. It is not a published measurement.</p>
+  
+  <div id="wit"></div>
+</article>
+<a class="hit" id="prev" href="the-heaps-law.html" aria-label="Previous"></a>
+<a class="hit" id="next" href="natural-law-union.html" aria-label="Next"></a>
+<a class="back" href="index.html#laws">WORLD V</a>
+<a class="critic" id="critic" href="outside-law.html">THE CRITIC</a>
+<div id="failb">THIS PAGE FAILED ITS OWN CHECK.</div>
+<script>
+"use strict";
+var WIT = "LIT \u00b7 one bar split \u00b7 sphere 12 / 17";
+
+function px(ctx, x, y) {
+  var d = ctx.getImageData(x, y, 1, 1).data;
+  return [d[0], d[1], d[2]];
+}
+function isCyan(p) { return p[0] < 40 && p[1] > 110 && p[2] > 140; }
+function isMag(p) { return p[0] > 160 && p[1] < 60 && p[2] > 60 && p[2] < 140; }
+function isPaper(p) { return p[0] > 220 && p[1] > 210 && p[2] > 200; }
+function isInk(p) { return p[0] < 50 && p[1] < 50 && p[2] < 50; }
+function isViolet(p) { return p[0] > 80 && p[0] < 150 && p[1] < 70 && p[2] > 180; }
+function paper(ctx) {
+  ctx.fillStyle = "#f4efe6";
+  ctx.fillRect(0, 0, 640, 800);
+  ctx.fillStyle = "#1c1915";
+  ctx.fillRect(16, 16, 608, 3);
+  ctx.fillRect(16, 781, 608, 3);
+  ctx.fillRect(16, 16, 3, 768);
+  ctx.fillRect(621, 16, 3, 768);
+}
+function column(ctx) {
+  paper(ctx);
+  ctx.fillStyle = "#1c1915";
+  ctx.fillRect(150, 180, 4, 440);
+  ctx.fillRect(486, 180, 4, 440);
+}
+function bar(ctx, x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, w, h);
+}
+var YS = [220, 268, 316, 364, 412, 460, 508];
+function drawCount(ctx, n, color, pred) {
+  column(ctx);
+  var i;
+  for (i = 0; i < n; i++) bar(ctx, 190, YS[i], 260, 14, color);
+  if (n < 1 || n > 7) throw new Error("n");
+  for (i = 0; i < n; i++) {
+    if (!pred(px(ctx, 240, YS[i] + 6))) throw new Error("bar");
+  }
+  if (n < 7 && pred(px(ctx, 240, YS[n] + 6))) throw new Error("next");
+  if (n === 7 && pred(px(ctx, 240, 556))) throw new Error("eighth");
+  if (!isPaper(px(ctx, 80, 80))) throw new Error("cloth");
+  if (!isInk(px(ctx, 152, 200))) throw new Error("rule");
+  if (!isPaper(px(ctx, 320, 160))) throw new Error("above");
+}
+function drawS1(ctx) { drawCount(ctx, 1, "#c2185b", isMag); }
+function drawS2(ctx) { drawCount(ctx, 2, "#c2185b", isMag); }
+function drawS3(ctx) { drawCount(ctx, 3, "#c2185b", isMag); }
+function drawS4(ctx) { drawCount(ctx, 4, "#c2185b", isMag); }
+function drawS5(ctx) { drawCount(ctx, 5, "#c2185b", isMag); }
+function drawS6(ctx) { drawCount(ctx, 6, "#c2185b", isMag); }
+function drawS7(ctx) { drawCount(ctx, 7, "#c2185b", isMag); }
+function drawFocus(ctx) {
+  column(ctx);
+  bar(ctx, 190, 280, 260, 14, "#c2185b");
+  bar(ctx, 190, 392, 260, 14, "#6d28d9");
+  bar(ctx, 190, 504, 260, 14, "#0891b2");
+  if (!isMag(px(ctx, 220, 286))) throw new Error("left");
+  if (!isViolet(px(ctx, 320, 398))) throw new Error("violet");
+  if (!isCyan(px(ctx, 400, 510))) throw new Error("right");
+  if (!isPaper(px(ctx, 320, 350))) throw new Error("gap");
+  if (!isPaper(px(ctx, 320, 450))) throw new Error("gap2");
+  if (!isInk(px(ctx, 152, 200))) throw new Error("rule");
+}
+function drawC1(ctx) {
+  column(ctx);
+  bar(ctx, 190, 392, 260, 14, "#0891b2");
+  if (!isCyan(px(ctx, 240, 398))) throw new Error("cyan");
+  if (!isPaper(px(ctx, 240, 300))) throw new Error("above");
+  if (!isPaper(px(ctx, 240, 500))) throw new Error("below");
+  if (!isInk(px(ctx, 152, 200))) throw new Error("rule");
+}
+function drawC2(ctx) {
+  column(ctx);
+  bar(ctx, 190, 320, 260, 14, "#0891b2");
+  bar(ctx, 190, 460, 260, 14, "#0891b2");
+  if (!isCyan(px(ctx, 240, 326))) throw new Error("a");
+  if (!isCyan(px(ctx, 240, 466))) throw new Error("b");
+  if (!isPaper(px(ctx, 240, 398))) throw new Error("gap");
+  if (!isInk(px(ctx, 152, 200))) throw new Error("rule");
+}
+function drawHeading(ctx) {
+  column(ctx);
+  bar(ctx, 190, 300, 260, 4, "#1c1915");
+  bar(ctx, 190, 340, 260, 14, "#0891b2");
+  if (!isInk(px(ctx, 240, 301))) throw new Error("head");
+  if (!isCyan(px(ctx, 240, 346))) throw new Error("bar");
+  if (!isPaper(px(ctx, 240, 320))) throw new Error("gap");
+  if (!isInk(px(ctx, 152, 200))) throw new Error("rule");
+}
+function drawSplit(ctx) {
+  column(ctx);
+  bar(ctx, 190, 392, 100, 14, "#0891b2");
+  bar(ctx, 360, 392, 100, 14, "#0891b2");
+  if (!isCyan(px(ctx, 220, 398))) throw new Error("a");
+  if (!isCyan(px(ctx, 400, 398))) throw new Error("b");
+  if (!isPaper(px(ctx, 320, 398))) throw new Error("gap");
+  if (!isInk(px(ctx, 152, 200))) throw new Error("rule");
+}
+function drawShiftL(ctx) {
+  column(ctx);
+  bar(ctx, 168, 392, 150, 14, "#0891b2");
+  if (!isCyan(px(ctx, 200, 398))) throw new Error("bar");
+  if (!isPaper(px(ctx, 400, 398))) throw new Error("far");
+  if (!isInk(px(ctx, 152, 398))) throw new Error("rule");
+  if (!isPaper(px(ctx, 80, 80))) throw new Error("cloth");
+}
+function drawDouble(ctx) {
+  column(ctx);
+  bar(ctx, 190, 372, 260, 8, "#0891b2");
+  bar(ctx, 190, 404, 260, 8, "#0891b2");
+  if (!isCyan(px(ctx, 240, 376))) throw new Error("a");
+  if (!isCyan(px(ctx, 240, 408))) throw new Error("b");
+  if (!isPaper(px(ctx, 240, 392))) throw new Error("gap");
+  if (!isInk(px(ctx, 152, 200))) throw new Error("rule");
+}
+function drawApart(ctx) {
+  column(ctx);
+  bar(ctx, 190, 660, 260, 14, "#0891b2");
+  if (!isCyan(px(ctx, 240, 666))) throw new Error("apart");
+  if (!isPaper(px(ctx, 320, 400))) throw new Error("inside");
+  if (!isInk(px(ctx, 152, 200))) throw new Error("rule");
+  if (!isPaper(px(ctx, 80, 400))) throw new Error("cloth");
+}
+function drawShiftR(ctx) {
+  column(ctx);
+  bar(ctx, 340, 392, 130, 14, "#0891b2");
+  if (!isCyan(px(ctx, 380, 398))) throw new Error("bar");
+  if (!isPaper(px(ctx, 240, 398))) throw new Error("near");
+  if (!isInk(px(ctx, 487, 398))) throw new Error("rule");
+  if (!isPaper(px(ctx, 80, 80))) throw new Error("cloth");
+}
+function drawCritic(ctx) {
+  paper(ctx);
+  ctx.fillStyle = "#1c1915";
+  var rows = 0;
+  var y;
+  for (y = 80; y < 740; y += 28) {
+    ctx.fillRect(60, y, 520, 1);
+    rows++;
+  }
+  if (rows < 20) throw new Error("rules");
+  var img = ctx.getImageData(0, 0, 640, 800).data;
+  var i;
+  for (i = 0; i < img.length; i += 4) {
+    if (img[i] < 40 && img[i + 1] > 110 && img[i + 2] > 140) throw new Error("cyan");
+    if (img[i] > 160 && img[i + 1] < 60 && img[i + 2] > 60 && img[i + 2] < 140) throw new Error("magenta");
+  }
+}
+var MODES = {
+  s1: drawS1, s2: drawS2, s3: drawS3, s4: drawS4, s5: drawS5, s6: drawS6, s7: drawS7,
+  focus: drawFocus, c1: drawC1, c2: drawC2, heading: drawHeading, split: drawSplit,
+  shiftL: drawShiftL, double: drawDouble, apart: drawApart, shiftR: drawShiftR,
+  critic: drawCritic
+};
+function drawMode(mode) {
+  var canvas = document.getElementById("plate");
+  if (canvas.width !== 640 || canvas.height !== 800) throw new Error("size");
+  MODES[mode](canvas.getContext("2d"));
+}
+
+function $(id){return document.getElementById(id);}
+function fail(msg){
+  var box = $("failb");
+  box.style.display = "block";
+  box.textContent = "THIS PAGE FAILED ITS OWN CHECK. " + msg;
+  throw new Error(msg);
+}
+function prove(){
+  drawMode("split");
+  var story = $("abs").textContent;
+  var needles = ["One bar is split by the cloth.", "was not opened", "does not teach the law", "not a published measurement", "no portrait"];
+  var n;
+  for (n = 0; n < needles.length; n++) {
+    if (story.indexOf(needles[n]) === -1) throw new Error("claim");
+  }
+
+  if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) throw new Error("flush");
+  return WIT;
+}
+try {
+  var got = prove();
+  if (got !== WIT) fail("witness");
+  if ($("critic").getAttribute("href") !== "outside-law.html") fail("critic");
+  if ($("plate").getAttribute("width") !== "640") fail("plate");
+  if ($("prev").getAttribute("href") !== "the-heaps-law.html") fail("prev");
+  if ($("next").getAttribute("href") !== "natural-law-union.html") fail("next");
+  $("wit").textContent = got;
+} catch (err) {
+  if ($("failb").style.display !== "block") fail(err && err.message ? err.message : "check");
+}
+document.addEventListener("keydown", function (ev) {
+  if (ev.key === "ArrowRight") location.href = "natural-law-union.html";
+  if (ev.key === "ArrowLeft") location.href = "the-heaps-law.html";
+});
+</script>
+</body>
+</html>

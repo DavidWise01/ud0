@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE OUTSIDE LAW · LAWS</title>
+<style>
+
+html,body{margin:0;background:#efe6d4;color:#1c1915;}
+body{font-family:Georgia,'Palatino Linotype',serif;}
+a.back,a.line{position:absolute;top:14px;color:#1c1915;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-decoration:none;}
+a.back{left:14px;} a.line{right:14px;}
+main{max-width:42rem;margin:0 auto;padding:56px 18px 72px;}
+.running{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;border-top:2px solid #1c1915;border-bottom:1px solid #1c1915;padding:8px 0;margin:0 0 16px;}
+.kicker{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;color:#8a3b2a;margin:0 0 8px;}
+h1{font-weight:500;letter-spacing:.06em;font-size:26px;margin:0 0 12px;}
+canvas.plate{display:block;width:100%;height:auto;background:#f4efe6;border:1px solid #1c1915;margin:0 0 14px;}
+.lead{font-size:17px;line-height:1.45;margin:0 0 16px;}
+.rebuke{display:block;text-decoration:none;color:#1c1915;border-left:3px solid #c2185b;padding:8px 12px;margin:8px 0;background:rgba(255,255,255,.35);}
+.rebuke b{display:block;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;color:#8a3b2a;font-weight:500;}
+.rebuke span{display:block;margin-top:4px;font-size:15px;line-height:1.4;}
+#wit{margin-top:16px;font:12px ui-monospace,Menlo,Consolas,monospace;color:#8a3b2a;}
+#failb{display:none;background:#6b1d1d;color:#fff;padding:18px;font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;}
+
+</style>
+</head>
+<body>
+<a class="back" href="index.html#laws">WORLD V</a>
+<a class="line" href="the-power-law.html">THE ONE</a>
+<main>
+  <div class="running">World V Journal · Laws · Sphere 17 / 17 · 15 December 2026</div>
+  <p class="kicker">OUTSIDE · SPHERE 17 / 17 · NOT ONE OF THE SIXTEEN</p>
+  <h1>The Outside Law</h1>
+  <canvas class="plate" id="plate" width="640" height="800" aria-label="Ruled cream paper with no colored marks"></canvas>
+  <p class="lead" id="lead">This seventeen is a shelf of journal notes. Each plate is drawn on a canvas. The left seven are the magenta bars: one, two, three, four, five, six, and seven. The right eight are the cyan column: one cyan bar, two cyan bars, a bar under a rule, a split bar, a bar toward the margin, a double bar, one bar apart, and a bar toward the far margin. The middle holds the column, the violet bar, and both colors. the-power-law is a name on the index and was not opened. This page does not teach the law. No length was measured. The poem's 3/6/9 is this shelf's own line count and is not one of the seventeen. This sixteen is not the thirteen symbols. Note G was not run. There is no portrait. I stand outside the ring and do not join it.</p>
+  <a class="rebuke" data-slug="adas-law" href="adas-law.html"><b>ADAS LAW</b><span>One bar sits in the column. adas-law is a name on the index. The page was not opened. This page does not teach the law. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="adas-law-victorian" href="adas-law-victorian.html"><b>ADAS LAW VICTORIAN</b><span>Two bars sit in the column. adas-law-victorian is a name on the index. The page was not opened. This page does not teach the law. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="littles-law" href="littles-law.html"><b>LITTLES LAW</b><span>Three bars sit in the column. littles-law is a name on the index. The page was not opened. This page does not teach the law. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="positronic-law" href="positronic-law.html"><b>POSITRONIC LAW</b><span>Four bars sit in the column. positronic-law is a name on the index. The page was not opened. This page does not teach the law. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="scaling-laws" href="scaling-laws.html"><b>SCALING LAWS</b><span>Five bars sit in the column. scaling-laws is a name on the index. The page was not opened. This page does not teach the scale. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="the-benfords-law" href="the-benfords-law.html"><b>THE BENFORDS LAW</b><span>Six bars sit in the column. the-benfords-law is a name on the index. The page was not opened. This page does not teach the digits. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="the-brooks-law" href="the-brooks-law.html"><b>THE BROOKS LAW</b><span>Seven bars sit in the column. the-brooks-law is a name on the index. The page was not opened. This page does not teach the count. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="the-power-law" href="the-power-law.html"><b>THE POWER LAW</b><span>A violet bar sits in the column between two bars. the-power-law is a name on the index. The page was not opened. This page does not teach the law. The lines under this note are this page's own waka, counted five, five, five, seven, seven, five, five, seven, seven, seven, and set as three, then six, then nine. Note G was not run. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="the-grimms-law" href="the-grimms-law.html"><b>THE GRIMMS LAW</b><span>One cyan bar sits in the column. the-grimms-law is a name on the index. The page was not opened. This page does not teach the shift. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="the-gustafson-law" href="the-gustafson-law.html"><b>THE GUSTAFSON LAW</b><span>Two cyan bars sit in the column. the-gustafson-law is a name on the index. The page was not opened. This page does not teach the law. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="the-heaps-law" href="the-heaps-law.html"><b>THE HEAPS LAW</b><span>One bar sits under a rule. the-heaps-law is a name on the index. The page was not opened. This page does not teach the count. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="the-lanchester-law" href="the-lanchester-law.html"><b>THE LANCHESTER LAW</b><span>One bar is split by the cloth. the-lanchester-law is a name on the index. The page was not opened. This page does not teach the law. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="natural-law-union" href="natural-law-union.html"><b>NATURAL LAW UNION</b><span>One bar sits toward the margin. natural-law-union is a name on the index. The page was not opened. This page does not teach the union. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="the-power-law-of-practice" href="the-power-law-of-practice.html"><b>THE POWER LAW OF PRACTICE</b><span>A double bar sits in the column. the-power-law-of-practice is a name on the index. The page was not opened. This page does not teach the practice. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="the-well-of-laws" href="the-well-of-laws.html"><b>THE WELL OF LAWS</b><span>One bar sits apart from the column. the-well-of-laws is a name on the index. The page was not opened. This page does not teach the well. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="the-zipf-law" href="the-zipf-law.html"><b>THE ZIPF LAW</b><span>One bar sits toward the far margin. the-zipf-law is a name on the index. The page was not opened. This page does not teach the rank. No length was measured. This is not a published measurement. There is no portrait.</span></a>
+  <div id="wit"></div>
+  <div id="failb">THIS PAGE FAILED ITS OWN CHECK.</div>
+</main>
+<script>
+"use strict";
+var WIT = "LIT \u00b7 7 + 1 + 8 = 16 \u00b7 critic outside \u00b7 sphere 17 / 17";
+var sixteen = ["adas-law", "adas-law-victorian", "littles-law", "positronic-law", "scaling-laws", "the-benfords-law", "the-brooks-law", "the-power-law", "the-grimms-law", "the-gustafson-law", "the-heaps-law", "the-lanchester-law", "natural-law-union", "the-power-law-of-practice", "the-well-of-laws", "the-zipf-law"];
+
+function px(ctx, x, y) {
+  var d = ctx.getImageData(x, y, 1, 1).data;
+  return [d[0], d[1], d[2]];
+}
+function isCyan(p) { return p[0] < 40 && p[1] > 110 && p[2] > 140; }
+function isMag(p) { return p[0] > 160 && p[1] < 60 && p[2] > 60 && p[2] < 140; }
+function isPaper(p) { return p[0] > 220 && p[1] > 210 && p[2] > 200; }
+function isInk(p) { return p[0] < 50 && p[1] < 50 && p[2] < 50; }
+function isViolet(p) { return p[0] > 80 && p[0] < 150 && p[1] < 70 && p[2] > 180; }
+function paper(ctx) {
+  ctx.fillStyle = "#f4efe6";
+  ctx.fillRect(0, 0, 640, 800);
+  ctx.fillStyle = "#1c1915";
+  ctx.fillRect(16, 16, 608, 3);
+  ctx.fillRect(16, 781, 608, 3);
+  ctx.fillRect(16, 16, 3, 768);
+  ctx.fillRect(621, 16, 3, 768);
+}
+function column(ctx) {
+  paper(ctx);
+  ctx.fillStyle = "#1c1915";
+  ctx.fillRect(150, 180, 4, 440);
+  ctx.fillRect(486, 180, 4, 440);
+}
+function bar(ctx, x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, w, h);
+}
+var YS = [220, 268, 316, 364, 412, 460, 508];
+function drawCount(ctx, n, color, pred) {
+  column(ctx);
+  var i;
+  for (i = 0; i < n; i++) bar(ctx, 190, YS[i], 260, 14, color);
+  if (n < 1 || n > 7) throw new Error("n");
+  for (i = 0; i < n; i++) {
+    if (!pred(px(ctx, 240, YS[i] + 6))) throw new Error("bar");
+  }
+  if (n < 7 && pred(px(ctx, 240, YS[n] + 6))) throw new Error("next");
+  if (n === 7 && pred(px(ctx, 240, 556))) throw new Error("eighth");
+  if (!isPaper(px(ctx, 80, 80))) throw new Error("cloth");
+  if (!isInk(px(ctx, 152, 200))) throw new Error("rule");
+  if (!isPaper(px(ctx, 320, 160))) throw new Error("above");
+}
+function drawS1(ctx) { drawCount(ctx, 1, "#c2185b", isMag); }
+function drawS2(ctx) { drawCount(ctx, 2, "#c2185b", isMag); }
+function drawS3(ctx) { drawCount(ctx, 3, "#c2185b", isMag); }
+function drawS4(ctx) { drawCount(ctx, 4, "#c2185b", isMag); }
+function drawS5(ctx) { drawCount(ctx, 5, "#c2185b", isMag); }
+function drawS6(ctx) { drawCount(ctx, 6, "#c2185b", isMag); }
+function drawS7(ctx) { drawCount(ctx, 7, "#c2185b", isMag); }
+function drawFocus(ctx) {
+  column(ctx);
+  bar(ctx, 190, 280, 260, 14, "#c2185b");
+  bar(ctx, 190, 392, 260, 14, "#6d28d9");
+  bar(ctx, 190, 504, 260, 14, "#0891b2");
+  if (!isMag(px(ctx, 220, 286))) throw new Error("left");
+  if (!isViolet(px(ctx, 320, 398))) throw new Error("violet");
+  if (!isCyan(px(ctx, 400, 510))) throw new Error("right");
+  if (!isPaper(px(ctx, 320, 350))) throw new Error("gap");
+  if (!isPaper(px(ctx, 320, 450))) throw new Error("gap2");
+  if (!isInk(px(ctx, 152, 200))) throw new Error("rule");
+}
+function drawC1(ctx) {
+  column(ctx);
+  bar(ctx, 190, 392, 260, 14, "#0891b2");
+  if (!isCyan(px(ctx, 240, 398))) throw new Error("cyan");
+  if (!isPaper(px(ctx, 240, 300))) throw new Error("above");
+  if (!isPaper(px(ctx, 240, 500))) throw new Error("below");
+  if (!isInk(px(ctx, 152, 200))) throw new Error("rule");
+}
+function drawC2(ctx) {
+  column(ctx);
+  bar(ctx, 190, 320, 260, 14, "#0891b2");
+  bar(ctx, 190, 460, 260, 14, "#0891b2");
+  if (!isCyan(px(ctx, 240, 326))) throw new Error("a");
+  if (!isCyan(px(ctx, 240, 466))) throw new Error("b");
+  if (!isPaper(px(ctx, 240, 398))) throw new Error("gap");
+  if (!isInk(px(ctx, 152, 200))) throw new Error("rule");
+}
+function drawHeading(ctx) {
+  column(ctx);
+  bar(ctx, 190, 300, 260, 4, "#1c1915");
+  bar(ctx, 190, 340, 260, 14, "#0891b2");
+  if (!isInk(px(ctx, 240, 301))) throw new Error("head");
+  if (!isCyan(px(ctx, 240, 346))) throw new Error("bar");
+  if (!isPaper(px(ctx, 240, 320))) throw new Error("gap");
+  if (!isInk(px(ctx, 152, 200))) throw new Error("rule");
+}
+function drawSplit(ctx) {
+  column(ctx);
+  bar(ctx, 190, 392, 100, 14, "#0891b2");
+  bar(ctx, 360, 392, 100, 14, "#0891b2");
+  if (!isCyan(px(ctx, 220, 398))) throw new Error("a");
+  if (!isCyan(px(ctx, 400, 398))) throw new Error("b");
+  if (!isPaper(px(ctx, 320, 398))) throw new Error("gap");
+  if (!isInk(px(ctx, 152, 200))) throw new Error("rule");
+}
+function drawShiftL(ctx) {
+  column(ctx);
+  bar(ctx, 168, 392, 150, 14, "#0891b2");
+  if (!isCyan(px(ctx, 200, 398))) throw new Error("bar");
+  if (!isPaper(px(ctx, 400, 398))) throw new Error("far");
+  if (!isInk(px(ctx, 152, 398))) throw new Error("rule");
+  if (!isPaper(px(ctx, 80, 80))) throw new Error("cloth");
+}
+function drawDouble(ctx) {
+  column(ctx);
+  bar(ctx, 190, 372, 260, 8, "#0891b2");
+  bar(ctx, 190, 404, 260, 8, "#0891b2");
+  if (!isCyan(px(ctx, 240, 376))) throw new Error("a");
+  if (!isCyan(px(ctx, 240, 408))) throw new Error("b");
+  if (!isPaper(px(ctx, 240, 392))) throw new Error("gap");
+  if (!isInk(px(ctx, 152, 200))) throw new Error("rule");
+}
+function drawApart(ctx) {
+  column(ctx);
+  bar(ctx, 190, 660, 260, 14, "#0891b2");
+  if (!isCyan(px(ctx, 240, 666))) throw new Error("apart");
+  if (!isPaper(px(ctx, 320, 400))) throw new Error("inside");
+  if (!isInk(px(ctx, 152, 200))) throw new Error("rule");
+  if (!isPaper(px(ctx, 80, 400))) throw new Error("cloth");
+}
+function drawShiftR(ctx) {
+  column(ctx);
+  bar(ctx, 340, 392, 130, 14, "#0891b2");
+  if (!isCyan(px(ctx, 380, 398))) throw new Error("bar");
+  if (!isPaper(px(ctx, 240, 398))) throw new Error("near");
+  if (!isInk(px(ctx, 487, 398))) throw new Error("rule");
+  if (!isPaper(px(ctx, 80, 80))) throw new Error("cloth");
+}
+function drawCritic(ctx) {
+  paper(ctx);
+  ctx.fillStyle = "#1c1915";
+  var rows = 0;
+  var y;
+  for (y = 80; y < 740; y += 28) {
+    ctx.fillRect(60, y, 520, 1);
+    rows++;
+  }
+  if (rows < 20) throw new Error("rules");
+  var img = ctx.getImageData(0, 0, 640, 800).data;
+  var i;
+  for (i = 0; i < img.length; i += 4) {
+    if (img[i] < 40 && img[i + 1] > 110 && img[i + 2] > 140) throw new Error("cyan");
+    if (img[i] > 160 && img[i + 1] < 60 && img[i + 2] > 60 && img[i + 2] < 140) throw new Error("magenta");
+  }
+}
+var MODES = {
+  s1: drawS1, s2: drawS2, s3: drawS3, s4: drawS4, s5: drawS5, s6: drawS6, s7: drawS7,
+  focus: drawFocus, c1: drawC1, c2: drawC2, heading: drawHeading, split: drawSplit,
+  shiftL: drawShiftL, double: drawDouble, apart: drawApart, shiftR: drawShiftR,
+  critic: drawCritic
+};
+function drawMode(mode) {
+  var canvas = document.getElementById("plate");
+  if (canvas.width !== 640 || canvas.height !== 800) throw new Error("size");
+  MODES[mode](canvas.getContext("2d"));
+}
+
+function fail(msg){
+  var box = document.getElementById("failb");
+  box.style.display = "block";
+  box.textContent = "THIS PAGE FAILED ITS OWN CHECK. " + msg;
+  throw new Error(msg);
+}
+function prove(){
+  drawMode("critic");
+  if (sixteen.length !== 16) throw new Error("count");
+  var i;
+  for (i = 0; i < sixteen.length; i++) {
+    var node = document.querySelector('.rebuke[data-slug="' + sixteen[i] + '"]');
+    if (!node) throw new Error("missing");
+    if (node.getAttribute("href") !== sixteen[i] + ".html") throw new Error("href");
+  }
+  var text = document.getElementById("lead").textContent;
+  var needles = ["does not teach the law", "was not opened", "No length was measured", "3/6/9", "not one of the seventeen", "not the thirteen symbols", "no portrait", "outside the ring", "Note G was not run"];
+  var n;
+  for (n = 0; n < needles.length; n++) {
+    if (text.indexOf(needles[n]) === -1) throw new Error("lead");
+  }
+  var seven = document.querySelector('.rebuke[data-slug="the-brooks-law"]');
+  if (!seven || seven.textContent.indexOf("Seven bars") === -1) throw new Error("seven");
+  var digits = document.querySelector('.rebuke[data-slug="the-benfords-law"]');
+  if (!digits || digits.textContent.indexOf("does not teach the digits") === -1) throw new Error("digits");
+  var one = document.querySelector('.rebuke[data-slug="the-power-law"]');
+  if (!one || one.textContent.indexOf("does not teach the law") === -1) throw new Error("law");
+  var rank = document.querySelector('.rebuke[data-slug="the-zipf-law"]');
+  if (!rank || rank.textContent.indexOf("does not teach the rank") === -1) throw new Error("rank");
+  var well = document.querySelector('.rebuke[data-slug="the-well-of-laws"]');
+  if (!well || well.textContent.indexOf("does not teach the well") === -1) throw new Error("well");
+  if (document.querySelector("a.line").getAttribute("href") !== "the-power-law.html") throw new Error("one");
+  if (document.getElementById("plate").getAttribute("width") !== "640") throw new Error("plate");
+  if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) throw new Error("flush");
+  return WIT;
+}
+try {
+  var got = prove();
+  if (got !== WIT) fail("witness");
+  document.getElementById("wit").textContent = got;
+} catch (err) {
+  if (document.getElementById("failb").style.display !== "block") fail(err && err.message ? err.message : "check");
+}
+</script>
+</body>
+</html>
