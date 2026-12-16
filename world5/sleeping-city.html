@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLEEPING CITY · NIGHT</title>
+<link rel="icon" href="art/night/sleeping-city.jpg" type="image/jpeg">
+<style>
+html,body{margin:0;background:#efe6d4;color:#1c1915;}
+body{font-family:Georgia,'Palatino Linotype',serif;}
+a.hit{position:fixed;top:0;height:100%;width:18%;z-index:2;display:block;}
+#prev{left:0;} #next{right:0;}
+a.back,a.critic{position:fixed;z-index:4;top:14px;color:#1c1915;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-decoration:none;background:#efe6d4;padding:4px 6px;}
+a.back{left:14px;} a.critic{right:14px;}
+article{max-width:40rem;margin:0 auto;padding:56px 18px 72px;}
+.running{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;border-top:2px solid #1c1915;border-bottom:1px solid #1c1915;padding:8px 0;margin:0 0 16px;}
+.kicker{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;color:#6b4b2a;margin:0 0 8px;}
+h1{font-weight:500;font-size:28px;letter-spacing:.04em;margin:0 0 8px;line-height:1.15;}
+.by{font:12px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;margin:0 0 16px;color:#3d3428;}
+.label{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase;margin:16px 0 6px;}
+.abs,.note{margin:0;font:17px/1.45 Georgia,'Palatino Linotype',serif;}
+.abs{border-left:4px solid #c2185b;padding-left:12px;}
+figure{margin:8px 0 0;}
+img.plate{display:block;width:100%;height:auto;background:#efe6d4;border:1px solid #1c1915;}
+figcaption{font:14px/1.4 Georgia,'Palatino Linotype',serif;margin-top:8px;}
+#wit{margin-top:14px;font:12px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;color:#3d3428;}
+#poem{margin-top:16px;padding:12px 0 0;border-top:1px solid #1c1915;}
+#poem .who{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;color:#6b4b2a;margin:0 0 8px;}
+#poem .stanza{margin:10px 0 0;}
+#poem .ln{display:block;font:16px/1.45 Georgia,'Palatino Linotype',serif;}
+#failb{display:none;position:fixed;inset:0;z-index:9;background:#6b1d1d;color:#fff;padding:18vh 8vw;font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;}
+
+</style>
+</head>
+<body>
+<article>
+  <div class="running">World V Journal · Night · Sphere 4 / 14 · 16 December 2026</div>
+  <p class="kicker">SPHERE 4 / 14</p>
+  <h1>Sleeping City</h1>
+  <p class="by">AMBER · sleeping-city · the index name · the page was not opened</p>
+  <p class="label">Abstract</p>
+  <p class="abs" id="abs">A dark city stands quiet. sleeping-city is a name on the index. The page was not opened. This page does not teach the city. No length was measured. This is not a published measurement. There is no portrait.</p>
+  <p class="label">Plate</p>
+  <figure>
+    <!-- night-picture sleeping-city -->
+    <img class="plate" id="plate" src="art/night/sleeping-city.jpg" alt="A dark city stands quiet.">
+    <figcaption>Fig. 4. A dark city stands quiet. The picture has its own style. The thumbnail is the same picture.</figcaption>
+  </figure>
+  <p class="label">Note</p>
+  <p class="note" id="note">The plate is a picture of a thing. It is not a published measurement.</p>
+  
+  <div id="wit"></div>
+</article>
+<a class="hit" id="prev" href="the-ball-lightning.html" aria-label="Previous"></a>
+<a class="hit" id="next" href="the-crossing.html" aria-label="Next"></a>
+<a class="back" href="index.html#night">WORLD V</a>
+<a class="critic" id="critic" href="outside-night.html">THE CRITIC</a>
+<div id="failb">THIS PAGE FAILED ITS OWN CHECK.</div>
+<script>
+"use strict";
+var WIT = "LIT \u00b7 one picture \u00b7 sphere 4 / 14";
+function $(id){return document.getElementById(id);}
+function fail(msg){
+  var box = $("failb");
+  box.style.display = "block";
+  box.textContent = "THIS PAGE FAILED ITS OWN CHECK. " + msg;
+  throw new Error(msg);
+}
+function prove(){
+  var img = $("plate");
+  if (!img || img.getAttribute("src") !== "art/night/sleeping-city.jpg") fail("src");
+  if (!img.complete || img.naturalWidth < 640 || img.naturalHeight < 640) fail("picture");
+  var story = $("abs").textContent;
+  var needles = ["A dark city stands quiet.", "was not opened", "does not teach the city", "not a published measurement", "no portrait"];
+  var n;
+  for (n = 0; n < needles.length; n++) {
+    if (story.indexOf(needles[n]) === -1) throw new Error("claim");
+  }
+  
+  var icon = document.querySelector('link[rel="icon"]');
+  if (!icon || icon.getAttribute("href") !== "art/night/sleeping-city.jpg") fail("icon");
+  if (icon.getAttribute("type") !== "image/jpeg") fail("icon");
+  if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) throw new Error("flush");
+  return WIT;
+}
+function begin(){
+  try {
+    var got = prove();
+    if (got !== WIT) fail("witness");
+    if ($("critic").getAttribute("href") !== "outside-night.html") fail("critic");
+    if ($("prev").getAttribute("href") !== "the-ball-lightning.html") fail("prev");
+    if ($("next").getAttribute("href") !== "the-crossing.html") fail("next");
+    $("wit").textContent = got;
+  } catch (err) {
+    if ($("failb").style.display !== "block") fail(err && err.message ? err.message : "check");
+  }
+}
+var plate = $("plate");
+if (plate.complete && plate.naturalWidth) begin();
+else plate.addEventListener("load", begin);
+plate.addEventListener("error", function () { fail("picture"); });
+document.addEventListener("keydown", function (ev) {
+  if (ev.key === "ArrowRight") location.href = "the-crossing.html";
+  if (ev.key === "ArrowLeft") location.href = "the-ball-lightning.html";
+});
+</script>
+</body>
+</html>
