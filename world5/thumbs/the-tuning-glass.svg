@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- glass-thumb the-tuning-glass -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 80">
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f7f2ea"/><stop offset="100%" stop-color="#e4d3c0"/></linearGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d8c4ae"/><stop offset="100%" stop-color="#c2aa90"/></linearGradient>
+<radialGradient id="mag" cx="36%" cy="32%" r="68%"><stop offset="0%" stop-color="#ffd5e4"/><stop offset="42%" stop-color="#c2185b"/><stop offset="100%" stop-color="#6a1234"/></radialGradient>
+<radialGradient id="cyan" cx="36%" cy="32%" r="68%"><stop offset="0%" stop-color="#e7fbff"/><stop offset="45%" stop-color="#0891b2"/><stop offset="100%" stop-color="#0c4a5e"/></radialGradient>
+<radialGradient id="vio" cx="36%" cy="32%" r="68%"><stop offset="0%" stop-color="#efe4ff"/><stop offset="48%" stop-color="#6d28d9"/><stop offset="100%" stop-color="#3b1578"/></radialGradient>
+</defs>
+<rect width="64" height="80" fill="#f4efe6"/>
+<rect x="1.5" y="1.5" width="61" height="77" fill="none" stroke="#1c1915" stroke-width="1.2"/>
+<rect x="4" y="6" width="56" height="40" fill="url(#wall)"/><rect x="4" y="46" width="56" height="28" fill="url(#floor)"/>
+<ellipse cx="32" cy="60" rx="13" ry="3" fill="rgba(72,48,32,0.35)"/><circle cx="32" cy="42" r="13" fill="url(#mag)"/><rect x="18" y="40" width="28" height="3" fill="#0891b2"/><rect x="30" y="30" width="3" height="24" fill="#0891b2"/><rect x="25" y="35" width="12" height="12" fill="#6d28d9"/>
+</svg>
