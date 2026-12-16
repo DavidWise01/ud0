@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE QUARK · NATURAL</title>
+<link rel="icon" href="thumbs/the-quark.svg" type="image/svg+xml">
+<style>
+
+html,body{margin:0;background:#efe6d4;color:#1c1915;}
+body{font-family:Georgia,'Palatino Linotype',serif;}
+a.hit{position:fixed;top:0;height:100%;width:18%;z-index:2;display:block;}
+#prev{left:0;} #next{right:0;}
+a.back,a.critic{position:fixed;z-index:4;top:14px;color:#1c1915;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-decoration:none;background:#efe6d4;padding:4px 6px;}
+a.back{left:14px;} a.critic{right:14px;}
+article{max-width:40rem;margin:0 auto;padding:56px 18px 72px;}
+.running{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;border-top:2px solid #1c1915;border-bottom:1px solid #1c1915;padding:8px 0;margin:0 0 16px;}
+.kicker{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;color:#6b4b2a;margin:0 0 8px;}
+h1{font-weight:500;font-size:28px;letter-spacing:.04em;margin:0 0 8px;line-height:1.15;}
+.by{font:12px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;margin:0 0 16px;color:#3d3428;}
+.label{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase;margin:16px 0 6px;}
+.abs,.note{margin:0;font:17px/1.45 Georgia,'Palatino Linotype',serif;}
+.abs{border-left:4px solid #c2185b;padding-left:12px;}
+figure{margin:8px 0 0;}
+canvas.plate{display:block;width:100%;height:auto;background:#f4efe6;border:1px solid #1c1915;}
+figcaption{font:14px/1.4 Georgia,'Palatino Linotype',serif;margin-top:8px;}
+#wit{margin-top:14px;font:12px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;color:#3d3428;}
+#poem{margin-top:16px;padding:12px 0 0;border-top:1px solid #1c1915;}
+#poem .who{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;color:#6b4b2a;margin:0 0 8px;}
+#poem .stanza{margin:10px 0 0;}
+#poem .ln{display:block;font:16px/1.45 Georgia,'Palatino Linotype',serif;}
+#failb{display:none;position:fixed;inset:0;z-index:9;background:#6b1d1d;color:#fff;padding:18vh 8vw;font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;}
+
+</style>
+</head>
+<body>
+<article>
+  <div class="running">World V Journal · Natural · Sphere 1 / 14 · 16 December 2026</div>
+  <p class="kicker">SPHERE 1 / 14</p>
+  <h1>The Quark</h1>
+  <p class="by">AMBER · the-quark · the index name · the page was not opened</p>
+  <p class="label">Abstract</p>
+  <p class="abs" id="abs">A magenta circle sits in the square. the-quark is a name on the index. The page was not opened. This page does not teach the mark. No length was measured. This is not a published measurement. There is no portrait.</p>
+  <p class="label">Plate</p>
+  <figure>
+    <canvas class="plate" id="plate" width="640" height="800" aria-label="A geometric plate. A magenta circle sits in the square."></canvas>
+    <figcaption>Fig. 1. A magenta circle sits in the square. The construction is a picture. The thumbnail is the favicon.</figcaption>
+  </figure>
+  <p class="label">Note</p>
+  <p class="note" id="note">The plate is a geometric construction. It is not a published measurement.</p>
+  
+  <div id="wit"></div>
+</article>
+<a class="hit" id="prev" href="the-conservation-boundary.html" aria-label="Previous"></a>
+<a class="hit" id="next" href="the-atom.html" aria-label="Next"></a>
+<a class="back" href="index.html#natural">WORLD V</a>
+<a class="critic" id="critic" href="outside-natural.html">THE CRITIC</a>
+<div id="failb">THIS PAGE FAILED ITS OWN CHECK.</div>
+<script>
+"use strict";
+var WIT = "LIT · one circle · sphere 1 / 14";
+
+function px(ctx, x, y) {
+  var d = ctx.getImageData(x, y, 1, 1).data;
+  return [d[0], d[1], d[2]];
+}
+function isCyan(p) { return p[0] < 40 && p[1] > 110 && p[2] > 140; }
+function isMag(p) { return p[0] > 160 && p[1] < 60 && p[2] > 60 && p[2] < 140; }
+function isPaper(p) { return p[0] > 220 && p[1] > 210 && p[2] > 200; }
+function isInk(p) { return p[0] < 50 && p[1] < 50 && p[2] < 50; }
+function isViolet(p) { return p[0] > 80 && p[0] < 150 && p[1] < 70 && p[2] > 180; }
+function paper(ctx) {
+  ctx.fillStyle = "#f4efe6";
+  ctx.fillRect(0, 0, 640, 800);
+  ctx.fillStyle = "#1c1915";
+  ctx.fillRect(16, 16, 608, 3);
+  ctx.fillRect(16, 781, 608, 3);
+  ctx.fillRect(16, 16, 3, 768);
+  ctx.fillRect(621, 16, 3, 768);
+}
+function stroke(ctx, x, y, s, t, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, s, t);
+  ctx.fillRect(x, y + s - t, s, t);
+  ctx.fillRect(x, y, t, s);
+  ctx.fillRect(x + s - t, y, t, s);
+}
+function frame(ctx, x, y, w, h, t, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, w, t);
+  ctx.fillRect(x, y + h - t, w, t);
+  ctx.fillRect(x, y, t, h);
+  ctx.fillRect(x + w - t, y, t, h);
+}
+function seg(ctx, x0, y0, x1, y1, color, t) {
+  ctx.fillStyle = color;
+  var steps = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
+  var i, x, y;
+  if (steps < 1) steps = 1;
+  for (i = 0; i <= steps; i++) {
+    x = Math.round(x0 + (x1 - x0) * i / steps);
+    y = Math.round(y0 + (y1 - y0) * i / steps);
+    ctx.fillRect(x, y, t, t);
+  }
+}
+function ring(ctx, cx, cy, r, color, gap) {
+  ctx.fillStyle = color;
+  var n = 480;
+  var i, t, x, y;
+  for (i = 0; i < n; i++) {
+    t = i / n * Math.PI * 2;
+    if (gap && t > 3.23 && t < 3.75) continue;
+    x = Math.round(cx + Math.cos(t) * r);
+    y = Math.round(cy + Math.sin(t) * r);
+    ctx.fillRect(x - 2, y - 2, 5, 5);
+  }
+  ctx.fillRect(cx + r - 2, cy - 2, 5, 5);
+}
+function arc(ctx, cx, cy, r, a0, a1, color) {
+  ctx.fillStyle = color;
+  var n = 48;
+  var i, t, x, y;
+  for (i = 0; i <= n; i++) {
+    t = a0 + (a1 - a0) * i / n;
+    x = Math.round(cx + Math.cos(t) * r);
+    y = Math.round(cy + Math.sin(t) * r);
+    ctx.fillRect(x - 1, y - 1, 3, 3);
+  }
+}
+function plate(ctx) {
+  paper(ctx);
+  var ink = "#1c1915";
+  var i, a, b, x0, y0, x1, y1;
+  ring(ctx, 320, 380, 152, ink, false);
+  ring(ctx, 320, 380, 120, ink, false);
+  ring(ctx, 320, 380, 72, ink, false);
+  ring(ctx, 320, 380, 36, ink, false);
+  stroke(ctx, 200, 260, 240, 3, ink);
+  stroke(ctx, 230, 290, 180, 2, ink);
+  seg(ctx, 320, 260, 440, 380, ink, 2);
+  seg(ctx, 440, 380, 320, 500, ink, 2);
+  seg(ctx, 320, 500, 200, 380, ink, 2);
+  seg(ctx, 200, 380, 320, 260, ink, 2);
+  seg(ctx, 230, 290, 410, 470, ink, 2);
+  seg(ctx, 230, 470, 410, 290, ink, 2);
+  ctx.fillStyle = ink;
+  ctx.fillRect(214, 379, 212, 3);
+  ctx.fillRect(319, 274, 3, 212);
+  for (i = 0; i < 6; i++) {
+    a = i * Math.PI / 3;
+    b = (i + 1) * Math.PI / 3;
+    x0 = Math.round(320 + Math.cos(a) * 96);
+    y0 = Math.round(380 + Math.sin(a) * 96);
+    x1 = Math.round(320 + Math.cos(b) * 96);
+    y1 = Math.round(380 + Math.sin(b) * 96);
+    seg(ctx, x0, y0, x1, y1, ink, 2);
+  }
+  for (i = 0; i < 12; i++) {
+    a = i * Math.PI / 6;
+    seg(ctx, Math.round(320 + Math.cos(a) * 80), Math.round(380 + Math.sin(a) * 80), Math.round(320 + Math.cos(a) * 100), Math.round(380 + Math.sin(a) * 100), ink, 2);
+    seg(ctx, Math.round(320 + Math.cos(a) * 124), Math.round(380 + Math.sin(a) * 124), Math.round(320 + Math.cos(a) * 148), Math.round(380 + Math.sin(a) * 148), ink, 2);
+  }
+  ctx.fillStyle = ink;
+  ctx.fillRect(188, 248, 8, 8);
+  ctx.fillRect(444, 248, 8, 8);
+  ctx.fillRect(188, 492, 8, 8);
+  ctx.fillRect(444, 492, 8, 8);
+  ctx.fillRect(206, 470, 16, 2);
+  ctx.fillRect(206, 456, 2, 16);
+  ctx.fillRect(160, 540, 320, 2);
+  ctx.fillRect(160, 532, 2, 16);
+  ctx.fillRect(478, 532, 2, 16);
+  arc(ctx, 200, 260, 28, Math.PI, Math.PI * 1.5, ink);
+  arc(ctx, 440, 260, 28, Math.PI * 1.5, Math.PI * 2, ink);
+  arc(ctx, 200, 500, 28, Math.PI * 0.5, Math.PI, ink);
+  arc(ctx, 440, 500, 28, 0, Math.PI * 0.5, ink);
+  arc(ctx, 200, 260, 46, Math.PI, Math.PI * 1.25, ink);
+  arc(ctx, 440, 260, 46, Math.PI * 1.75, Math.PI * 2, ink);
+  arc(ctx, 200, 500, 46, Math.PI * 0.75, Math.PI, ink);
+  arc(ctx, 440, 500, 46, 0, Math.PI * 0.25, ink);
+  frame(ctx, 236, 56, 168, 168, 2, ink);
+  ring(ctx, 320, 140, 48, ink, false);
+  ring(ctx, 320, 140, 24, ink, false);
+  seg(ctx, 236, 56, 404, 224, ink, 2);
+  seg(ctx, 236, 224, 404, 56, ink, 2);
+  ctx.fillStyle = ink;
+  ctx.fillRect(272, 139, 96, 3);
+  ctx.fillRect(319, 108, 3, 64);
+  arc(ctx, 236, 56, 16, Math.PI, Math.PI * 1.5, ink);
+  arc(ctx, 404, 56, 16, Math.PI * 1.5, Math.PI * 2, ink);
+  arc(ctx, 236, 224, 16, Math.PI * 0.5, Math.PI, ink);
+  arc(ctx, 404, 224, 16, 0, Math.PI * 0.5, ink);
+  seg(ctx, 320, 224, 320, 260, ink, 2);
+  seg(ctx, 236, 224, 200, 260, ink, 2);
+  seg(ctx, 404, 224, 440, 260, ink, 2);
+  frame(ctx, 64, 300, 90, 160, 2, ink);
+  frame(ctx, 486, 300, 90, 160, 2, ink);
+  ring(ctx, 109, 380, 26, ink, false);
+  ring(ctx, 531, 380, 26, ink, false);
+  seg(ctx, 320, 542, 320, 608, ink, 2);
+  seg(ctx, 200, 542, 240, 608, ink, 2);
+  seg(ctx, 440, 542, 400, 608, ink, 2);
+  stroke(ctx, 240, 608, 160, 2, ink);
+  ring(ctx, 320, 688, 62, ink, false);
+  ring(ctx, 320, 688, 40, ink, false);
+  stroke(ctx, 292, 660, 56, 2, ink);
+  seg(ctx, 240, 608, 400, 768, ink, 2);
+  seg(ctx, 240, 768, 400, 608, ink, 2);
+  ctx.fillStyle = ink;
+  ctx.fillRect(258, 687, 124, 3);
+  ctx.fillRect(319, 626, 3, 124);
+  ring(ctx, 320, 260, 8, ink, false);
+  ring(ctx, 440, 380, 8, ink, false);
+  ring(ctx, 320, 500, 8, ink, false);
+  ring(ctx, 200, 380, 8, ink, false);
+  if (!isPaper(px(ctx, 80, 80))) throw new Error("cloth");
+  if (!isPaper(px(ctx, 320, 180))) throw new Error("above");
+  if (!isPaper(px(ctx, 360, 350))) throw new Error("inkmid");
+  if (!isPaper(px(ctx, 217, 342))) throw new Error("inkgap");
+  if (!isInk(px(ctx, 210, 261))) throw new Error("square");
+  if (!isInk(px(ctx, 240, 291))) throw new Error("inner");
+  if (!isInk(px(ctx, 173, 260))) throw new Error("arc");
+  if (!isInk(px(ctx, 200, 541))) throw new Error("base");
+  if (!isInk(px(ctx, 320, 300))) throw new Error("upright");
+}
+function dot(ctx, x, y, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, 14, 14);
+}
+function ban(ctx, pred, name) {
+  var img = ctx.getImageData(0, 0, 640, 800).data;
+  var i;
+  for (i = 0; i < img.length; i += 16) {
+    if (pred([img[i], img[i + 1], img[i + 2]])) throw new Error(name);
+  }
+}
+function furniture(ctx) {
+  if (!isInk(px(ctx, 210, 261))) throw new Error("square");
+  if (!isInk(px(ctx, 240, 291))) throw new Error("inner");
+  if (!isInk(px(ctx, 173, 260))) throw new Error("arc");
+  if (!isInk(px(ctx, 200, 541))) throw new Error("base");
+  if (!isPaper(px(ctx, 80, 80))) throw new Error("cloth");
+  if (!isPaper(px(ctx, 320, 180))) throw new Error("above");
+}
+function drawS1(ctx) {
+  plate(ctx);
+  ring(ctx, 320, 380, 110, "#c2185b", false);
+  dot(ctx, 313, 373, "#c2185b");
+  furniture(ctx);
+  if (!isMag(px(ctx, 430, 380))) throw new Error("circle");
+  if (!isMag(px(ctx, 320, 380))) throw new Error("core");
+  if (!isInk(px(ctx, 320, 300))) throw new Error("upright");
+  ban(ctx, isCyan, "cyan");
+  ban(ctx, isViolet, "violet");
+}
+function drawS2(ctx) {
+  plate(ctx);
+  ring(ctx, 320, 380, 110, "#c2185b", false);
+  seg(ctx, 214, 379, 426, 379, "#c2185b", 4);
+  dot(ctx, 313, 373, "#c2185b");
+  furniture(ctx);
+  if (!isMag(px(ctx, 430, 380))) throw new Error("circle");
+  if (!isMag(px(ctx, 250, 381))) throw new Error("diameter");
+  if (!isInk(px(ctx, 320, 300))) throw new Error("upright");
+  ban(ctx, isCyan, "cyan");
+}
+function drawS3(ctx) {
+  plate(ctx);
+  ring(ctx, 320, 380, 110, "#c2185b", false);
+  seg(ctx, 214, 379, 426, 379, "#c2185b", 4);
+  seg(ctx, 318, 274, 318, 486, "#c2185b", 4);
+  dot(ctx, 313, 373, "#c2185b");
+  furniture(ctx);
+  if (!isMag(px(ctx, 250, 381))) throw new Error("across");
+  if (!isMag(px(ctx, 320, 300))) throw new Error("upright");
+  ban(ctx, isCyan, "cyan");
+}
+function drawS4(ctx) {
+  plate(ctx);
+  ring(ctx, 320, 380, 110, "#c2185b", false);
+  stroke(ctx, 252, 312, 136, 5, "#c2185b");
+  dot(ctx, 313, 373, "#c2185b");
+  furniture(ctx);
+  if (!isMag(px(ctx, 270, 314))) throw new Error("square");
+  if (!isMag(px(ctx, 430, 380))) throw new Error("circle");
+  if (!isInk(px(ctx, 240, 291))) throw new Error("inksquare");
+  ban(ctx, isCyan, "cyan");
+}
+function drawS5(ctx) {
+  plate(ctx);
+  ring(ctx, 320, 380, 110, "#c2185b", false);
+  seg(ctx, 252, 312, 388, 448, "#c2185b", 4);
+  seg(ctx, 252, 448, 388, 312, "#c2185b", 4);
+  dot(ctx, 313, 373, "#c2185b");
+  furniture(ctx);
+  if (!isMag(px(ctx, 280, 340))) throw new Error("diagonal");
+  if (!isMag(px(ctx, 430, 380))) throw new Error("circle");
+  ban(ctx, isCyan, "cyan");
+}
+function drawS6(ctx) {
+  plate(ctx);
+  ring(ctx, 320, 380, 110, "#c2185b", false);
+  stroke(ctx, 186, 246, 268, 5, "#c2185b");
+  dot(ctx, 313, 373, "#c2185b");
+  furniture(ctx);
+  if (!isMag(px(ctx, 220, 248))) throw new Error("outer");
+  if (!isInk(px(ctx, 210, 261))) throw new Error("inkouter");
+  if (!isMag(px(ctx, 430, 380))) throw new Error("circle");
+  ban(ctx, isCyan, "cyan");
+}
+function drawFocus(ctx) {
+  plate(ctx);
+  ring(ctx, 320, 380, 110, "#c2185b", false);
+  stroke(ctx, 252, 312, 136, 5, "#6d28d9");
+  seg(ctx, 214, 379, 426, 379, "#0891b2", 4);
+  seg(ctx, 318, 274, 318, 486, "#0891b2", 4);
+  dot(ctx, 313, 373, "#6d28d9");
+  furniture(ctx);
+  if (!isMag(px(ctx, 430, 380))) throw new Error("circle");
+  if (!isViolet(px(ctx, 270, 314))) throw new Error("square");
+  if (!isCyan(px(ctx, 250, 381))) throw new Error("diameter");
+  if (!isViolet(px(ctx, 320, 380))) throw new Error("core");
+  if (!isInk(px(ctx, 173, 260))) throw new Error("arc");
+}
+function drawC1(ctx) {
+  plate(ctx);
+  ring(ctx, 320, 380, 110, "#0891b2", false);
+  dot(ctx, 313, 373, "#0891b2");
+  furniture(ctx);
+  if (!isCyan(px(ctx, 430, 380))) throw new Error("circle");
+  if (!isCyan(px(ctx, 320, 380))) throw new Error("core");
+  ban(ctx, isMag, "magenta");
+  ban(ctx, isViolet, "violet");
+}
+function drawC2(ctx) {
+  plate(ctx);
+  ring(ctx, 320, 380, 110, "#0891b2", false);
+  stroke(ctx, 252, 312, 136, 5, "#0891b2");
+  dot(ctx, 313, 373, "#0891b2");
+  furniture(ctx);
+  if (!isCyan(px(ctx, 270, 314))) throw new Error("square");
+  if (!isCyan(px(ctx, 430, 380))) throw new Error("circle");
+  ban(ctx, isMag, "magenta");
+}
+function drawShift(ctx) {
+  plate(ctx);
+  ring(ctx, 450, 400, 70, "#0891b2", false);
+  dot(ctx, 313, 373, "#1c1915");
+  furniture(ctx);
+  if (!isCyan(px(ctx, 520, 400))) throw new Error("aside");
+  if (!isInk(px(ctx, 320, 380))) throw new Error("core");
+  if (!isPaper(px(ctx, 80, 80))) throw new Error("cloth");
+  ban(ctx, isMag, "magenta");
+}
+function drawApart(ctx) {
+  plate(ctx);
+  ring(ctx, 320, 640, 60, "#0891b2", false);
+  dot(ctx, 313, 373, "#1c1915");
+  furniture(ctx);
+  if (!isCyan(px(ctx, 380, 640))) throw new Error("apart");
+  if (!isInk(px(ctx, 320, 380))) throw new Error("core");
+  if (!isPaper(px(ctx, 320, 180))) throw new Error("above");
+  ban(ctx, isMag, "magenta");
+}
+function drawDouble(ctx) {
+  plate(ctx);
+  ring(ctx, 320, 380, 110, "#0891b2", false);
+  ring(ctx, 320, 380, 64, "#0891b2", false);
+  dot(ctx, 313, 373, "#0891b2");
+  furniture(ctx);
+  if (!isCyan(px(ctx, 430, 380))) throw new Error("outer");
+  if (!isCyan(px(ctx, 384, 380))) throw new Error("inner");
+  if (!isPaper(px(ctx, 360, 350))) throw new Error("gap");
+  ban(ctx, isMag, "magenta");
+}
+function drawBroken(ctx) {
+  plate(ctx);
+  ring(ctx, 320, 380, 110, "#0891b2", true);
+  dot(ctx, 313, 373, "#0891b2");
+  furniture(ctx);
+  if (!isCyan(px(ctx, 430, 380))) throw new Error("circle");
+  if (!isPaper(px(ctx, 217, 342))) throw new Error("gap");
+  if (!isCyan(px(ctx, 320, 380))) throw new Error("core");
+  ban(ctx, isMag, "magenta");
+}
+function drawCritic(ctx) {
+  paper(ctx);
+  ctx.fillStyle = "#1c1915";
+  var rows = 0;
+  var y;
+  for (y = 80; y < 740; y += 28) {
+    ctx.fillRect(60, y, 520, 1);
+    rows++;
+  }
+  if (rows < 20) throw new Error("rules");
+  ban(ctx, isCyan, "cyan");
+  ban(ctx, isMag, "magenta");
+  ban(ctx, isViolet, "violet");
+}
+var MODES = {
+  s1: drawS1, s2: drawS2, s3: drawS3, s4: drawS4, s5: drawS5, s6: drawS6,
+  focus: drawFocus, c1: drawC1, c2: drawC2, shift: drawShift, apart: drawApart,
+  double: drawDouble, broken: drawBroken, critic: drawCritic
+};
+function drawMode(mode) {
+  var canvas = document.getElementById("plate");
+  if (canvas.width !== 640 || canvas.height !== 800) throw new Error("size");
+  MODES[mode](canvas.getContext("2d", { willReadFrequently: true }));
+}
+
+function $(id){return document.getElementById(id);}
+function fail(msg){
+  var box = $("failb");
+  box.style.display = "block";
+  box.textContent = "THIS PAGE FAILED ITS OWN CHECK. " + msg;
+  throw new Error(msg);
+}
+function prove(){
+  drawMode("s1");
+  var story = $("abs").textContent;
+  var needles = ["A magenta circle sits in the square.", "was not opened", "does not teach the mark", "not a published measurement", "no portrait"];
+  var n;
+  for (n = 0; n < needles.length; n++) {
+    if (story.indexOf(needles[n]) === -1) throw new Error("claim");
+  }
+
+  var icon = document.querySelector('link[rel="icon"]');
+  if (!icon || icon.getAttribute("href") !== "thumbs/the-quark.svg") fail("icon");
+  if (icon.getAttribute("type") !== "image/svg+xml") fail("icon");
+  if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) throw new Error("flush");
+  return WIT;
+}
+try {
+  var got = prove();
+  if (got !== WIT) fail("witness");
+  if ($("critic").getAttribute("href") !== "outside-natural.html") fail("critic");
+  if ($("plate").getAttribute("width") !== "640") fail("plate");
+  if ($("prev").getAttribute("href") !== "the-conservation-boundary.html") fail("prev");
+  if ($("next").getAttribute("href") !== "the-atom.html") fail("next");
+  $("wit").textContent = got;
+} catch (err) {
+  if ($("failb").style.display !== "block") fail(err && err.message ? err.message : "check");
+}
+document.addEventListener("keydown", function (ev) {
+  if (ev.key === "ArrowRight") location.href = "the-atom.html";
+  if (ev.key === "ArrowLeft") location.href = "the-conservation-boundary.html";
+});
+</script>
+</body>
+</html>
