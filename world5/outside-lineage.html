@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE OUTSIDE LINEAGE · LINEAGE</title>
+<style>
+
+html,body{margin:0;background:#efe6d4;color:#1c1915;}
+body{font-family:Georgia,'Palatino Linotype',serif;}
+a.back,a.line{position:absolute;top:14px;color:#1c1915;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-decoration:none;}
+a.back{left:14px;} a.line{right:14px;}
+main{max-width:42rem;margin:0 auto;padding:56px 18px 72px;}
+.running{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;border-top:2px solid #1c1915;border-bottom:1px solid #1c1915;padding:8px 0;margin:0 0 16px;}
+.kicker{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;color:#8a3b2a;margin:0 0 8px;}
+h1{font-weight:500;letter-spacing:.06em;font-size:26px;margin:0 0 12px;}
+canvas.plate{display:block;width:100%;height:auto;background:#f4efe6;border:1px solid #1c1915;margin:0 0 14px;}
+.lead{font-size:17px;line-height:1.45;margin:0 0 16px;}
+.rebuke{display:block;text-decoration:none;color:#1c1915;border-left:3px solid #c2185b;padding:8px 12px;margin:8px 0;background:rgba(255,255,255,.35);}
+.rebuke b{display:block;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;color:#8a3b2a;font-weight:500;}
+.rebuke span{display:block;margin-top:4px;font-size:15px;line-height:1.4;}
+#wit{margin-top:16px;font:12px ui-monospace,Menlo,Consolas,monospace;color:#8a3b2a;}
+#failb{display:none;background:#6b1d1d;color:#fff;padding:18px;font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;}
+
+</style>
+</head>
+<body>
+<a class="back" href="index.html#lineage">WORLD V</a>
+<a class="line" href="lineage.html">THE ONE</a>
+<main>
+  <div class="running">World V Journal · Lineage · Sphere 14 / 14 · 15 December 2026</div>
+  <p class="kicker">OUTSIDE · SPHERE 14 / 14 · NOT ONE OF THE THIRTEEN</p>
+  <h1>The Outside Lineage</h1>
+  <canvas class="plate" id="plate" width="640" height="800" aria-label="Ruled cream paper with no colored marks"></canvas>
+  <p class="lead" id="lead">This fourteen is a shelf of journal notes. Each plate is drawn on a canvas. The left six are the magenta beads: one, two, three, four, five, and six. The right six are the cyan thread: one cyan bead, two cyan beads, one bead beside the thread, one bead apart, a double bead, and a broken thread. The middle holds the thread, the violet bead, and both colors. lineage is a name on the index and was not opened. This page does not teach the line. No length was measured. The poem's 3/6/9 is this shelf's own line count and is not one of the fourteen. This thirteen is not the thirteen symbols. Note G was not run. There is no portrait. I stand outside the ring and do not join it.</p>
+  <a class="rebuke" data-slug="blackboard-lineage" href="blackboard-lineage.html"><b>BLACKBOARD LINEAGE</b><span>One bead sits on the thread. blackboard-lineage is a name on the index. The page was not opened. This page does not teach the board. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="claude-lineage" href="claude-lineage.html"><b>CLAUDE LINEAGE</b><span>Two beads sit on the thread. claude-lineage is a name on the index. The page was not opened. This page does not teach the line. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="compiler-lineage" href="compiler-lineage.html"><b>COMPILER LINEAGE</b><span>Three beads sit on the thread. compiler-lineage is a name on the index. The page was not opened. This page does not teach the compiler. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="dark-matter-lineage" href="dark-matter-lineage.html"><b>DARK MATTER LINEAGE</b><span>Four beads sit on the thread. dark-matter-lineage is a name on the index. The page was not opened. This page does not teach the dark. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="grace-hopper-lineage" href="grace-hopper-lineage.html"><b>GRACE HOPPER LINEAGE</b><span>Five beads sit on the thread. grace-hopper-lineage is a name on the index. The page was not opened. This page does not teach the line. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="grok-lineage" href="grok-lineage.html"><b>GROK LINEAGE</b><span>Six beads sit on the thread. grok-lineage is a name on the index. The page was not opened. This page does not teach the line. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="lineage" href="lineage.html"><b>LINEAGE</b><span>A violet bead sits on the thread between two beads. lineage is a name on the index. The page was not opened. This page does not teach the line. The lines under this note are this page's own waka, counted five, five, five, seven, seven, five, five, seven, seven, seven, and set as three, then six, then nine. Note G was not run. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="lineage-proven" href="lineage-proven.html"><b>LINEAGE PROVEN</b><span>One cyan bead sits on the thread. lineage-proven is a name on the index. The page was not opened. This page does not teach the proof. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="refusal-lineage" href="refusal-lineage.html"><b>REFUSAL LINEAGE</b><span>Two cyan beads sit on the thread. refusal-lineage is a name on the index. The page was not opened. This page does not teach the refusal. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="subleq-lineage" href="subleq-lineage.html"><b>SUBLEQ LINEAGE</b><span>One bead sits beside the thread. subleq-lineage is a name on the index. The page was not opened. This page does not teach the line. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="talking-drum-lineage" href="talking-drum-lineage.html"><b>TALKING DRUM LINEAGE</b><span>One bead sits apart from the thread. talking-drum-lineage is a name on the index. The page was not opened. This page does not teach the drum. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="the-lineage" href="the-lineage.html"><b>THE LINEAGE</b><span>A double bead sits on the thread. the-lineage is a name on the index. The page was not opened. This page does not teach the line. No length was measured. This is not a published measurement. There is no portrait.</span></a><a class="rebuke" data-slug="vm-lineage-turtles" href="vm-lineage-turtles.html"><b>VM LINEAGE TURTLES</b><span>The thread is broken around one bead. vm-lineage-turtles is a name on the index. The page was not opened. This page does not teach the line. No length was measured. This is not a published measurement. There is no portrait.</span></a>
+  <div id="wit"></div>
+  <div id="failb">THIS PAGE FAILED ITS OWN CHECK.</div>
+</main>
+<script>
+"use strict";
+var WIT = "LIT \u00b7 6 + 1 + 6 = 13 \u00b7 critic outside \u00b7 sphere 14 / 14";
+var thirteen = ["blackboard-lineage", "claude-lineage", "compiler-lineage", "dark-matter-lineage", "grace-hopper-lineage", "grok-lineage", "lineage", "lineage-proven", "refusal-lineage", "subleq-lineage", "talking-drum-lineage", "the-lineage", "vm-lineage-turtles"];
+
+function px(ctx, x, y) {
+  var d = ctx.getImageData(x, y, 1, 1).data;
+  return [d[0], d[1], d[2]];
+}
+function isCyan(p) { return p[0] < 40 && p[1] > 110 && p[2] > 140; }
+function isMag(p) { return p[0] > 160 && p[1] < 60 && p[2] > 60 && p[2] < 140; }
+function isPaper(p) { return p[0] > 220 && p[1] > 210 && p[2] > 200; }
+function isInk(p) { return p[0] < 50 && p[1] < 50 && p[2] < 50; }
+function isViolet(p) { return p[0] > 80 && p[0] < 150 && p[1] < 70 && p[2] > 180; }
+function paper(ctx) {
+  ctx.fillStyle = "#f4efe6";
+  ctx.fillRect(0, 0, 640, 800);
+  ctx.fillStyle = "#1c1915";
+  ctx.fillRect(16, 16, 608, 3);
+  ctx.fillRect(16, 781, 608, 3);
+  ctx.fillRect(16, 16, 3, 768);
+  ctx.fillRect(621, 16, 3, 768);
+}
+function thread(ctx) {
+  paper(ctx);
+  ctx.fillStyle = "#1c1915";
+  ctx.fillRect(318, 200, 4, 420);
+}
+function bead(ctx, x, y, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, 16, 16);
+}
+var YS = [230, 288, 346, 404, 462, 520];
+function drawCount(ctx, n, color, pred) {
+  thread(ctx);
+  var i;
+  for (i = 0; i < n; i++) bead(ctx, 310, YS[i], color);
+  if (n < 1 || n > 6) throw new Error("n");
+  for (i = 0; i < n; i++) {
+    if (!pred(px(ctx, 318, YS[i] + 8))) throw new Error("bead");
+  }
+  if (n < 6 && pred(px(ctx, 318, YS[n] + 8))) throw new Error("next");
+  if (n === 6 && pred(px(ctx, 318, 578))) throw new Error("seventh");
+  if (!isPaper(px(ctx, 80, 80))) throw new Error("cloth");
+  if (!isInk(px(ctx, 319, 210))) throw new Error("thread");
+  if (!isPaper(px(ctx, 120, 400))) throw new Error("side");
+  if (!isPaper(px(ctx, 318, 140))) throw new Error("above");
+}
+function drawS1(ctx) { drawCount(ctx, 1, "#c2185b", isMag); }
+function drawS2(ctx) { drawCount(ctx, 2, "#c2185b", isMag); }
+function drawS3(ctx) { drawCount(ctx, 3, "#c2185b", isMag); }
+function drawS4(ctx) { drawCount(ctx, 4, "#c2185b", isMag); }
+function drawS5(ctx) { drawCount(ctx, 5, "#c2185b", isMag); }
+function drawS6(ctx) { drawCount(ctx, 6, "#c2185b", isMag); }
+function drawFocus(ctx) {
+  thread(ctx);
+  bead(ctx, 310, 270, "#c2185b");
+  bead(ctx, 310, 392, "#6d28d9");
+  bead(ctx, 310, 514, "#0891b2");
+  if (!isMag(px(ctx, 318, 278))) throw new Error("left");
+  if (!isViolet(px(ctx, 318, 400))) throw new Error("violet");
+  if (!isCyan(px(ctx, 318, 522))) throw new Error("right");
+  if (!isInk(px(ctx, 319, 340))) throw new Error("gap");
+  if (!isPaper(px(ctx, 200, 340))) throw new Error("side");
+  if (!isInk(px(ctx, 319, 210))) throw new Error("thread");
+}
+function drawC1(ctx) {
+  thread(ctx);
+  bead(ctx, 310, 392, "#0891b2");
+  if (!isCyan(px(ctx, 318, 400))) throw new Error("cyan");
+  if (!isInk(px(ctx, 319, 250))) throw new Error("above");
+  if (!isPaper(px(ctx, 160, 400))) throw new Error("side");
+}
+function drawC2(ctx) {
+  thread(ctx);
+  bead(ctx, 310, 280, "#0891b2");
+  bead(ctx, 310, 500, "#0891b2");
+  if (!isCyan(px(ctx, 318, 288))) throw new Error("a");
+  if (!isCyan(px(ctx, 318, 508))) throw new Error("b");
+  if (!isInk(px(ctx, 319, 400))) throw new Error("gap");
+  if (!isPaper(px(ctx, 160, 400))) throw new Error("side");
+}
+function drawBeside(ctx) {
+  thread(ctx);
+  bead(ctx, 430, 392, "#0891b2");
+  if (!isCyan(px(ctx, 438, 400))) throw new Error("bead");
+  if (!isInk(px(ctx, 319, 400))) throw new Error("thread");
+  if (!isPaper(px(ctx, 200, 400))) throw new Error("side");
+}
+function drawApart(ctx) {
+  thread(ctx);
+  bead(ctx, 310, 680, "#0891b2");
+  if (!isCyan(px(ctx, 318, 688))) throw new Error("apart");
+  if (!isInk(px(ctx, 319, 400))) throw new Error("thread");
+  if (!isPaper(px(ctx, 160, 400))) throw new Error("side");
+  if (!isPaper(px(ctx, 318, 140))) throw new Error("above");
+}
+function drawDouble(ctx) {
+  thread(ctx);
+  bead(ctx, 310, 368, "#0891b2");
+  bead(ctx, 310, 400, "#0891b2");
+  if (!isCyan(px(ctx, 318, 376))) throw new Error("a");
+  if (!isCyan(px(ctx, 318, 408))) throw new Error("b");
+  if (!isInk(px(ctx, 319, 392))) throw new Error("gap");
+  if (!isPaper(px(ctx, 160, 400))) throw new Error("side");
+}
+function drawBroken(ctx) {
+  paper(ctx);
+  ctx.fillStyle = "#1c1915";
+  ctx.fillRect(318, 200, 4, 150);
+  ctx.fillRect(318, 470, 4, 150);
+  bead(ctx, 310, 250, "#0891b2");
+  if (!isCyan(px(ctx, 318, 258))) throw new Error("bead");
+  if (!isPaper(px(ctx, 319, 400))) throw new Error("break");
+  if (!isInk(px(ctx, 319, 520))) throw new Error("lower");
+  if (!isInk(px(ctx, 319, 210))) throw new Error("upper");
+  if (!isPaper(px(ctx, 160, 400))) throw new Error("side");
+}
+function drawCritic(ctx) {
+  paper(ctx);
+  ctx.fillStyle = "#1c1915";
+  var rows = 0;
+  var y;
+  for (y = 80; y < 740; y += 28) {
+    ctx.fillRect(60, y, 520, 1);
+    rows++;
+  }
+  if (rows < 20) throw new Error("rules");
+  var img = ctx.getImageData(0, 0, 640, 800).data;
+  var i;
+  for (i = 0; i < img.length; i += 4) {
+    if (img[i] < 40 && img[i + 1] > 110 && img[i + 2] > 140) throw new Error("cyan");
+    if (img[i] > 160 && img[i + 1] < 60 && img[i + 2] > 60 && img[i + 2] < 140) throw new Error("magenta");
+  }
+}
+var MODES = {
+  s1: drawS1, s2: drawS2, s3: drawS3, s4: drawS4, s5: drawS5, s6: drawS6,
+  focus: drawFocus, c1: drawC1, c2: drawC2, beside: drawBeside, apart: drawApart,
+  double: drawDouble, broken: drawBroken, critic: drawCritic
+};
+function drawMode(mode) {
+  var canvas = document.getElementById("plate");
+  if (canvas.width !== 640 || canvas.height !== 800) throw new Error("size");
+  MODES[mode](canvas.getContext("2d"));
+}
+
+function fail(msg){
+  var box = document.getElementById("failb");
+  box.style.display = "block";
+  box.textContent = "THIS PAGE FAILED ITS OWN CHECK. " + msg;
+  throw new Error(msg);
+}
+function prove(){
+  drawMode("critic");
+  if (thirteen.length !== 13) throw new Error("count");
+  var i;
+  for (i = 0; i < thirteen.length; i++) {
+    var node = document.querySelector('.rebuke[data-slug="' + thirteen[i] + '"]');
+    if (!node) throw new Error("missing");
+    if (node.getAttribute("href") !== thirteen[i] + ".html") throw new Error("href");
+  }
+  var text = document.getElementById("lead").textContent;
+  var needles = ["does not teach the line", "was not opened", "No length was measured", "3/6/9", "not one of the fourteen", "not the thirteen symbols", "no portrait", "outside the ring", "Note G was not run"];
+  var n;
+  for (n = 0; n < needles.length; n++) {
+    if (text.indexOf(needles[n]) === -1) throw new Error("lead");
+  }
+  var six = document.querySelector('.rebuke[data-slug="grok-lineage"]');
+  if (!six || six.textContent.indexOf("Six beads") === -1) throw new Error("six");
+  var compiler = document.querySelector('.rebuke[data-slug="compiler-lineage"]');
+  if (!compiler || compiler.textContent.indexOf("does not teach the compiler") === -1) throw new Error("compiler");
+  var one = document.querySelector('.rebuke[data-slug="lineage"]');
+  if (!one || one.textContent.indexOf("does not teach the line") === -1) throw new Error("line");
+  var drum = document.querySelector('.rebuke[data-slug="talking-drum-lineage"]');
+  if (!drum || drum.textContent.indexOf("does not teach the drum") === -1) throw new Error("drum");
+  var refusal = document.querySelector('.rebuke[data-slug="refusal-lineage"]');
+  if (!refusal || refusal.textContent.indexOf("does not teach the refusal") === -1) throw new Error("refusal");
+  if (document.querySelector("a.line").getAttribute("href") !== "lineage.html") throw new Error("one");
+  if (document.getElementById("plate").getAttribute("width") !== "640") throw new Error("plate");
+  if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) throw new Error("flush");
+  return WIT;
+}
+try {
+  var got = prove();
+  if (got !== WIT) fail("witness");
+  document.getElementById("wit").textContent = got;
+} catch (err) {
+  if (document.getElementById("failb").style.display !== "block") fail(err && err.message ? err.message : "check");
+}
+</script>
+</body>
+</html>
