@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE MATRYOSHKA &middot; THE WEIRD &middot; WORLD IV — SONIA &middot; THE OCHO</title>
+<style>
+:root{ --paper:#efe6cd; --paper2:#e6dbba; --panel:#f6efda; --ink:#241d12; --dim:#7c6c4c; --line:#cbb98d; --line2:#b29a68; --red:#c30019; --blue:#1d4e79; --gold:#9a6b12; --lit:#2f6d33; --amber:#9a6b12; --wall:#8c1c13; --cy:#0f6b6b; --grn:#2f6d33; }
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:var(--paper);color:var(--ink);}
+body{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;line-height:1.5;max-width:1160px;margin:0 auto;padding:16px 16px 60px;font-size:14px;background-image:radial-gradient(circle at 8% 0,rgba(195,0,25,.06),transparent 46%),radial-gradient(circle at 94% 100%,rgba(29,78,121,.06),transparent 46%);}
+a{color:var(--red);}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;border-bottom:2px solid var(--line2);padding-bottom:8px;}
+.top a{color:var(--red);text-decoration:none;font-weight:700;} .top a:hover{color:var(--blue);}
+header{border:2px solid var(--red);border-radius:8px;padding:14px 16px;margin:12px 0;background:linear-gradient(180deg,rgba(195,0,25,.05),transparent);}
+h1{font-size:22px;letter-spacing:3px;color:var(--red);}
+.sub{color:var(--ink);font-size:12.5px;margin-top:6px;} .sub b{color:var(--red);}
+.src{font-size:12px;color:var(--dim);margin-top:6px;} .src a{color:var(--blue);}
+.fail{display:none;background:var(--wall);color:#fff;padding:11px 14px;border-radius:6px;font-weight:700;margin:10px 0;}
+.ocho{display:grid;grid-template-columns:0.9fr 1.6fr 0.9fr;gap:12px;margin-top:12px;align-items:start;}
+.col{display:flex;flex-direction:column;gap:12px;}
+.teamhdr{font-size:10.5px;letter-spacing:2px;text-transform:uppercase;font-weight:700;text-align:center;padding:7px;border-radius:6px;}
+.blue .teamhdr{color:var(--blue);border:1px solid #6f97b8;background:rgba(29,78,121,.08);}
+.red .teamhdr{color:var(--red);border:1px solid #c98c8c;background:rgba(195,0,25,.08);}
+.center .teamhdr{color:var(--gold);border:1px solid var(--line2);background:rgba(154,107,18,.09);}
+.win{background:var(--paper2);border:1px solid var(--line);border-radius:8px;padding:14px;position:relative;overflow:hidden;}
+.win .no{position:absolute;top:7px;right:10px;font-size:24px;font-weight:700;color:rgba(120,108,76,.28);}
+.win h2{font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:5px;margin-bottom:9px;padding-right:30px;}
+.win p{font-size:12.5px;margin-bottom:8px;color:#3a3018;} .win b{color:#241d12;} .win .k{color:var(--red);font-weight:700;}
+.win.blue{border-left:3px solid var(--blue);} .win.blue h2{color:var(--blue);} .win.blue .no{color:rgba(29,78,121,.22);}
+.win.red{border-right:3px solid var(--red);} .win.red h2{color:var(--red);} .win.red .no{color:rgba(195,0,25,.20);}
+.win.panel{border:1px solid var(--red);background:var(--panel);}
+.flow{text-align:center;color:var(--gold);font-size:15px;line-height:1;margin:-3px 0 -3px;opacity:.75;}
+.tag{display:inline-block;font-size:9px;font-weight:700;letter-spacing:1px;padding:1px 6px;border:1px solid;border-radius:3px;margin-left:4px;}
+.t-lit{color:var(--lit);border-color:var(--lit);} .t-amber{color:var(--amber);border-color:var(--amber);} .t-wall{color:var(--wall);border-color:var(--wall);}
+.t-in{color:var(--cy);border-color:var(--cy);} .t-out{color:var(--grn);border-color:var(--grn);}
+select,button,input{font-family:inherit;font-size:12.5px;background:#fbf6e6;color:var(--ink);border:1px solid var(--line2);border-radius:5px;padding:5px 8px;}
+button{cursor:pointer;} button:hover{border-color:var(--red);color:var(--red);}
+.engine{display:flex;gap:16px;flex-wrap:wrap;} .controls{flex:1;min-width:220px;} .readout{flex:1;min-width:230px;}
+.row{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:12px;flex-wrap:wrap;} .row label{color:var(--dim);min-width:74px;}
+.out{font-size:14px;color:var(--red);font-weight:700;margin-top:6px;}
+.grid{display:grid;gap:1px;} .cell{width:12px;height:12px;}
+table{width:100%;border-collapse:collapse;font-size:11px;margin-top:6px;} th,td{border:1px solid var(--line);padding:3px 5px;text-align:center;} th{color:var(--dim);background:rgba(178,154,104,.14);}
+.verdict{font-size:17px;font-weight:700;letter-spacing:1px;margin:8px 0 2px;} .verdict.ok{color:var(--grn);} .verdict.no{color:var(--wall);}
+.reason{font-size:12px;color:var(--dim);}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1px;padding:6px 11px;border-radius:5px;margin:6px 6px 0 0;}
+.badge.pass{background:rgba(47,109,51,.15);color:var(--lit);border:1px solid var(--lit);} .badge.failb{background:rgba(140,28,19,.14);color:var(--wall);border:1px solid var(--wall);}
+.small{font-size:11.5px;color:var(--dim);} .mut{color:var(--dim);}
+.grave{color:#5f513a;font-size:12px;} .grave s{color:#8b7c5f;} .grave b{color:var(--red);}
+.wall-note{border-left:3px solid var(--wall);padding:6px 10px;background:rgba(140,28,19,.05);font-size:12px;margin-top:6px;}
+footer{margin-top:22px;padding-top:12px;border-top:2px solid var(--line2);color:var(--dim);font-size:11.5px;line-height:1.7;}
+@media(max-width:880px){.ocho{grid-template-columns:1fr;}}
+/* ===== SONIA neon edge ===== */
+h1{text-shadow:0 0 10px color-mix(in srgb,currentColor 45%,transparent);}
+header{box-shadow:0 0 15px color-mix(in srgb,var(--red) 14%,transparent);}
+.win.red{box-shadow:0 0 12px color-mix(in srgb,var(--red) 20%,transparent);}
+.win.panel{box-shadow:0 0 0 1px color-mix(in srgb,var(--red) 20%,transparent),0 0 10px color-mix(in srgb,var(--red) 11%,transparent);}
+.tag.t-lit,.badge.pass{box-shadow:0 0 7px color-mix(in srgb,var(--lit) 26%,transparent);}
+.tag.t-wall,.badge.failb{box-shadow:0 0 7px color-mix(in srgb,var(--wall) 30%,transparent);}
+.bars{display:flex;align-items:flex-end;gap:3px;height:92px;margin-top:8px;}
+.bars i{display:block;flex:1;background:var(--red);border-radius:2px 2px 0 0;min-height:2px;}
+.bars i.dim{background:#b9a888;}
+.lbl{font-size:11px;color:var(--dim);margin-top:8px;}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+.steps b{display:inline-block;padding:6px 8px;border:1px solid var(--line2);border-radius:4px;font-size:11px;}
+.steps b.on{background:rgba(47,109,51,.15);border-color:var(--lit);color:var(--lit);}
+.steps b.off{background:#efe6d4;color:var(--dim);}
+
+.plate{margin:12px 0 0;border:2px solid var(--red);border-radius:8px;overflow:hidden;background:#f3ead2;box-shadow:0 0 15px color-mix(in srgb,var(--red) 12%,transparent);}
+.plate img{width:100%;max-height:280px;object-fit:cover;display:block;}
+.plate figcaption{font-size:11.5px;color:var(--dim);padding:8px 12px;line-height:1.5;}
+</style></head>
+<body>
+<div class="fail" id="failb"></div>
+<div class="top"><a href="./">&#9668; WORLD IV &middot; SONIA</a><span>ROOM &middot; the Russian world</span></div>
+
+<header>
+ <h1>THE MATRYOSHKA</h1>
+ <p class="sub">Room: <b>THE WEIRD</b>. <b>n</b> dolls are nested. A peel removes one. You cannot peel more than <b>n</b>. The peel that would take the last is refused, and <b>1</b> remains. The count is n, not a volume.</p>
+ <p class="src"><span class="tag t-amber">source</span> The nested doll, a folk form. The count is the panel&rsquo;s. Ties: <a href="the-black-square.html">the-black-square</a> &middot; <a href="the-icon.html">the-icon</a> &middot; <a href="the-biosphere.html">the-biosphere</a>.</p>
+</header>
+
+<figure class="plate">
+ <img id="plate" src="art/matryoshka.jpg" alt="Nested painted dolls on cloth">
+ <figcaption>Nested dolls on a cloth. The painted count is not the witness. The witness is the count on the panel.</figcaption>
+</figure>
+
+<div class="ocho">
+ <div class="col blue">
+  <div class="teamhdr">&#9703; roots &middot; lineage &middot; the claim</div>
+  <div class="win blue"><span class="no">3</span><h2>THE NEST</h2>
+<p>Start with <b>n</b> dolls. Each peel removes the outer one and leaves <b>n &minus; peels</b>.</p><p>The dolls in the plate are a drawing. Their number is not the count.</p>
+  </div>
+  <div class="win blue"><span class="no">5</span><h2>THE LAST</h2>
+<p>After <b>n &minus; 1</b> peels, <b>1</b> remains.</p><p>A peel of <b>n</b> is refused: the innermost stays. A peel past <b>n</b> is not a legal ask.</p>
+  </div>
+  <div class="win blue"><span class="no">7</span><h2>WHAT IS CITED <span class="tag t-amber">AMBER</span></h2>
+<p class="small">The nested doll is a folk form. The witness is the count on the panel, not a volume and not a census of the painting.</p>
+  </div>
+ </div>
+ <div class="col center">
+  <div class="teamhdr">&#9660; the machine &middot; the check &#9660;</div>
+  <div class="win panel"><span class="no">4</span><h2>DATA IN &mdash; nest and peels <span class="tag t-in">in &#8595;</span></h2>
+<p>The opening nest is 5, with 4 peels, so one remains.</p><div class="row"><label>dolls</label><input id="nn" type="range" min="1" max="8" step="1" value="5"><span id="nnv" class="small">5</span></div><div class="row"><label>peels</label><input id="pp" type="range" min="0" max="8" step="1" value="4"><span id="ppv" class="small">4</span></div>
+  </div>
+  <div class="flow">&#9660; &nbsp; remove one, stop at one &nbsp; &#9660;</div>
+  <div class="win panel"><span class="no">0</span><h2>&#9635; THE PANEL &mdash; the count <span class="tag t-lit">LIT</span></h2>
+<div class="engine"><div class="readout"><div class="verdict" id="verdict"></div><div class="reason" id="reason"></div><p class="small" id="nums"></p><div id="litbadge"></div></div></div>
+  </div>
+  <div class="flow">&#9660; &nbsp; the last doll stays &nbsp; &#9660;</div>
+  <div class="win panel"><span class="no">8</span><h2>DATA OUT &mdash; the peels <span class="tag t-out">out &#8595;</span></h2>
+<table id="tab"></table>
+  </div>
+ </div>
+ <div class="col red">
+  <div class="teamhdr">the audit &middot; the record &#9702;</div>
+  <div class="win red"><span class="no">1</span><h2>WHAT THIS IS NOT <span class="tag t-wall">WALL</span></h2>
+<div class="wall-note"><span class="tag t-wall">not a volume</span> A count. The page does not measure the wood, and it does not count the painted dolls.</div>
+  </div>
+  <div class="win red"><span class="no">2</span><h2>THE GRAVEYARD</h2>
+<p class="grave"><s>&ldquo;The last doll can be peeled away.&rdquo;</s> <b>Cut.</b> One remains.</p><p class="grave"><s>&ldquo;You may peel more than n.&rdquo;</s> <b>Cut.</b> Past n is refused.</p>
+  </div>
+  <div class="win red"><span class="no">6</span><h2>THE TAMPER &mdash; peel the last doll</h2>
+<p>Press it. The last doll stays, and the witness turns <b>red</b>.</p><div class="row" style="margin-top:6px"><button id="tamper">&#9888; peel the last</button><button id="restore">&#8635; restore</button></div><p class="small" id="tampernote">n minus n is refused. One remains.</p>
+  </div>
+ </div>
+</div>
+
+<footer id="foot">THE MATRYOSHKA — World IV · SONIA, room <b>THE WEIRD</b>, in the refined <b>OCHO</b>. A peel removes one. A peel past n is refused. The innermost remains 1. The count is n. Ties the-black-square, the-icon, the-biosphere. David Lee Wise (ROOT0) with AVAN.</footer>
+
+<script>
+"use strict";
+
+var $=function(id){ return document.getElementById(id); };
+var TAMPER=false;
+function show(okLine, badLine, because, refuted, stamp){
+ var pass=!TAMPER;
+ $("verdict").textContent=pass?okLine:badLine;
+ $("verdict").className="verdict "+(pass?"ok":"no");
+ $("reason").textContent=pass?because:refuted;
+ $("litbadge").innerHTML="<span class='badge "+(pass?"pass":"failb")+"'>"+(pass?"&#10003; LIT · "+stamp:"&#10007; CLAIM REFUTED · "+stamp)+"</span>";
+}
+
+function nest(n, peels){
+ if(n<1 || peels<0) throw new Error("range");
+ if(peels>n) throw new Error("more than n");
+ if(peels===n) return {refused:true, left:1};
+ return {refused:false, left:n-peels};
+}
+function selfcheck(){
+ var t=function(c,m){ if(!c) throw new Error(m); };
+ var a=nest(5,0), b=nest(5,4), c=nest(5,5);
+ t(a.left===5 && a.refused===false, "full");
+ t(b.left===1 && b.refused===false, "one");
+ t(c.refused===true && c.left===1, "last");
+ var threw=false;
+ try{ nest(5,6); }catch(e){ threw=true; }
+ t(threw, "past n");
+ return true;
+}
+function render(){
+ var n=+$("nn").value, p=+$("pp").value;
+ $("nnv").textContent=String(n); $("ppv").textContent=String(p);
+ var ask=Math.min(p, n);
+ var r;
+ try{ r=nest(n, ask); }
+ catch(e){ throw e; }
+ var line=r.left===1?"ONE REMAINS":"NESTED";
+ show(line, "THE LAST STILL STAYS", (r.refused?"The last peel is refused. ":"")+r.left+" left of "+n+".", "The innermost is not removed.", r.left===1?"one remains":"count is n");
+ $("nums").innerHTML="dolls <b>"+n+"</b> · peels asked <b>"+p+"</b> · left <b>"+r.left+"</b>";
+ var note=p>n?"refused":(r.refused?"last stays":"ok");
+ $("tab").innerHTML="<tr><th>dolls</th><th>peels</th><th>left</th><th></th></tr><tr><td>"+n+"</td><td>"+p+"</td><td>"+r.left+"</td><td>"+note+"</td></tr>";
+}
+function bind(){
+ $("nn").addEventListener("input", render);
+ $("pp").addEventListener("input", render);
+ $("tamper").addEventListener("click", function(){ TAMPER=true; $("tampernote").innerHTML="<b style='color:var(--wall)'>The last, asserted gone.</b> One remains."; render(); });
+ $("restore").addEventListener("click", function(){ TAMPER=false; $("tampernote").textContent="n minus n is refused. One remains."; render(); });
+}
+
+try{
+ selfcheck();
+ bind();
+ render();
+}catch(e){
+ var fb=$("failb"); fb.style.display="block"; fb.textContent="FAIL-LOUD — the MATRYOSHKA engine did not check out: "+e.message; throw e;
+}
+</script>
+</body></html>
