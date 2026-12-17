@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE TURNOVER TAX &middot; THE STATE &middot; WORLD IV — SONIA &middot; THE OCHO</title>
+<style>
+:root{ --paper:#efe6cd; --paper2:#e6dbba; --panel:#f6efda; --ink:#241d12; --dim:#7c6c4c; --line:#cbb98d; --line2:#b29a68; --red:#c30019; --blue:#1d4e79; --gold:#9a6b12; --lit:#2f6d33; --amber:#9a6b12; --wall:#8c1c13; --cy:#0f6b6b; --grn:#2f6d33; }
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:var(--paper);color:var(--ink);}
+body{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;line-height:1.5;max-width:1160px;margin:0 auto;padding:16px 16px 60px;font-size:14px;background-image:radial-gradient(circle at 8% 0,rgba(195,0,25,.06),transparent 46%),radial-gradient(circle at 94% 100%,rgba(29,78,121,.06),transparent 46%);}
+a{color:var(--red);}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;border-bottom:2px solid var(--line2);padding-bottom:8px;}
+.top a{color:var(--red);text-decoration:none;font-weight:700;} .top a:hover{color:var(--blue);}
+header{border:2px solid var(--red);border-radius:8px;padding:14px 16px;margin:12px 0;background:linear-gradient(180deg,rgba(195,0,25,.05),transparent);}
+h1{font-size:22px;letter-spacing:3px;color:var(--red);}
+.sub{color:var(--ink);font-size:12.5px;margin-top:6px;} .sub b{color:var(--red);}
+.src{font-size:12px;color:var(--dim);margin-top:6px;} .src a{color:var(--blue);}
+.fail{display:none;background:var(--wall);color:#fff;padding:11px 14px;border-radius:6px;font-weight:700;margin:10px 0;}
+.ocho{display:grid;grid-template-columns:0.9fr 1.6fr 0.9fr;gap:12px;margin-top:12px;align-items:start;}
+.col{display:flex;flex-direction:column;gap:12px;}
+.teamhdr{font-size:10.5px;letter-spacing:2px;text-transform:uppercase;font-weight:700;text-align:center;padding:7px;border-radius:6px;}
+.blue .teamhdr{color:var(--blue);border:1px solid #6f97b8;background:rgba(29,78,121,.08);}
+.red .teamhdr{color:var(--red);border:1px solid #c98c8c;background:rgba(195,0,25,.08);}
+.center .teamhdr{color:var(--gold);border:1px solid var(--line2);background:rgba(154,107,18,.09);}
+.win{background:var(--paper2);border:1px solid var(--line);border-radius:8px;padding:14px;position:relative;overflow:hidden;}
+.win .no{position:absolute;top:7px;right:10px;font-size:24px;font-weight:700;color:rgba(120,108,76,.28);}
+.win h2{font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:5px;margin-bottom:9px;padding-right:30px;}
+.win p{font-size:12.5px;margin-bottom:8px;color:#3a3018;} .win b{color:#241d12;} .win .k{color:var(--red);font-weight:700;}
+.win.blue{border-left:3px solid var(--blue);} .win.blue h2{color:var(--blue);} .win.blue .no{color:rgba(29,78,121,.22);}
+.win.red{border-right:3px solid var(--red);} .win.red h2{color:var(--red);} .win.red .no{color:rgba(195,0,25,.20);}
+.win.panel{border:1px solid var(--red);background:var(--panel);}
+.flow{text-align:center;color:var(--gold);font-size:15px;line-height:1;margin:-3px 0 -3px;opacity:.75;}
+.tag{display:inline-block;font-size:9px;font-weight:700;letter-spacing:1px;padding:1px 6px;border:1px solid;border-radius:3px;margin-left:4px;}
+.t-lit{color:var(--lit);border-color:var(--lit);} .t-amber{color:var(--amber);border-color:var(--amber);} .t-wall{color:var(--wall);border-color:var(--wall);}
+.t-in{color:var(--cy);border-color:var(--cy);} .t-out{color:var(--grn);border-color:var(--grn);}
+select,button,input{font-family:inherit;font-size:12.5px;background:#fbf6e6;color:var(--ink);border:1px solid var(--line2);border-radius:5px;padding:5px 8px;}
+button{cursor:pointer;} button:hover{border-color:var(--red);color:var(--red);}
+.engine{display:flex;gap:16px;flex-wrap:wrap;} .controls{flex:1;min-width:220px;} .readout{flex:1;min-width:230px;}
+.row{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:12px;flex-wrap:wrap;} .row label{color:var(--dim);min-width:74px;}
+.out{font-size:14px;color:var(--red);font-weight:700;margin-top:6px;}
+.grid{display:grid;gap:1px;} .cell{width:12px;height:12px;}
+table{width:100%;border-collapse:collapse;font-size:11px;margin-top:6px;} th,td{border:1px solid var(--line);padding:3px 5px;text-align:center;} th{color:var(--dim);background:rgba(178,154,104,.14);}
+.verdict{font-size:17px;font-weight:700;letter-spacing:1px;margin:8px 0 2px;} .verdict.ok{color:var(--grn);} .verdict.no{color:var(--wall);}
+.reason{font-size:12px;color:var(--dim);}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1px;padding:6px 11px;border-radius:5px;margin:6px 6px 0 0;}
+.badge.pass{background:rgba(47,109,51,.15);color:var(--lit);border:1px solid var(--lit);} .badge.failb{background:rgba(140,28,19,.14);color:var(--wall);border:1px solid var(--wall);}
+.small{font-size:11.5px;color:var(--dim);} .mut{color:var(--dim);}
+.grave{color:#5f513a;font-size:12px;} .grave s{color:#8b7c5f;} .grave b{color:var(--red);}
+.wall-note{border-left:3px solid var(--wall);padding:6px 10px;background:rgba(140,28,19,.05);font-size:12px;margin-top:6px;}
+footer{margin-top:22px;padding-top:12px;border-top:2px solid var(--line2);color:var(--dim);font-size:11.5px;line-height:1.7;}
+@media(max-width:880px){.ocho{grid-template-columns:1fr;}}
+/* ===== SONIA neon edge ===== */
+h1{text-shadow:0 0 10px color-mix(in srgb,currentColor 45%,transparent);}
+header{box-shadow:0 0 15px color-mix(in srgb,var(--red) 14%,transparent);}
+.win.red{box-shadow:0 0 12px color-mix(in srgb,var(--red) 20%,transparent);}
+.win.panel{box-shadow:0 0 0 1px color-mix(in srgb,var(--red) 20%,transparent),0 0 10px color-mix(in srgb,var(--red) 11%,transparent);}
+.tag.t-lit,.badge.pass{box-shadow:0 0 7px color-mix(in srgb,var(--lit) 26%,transparent);}
+.tag.t-wall,.badge.failb{box-shadow:0 0 7px color-mix(in srgb,var(--wall) 30%,transparent);}
+.bars{display:flex;align-items:flex-end;gap:3px;height:92px;margin-top:8px;}
+.bars i{display:block;flex:1;background:var(--red);border-radius:2px 2px 0 0;min-height:2px;}
+.bars i.dim{background:#b9a888;}
+.lbl{font-size:11px;color:var(--dim);margin-top:8px;}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+.steps b{display:inline-block;padding:6px 8px;border:1px solid var(--line2);border-radius:4px;font-size:11px;}
+.steps b.on{background:rgba(47,109,51,.15);border-color:var(--lit);color:var(--lit);}
+.steps b.off{background:#efe6d4;color:var(--dim);}
+</style></head>
+<body>
+<div class="fail" id="failb"></div>
+<div class="top"><a href="./">&#9668; WORLD IV &middot; SONIA</a><span>ROOM &middot; the Russian world</span></div>
+<header>
+ <h1>THE TURNOVER TAX</h1>
+ <p class="sub">Room: <b>THE STATE</b>. Tax is <b>price &times; rate</b>. A price of <b>200</b> at <b>one half</b> pays <b>100</b> and keeps <b>100</b>. A rate of zero takes nothing.</p>
+ <p class="src"><span class="tag t-amber">source</span> The turnover tax, cited as a name. The rate is the panel&rsquo;s figure, not a historical schedule. Ties: <a href="the-scissors-crisis.html">the-scissors-crisis</a> &middot; <a href="the-nep.html">the-nep</a> &middot; <a href="the-five-year-plan.html">the-five-year-plan</a>.</p>
+</header>
+<div class="ocho">
+<div class="col blue">
+  <div class="teamhdr">&#9703; roots &middot; lineage &middot; the claim</div>
+  <div class="win blue"><span class="no">3</span><h2>THE CUT</h2>
+<p>Tax is price times the rate. The net is what remains.</p><p>The scissors page is a ratio of two indexes. This page cuts one price.</p>
+  </div>
+  <div class="win blue"><span class="no">5</span><h2>HALF</h2>
+<p><b>200</b> at <b>50</b> percent pays <b>100</b> and keeps <b>100</b>.</p><p><b>0</b> percent takes nothing. <b>100</b> percent takes the whole price.</p>
+  </div>
+  <div class="win blue"><span class="no">7</span><h2>WHAT IS CITED <span class="tag t-amber">AMBER</span></h2>
+<p class="small">The turnover tax is cited as a name. Historical rates moved, and this page does not quote one. The percent is a figure.</p>
+  </div>
+ </div>
+<div class="col center">
+  <div class="teamhdr">&#9660; the machine &middot; the check &#9660;</div>
+  <div class="win panel"><span class="no">4</span><h2>DATA IN &mdash; price and rate <span class="tag t-in">in &#8595;</span></h2>
+<p>The price stays a multiple of 50 so the tax is whole.</p><div class="row"><label>price</label><input id="price" type="range" min="0" max="400" step="50" value="200"><span id="prv" class="small">200</span></div><div class="row"><label>percent</label><input id="rate" type="range" min="0" max="100" step="10" value="50"><span id="rv" class="small">50</span></div>
+  </div>
+  <div class="flow">&#9660; &nbsp; price times the rate &nbsp; &#9660;</div>
+  <div class="win panel"><span class="no">0</span><h2>&#9635; THE PANEL &mdash; the cut <span class="tag t-lit">LIT</span></h2>
+<div class="engine"><div class="readout"><div class="verdict" id="verdict"></div><div class="reason" id="reason"></div><p class="small" id="nums"></p><div id="litbadge"></div></div></div>
+  </div>
+  <div class="flow">&#9660; &nbsp; nothing, half, or the whole &nbsp; &#9660;</div>
+  <div class="win panel"><span class="no">8</span><h2>DATA OUT &mdash; three rates <span class="tag t-out">out &#8595;</span></h2>
+<table id="tab"></table>
+  </div>
+ </div>
+<div class="col red">
+  <div class="teamhdr">the audit &middot; the record &#9702;</div>
+  <div class="win red"><span class="no">1</span><h2>WHAT THIS IS NOT <span class="tag t-wall">WALL</span></h2>
+<div class="wall-note"><span class="tag t-wall">not a schedule</span> One multiplication. No historical rate, and no advice about a tax.</div>
+  </div>
+  <div class="win red"><span class="no">2</span><h2>THE GRAVEYARD</h2>
+<p class="grave"><s>&ldquo;Half of 200 is 50.&rdquo;</s> <b>Cut.</b> Half of 200 is 100.</p><p class="grave"><s>&ldquo;A zero rate still cuts.&rdquo;</s> <b>Cut.</b> It takes nothing.</p>
+  </div>
+  <div class="win red"><span class="no">6</span><h2>THE TAMPER &mdash; call half a quarter</h2>
+<p>Press it. The check stays, and the witness turns <b>red</b>.</p><div class="row" style="margin-top:6px"><button id="tamper">&#9888; half is 50</button><button id="restore">&#8635; restore</button></div><p class="small" id="tampernote">200 at 50 percent pays 100. Zero pays nothing.</p>
+  </div>
+ </div>
+</div>
+<footer id="foot">THE TURNOVER TAX — World IV · SONIA, room <b>THE STATE</b>, in the refined <b>OCHO</b>. Tax is price times rate. 200 at one half pays 100. Zero takes nothing. Not a historical schedule. Ties the-scissors-crisis, the-nep, the-five-year-plan. David Lee Wise (ROOT0) with AVAN.</footer>
+<script>
+"use strict";
+var $=function(id){ return document.getElementById(id); };
+var TAMPER=false;
+function show(okLine, badLine, because, refuted, stamp){
+ var pass=!TAMPER;
+ $("verdict").textContent=pass?okLine:badLine;
+ $("verdict").className="verdict "+(pass?"ok":"no");
+ $("reason").textContent=pass?because:refuted;
+ $("litbadge").innerHTML="<span class='badge "+(pass?"pass":"failb")+"'>"+(pass?"&#10003; LIT · "+stamp:"&#10007; CLAIM REFUTED · "+stamp)+"</span>";
+}
+
+function tax(price, rate){
+ if(price<0 || rate<0 || rate>100) throw new Error("range");
+ if((price*rate)%100!==0) throw new Error("whole");
+ return price*rate/100;
+}
+function lineFor(price, cut){
+ if(cut===0) return "NOTHING TAKEN";
+ if(cut===price) return "THE WHOLE PRICE";
+ if(cut*2===price) return "HALF";
+ return "A CUT";
+}
+function selfcheck(){
+ var t=function(c,m){ if(!c) throw new Error(m); };
+ t(tax(200,50)===100 && tax(200,0)===0 && tax(200,100)===200, "cuts");
+ t(lineFor(200,100)==="HALF", "half");
+ var threw=false; try{ tax(1,1); }catch(e){ threw=true; }
+ t(threw, "whole");
+ return true;
+}
+function render(){
+ var price=+$("price").value, rate=+$("rate").value, cut=tax(price, rate), net=price-cut, line=lineFor(price, cut);
+ $("prv").textContent=String(price); $("rv").textContent=String(rate);
+ show(line, "STILL "+line, "Tax "+cut+", net "+net+".", "Half of 200 is 100, not 50.", line==="HALF"?"one half":"the rate");
+ $("nums").innerHTML="tax <b>"+cut+"</b> · net <b>"+net+"</b>";
+ function row(r){ return "<tr><td>200</td><td>"+r+"</td><td>"+tax(200,r)+"</td></tr>"; }
+ $("tab").innerHTML="<tr><th>price</th><th>percent</th><th>tax</th></tr>"+row(0)+row(50)+row(rate);
+}
+function bind(){
+ ["price","rate"].forEach(function(id){ $(id).addEventListener("input", render); });
+ $("tamper").addEventListener("click", function(){ TAMPER=true; $("tampernote").innerHTML="<b style='color:var(--wall)'>Half called 50.</b> The product stands."; render(); });
+ $("restore").addEventListener("click", function(){ TAMPER=false; $("tampernote").textContent="200 at 50 percent pays 100. Zero pays nothing."; render(); });
+}
+
+try{
+ selfcheck();
+ bind();
+ render();
+}catch(e){
+ var fb=$("failb"); fb.style.display="block"; fb.textContent="FAIL-LOUD — the TURNOVER TAX engine did not check out: "+e.message; throw e;
+}
+</script>
+</body></html>
