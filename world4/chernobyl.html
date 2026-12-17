@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHERNOBYL &middot; THE WEIRD &middot; WORLD IV — SONIA &middot; THE OCHO</title>
+<style>
+:root{ --paper:#efe6cd; --paper2:#e6dbba; --panel:#f6efda; --ink:#241d12; --dim:#7c6c4c; --line:#cbb98d; --line2:#b29a68; --red:#c30019; --blue:#1d4e79; --gold:#9a6b12; --lit:#2f6d33; --amber:#9a6b12; --wall:#8c1c13; --cy:#0f6b6b; --grn:#2f6d33; }
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:var(--paper);color:var(--ink);}
+body{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;line-height:1.5;max-width:1160px;margin:0 auto;padding:16px 16px 60px;font-size:14px;background-image:radial-gradient(circle at 8% 0,rgba(195,0,25,.06),transparent 46%),radial-gradient(circle at 94% 100%,rgba(29,78,121,.06),transparent 46%);}
+a{color:var(--red);}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;border-bottom:2px solid var(--line2);padding-bottom:8px;}
+.top a{color:var(--red);text-decoration:none;font-weight:700;} .top a:hover{color:var(--blue);}
+header{border:2px solid var(--red);border-radius:8px;padding:14px 16px;margin:12px 0;background:linear-gradient(180deg,rgba(195,0,25,.05),transparent);}
+h1{font-size:22px;letter-spacing:3px;color:var(--red);}
+.sub{color:var(--ink);font-size:12.5px;margin-top:6px;} .sub b{color:var(--red);}
+.src{font-size:12px;color:var(--dim);margin-top:6px;} .src a{color:var(--blue);}
+.fail{display:none;background:var(--wall);color:#fff;padding:11px 14px;border-radius:6px;font-weight:700;margin:10px 0;}
+.ocho{display:grid;grid-template-columns:0.9fr 1.6fr 0.9fr;gap:12px;margin-top:12px;align-items:start;}
+.col{display:flex;flex-direction:column;gap:12px;}
+.teamhdr{font-size:10.5px;letter-spacing:2px;text-transform:uppercase;font-weight:700;text-align:center;padding:7px;border-radius:6px;}
+.blue .teamhdr{color:var(--blue);border:1px solid #6f97b8;background:rgba(29,78,121,.08);}
+.red .teamhdr{color:var(--red);border:1px solid #c98c8c;background:rgba(195,0,25,.08);}
+.center .teamhdr{color:var(--gold);border:1px solid var(--line2);background:rgba(154,107,18,.09);}
+.win{background:var(--paper2);border:1px solid var(--line);border-radius:8px;padding:14px;position:relative;overflow:hidden;}
+.win .no{position:absolute;top:7px;right:10px;font-size:24px;font-weight:700;color:rgba(120,108,76,.28);}
+.win h2{font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:5px;margin-bottom:9px;padding-right:30px;}
+.win p{font-size:12.5px;margin-bottom:8px;color:#3a3018;} .win b{color:#241d12;} .win .k{color:var(--red);font-weight:700;}
+.win.blue{border-left:3px solid var(--blue);} .win.blue h2{color:var(--blue);} .win.blue .no{color:rgba(29,78,121,.22);}
+.win.red{border-right:3px solid var(--red);} .win.red h2{color:var(--red);} .win.red .no{color:rgba(195,0,25,.20);}
+.win.panel{border:1px solid var(--red);background:var(--panel);}
+.flow{text-align:center;color:var(--gold);font-size:15px;line-height:1;margin:-3px 0 -3px;opacity:.75;}
+.tag{display:inline-block;font-size:9px;font-weight:700;letter-spacing:1px;padding:1px 6px;border:1px solid;border-radius:3px;margin-left:4px;}
+.t-lit{color:var(--lit);border-color:var(--lit);} .t-amber{color:var(--amber);border-color:var(--amber);} .t-wall{color:var(--wall);border-color:var(--wall);}
+.t-in{color:var(--cy);border-color:var(--cy);} .t-out{color:var(--grn);border-color:var(--grn);}
+select,button,input{font-family:inherit;font-size:12.5px;background:#fbf6e6;color:var(--ink);border:1px solid var(--line2);border-radius:5px;padding:5px 8px;}
+button{cursor:pointer;} button:hover{border-color:var(--red);color:var(--red);}
+.engine{display:flex;gap:16px;flex-wrap:wrap;} .controls{flex:1;min-width:220px;} .readout{flex:1;min-width:230px;}
+.row{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:12px;flex-wrap:wrap;} .row label{color:var(--dim);min-width:74px;}
+.out{font-size:14px;color:var(--red);font-weight:700;margin-top:6px;}
+.grid{display:grid;gap:1px;} .cell{width:12px;height:12px;}
+table{width:100%;border-collapse:collapse;font-size:11px;margin-top:6px;} th,td{border:1px solid var(--line);padding:3px 5px;text-align:center;} th{color:var(--dim);background:rgba(178,154,104,.14);}
+.verdict{font-size:17px;font-weight:700;letter-spacing:1px;margin:8px 0 2px;} .verdict.ok{color:var(--grn);} .verdict.no{color:var(--wall);}
+.reason{font-size:12px;color:var(--dim);}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1px;padding:6px 11px;border-radius:5px;margin:6px 6px 0 0;}
+.badge.pass{background:rgba(47,109,51,.15);color:var(--lit);border:1px solid var(--lit);} .badge.failb{background:rgba(140,28,19,.14);color:var(--wall);border:1px solid var(--wall);}
+.small{font-size:11.5px;color:var(--dim);} .mut{color:var(--dim);}
+.grave{color:#5f513a;font-size:12px;} .grave s{color:#8b7c5f;} .grave b{color:var(--red);}
+.wall-note{border-left:3px solid var(--wall);padding:6px 10px;background:rgba(140,28,19,.05);font-size:12px;margin-top:6px;}
+footer{margin-top:22px;padding-top:12px;border-top:2px solid var(--line2);color:var(--dim);font-size:11.5px;line-height:1.7;}
+@media(max-width:880px){.ocho{grid-template-columns:1fr;}}
+/* ===== SONIA neon edge ===== */
+h1{text-shadow:0 0 10px color-mix(in srgb,currentColor 45%,transparent);}
+header{box-shadow:0 0 15px color-mix(in srgb,var(--red) 14%,transparent);}
+.win.red{box-shadow:0 0 12px color-mix(in srgb,var(--red) 20%,transparent);}
+.win.panel{box-shadow:0 0 0 1px color-mix(in srgb,var(--red) 20%,transparent),0 0 10px color-mix(in srgb,var(--red) 11%,transparent);}
+.tag.t-lit,.badge.pass{box-shadow:0 0 7px color-mix(in srgb,var(--lit) 26%,transparent);}
+.tag.t-wall,.badge.failb{box-shadow:0 0 7px color-mix(in srgb,var(--wall) 30%,transparent);}
+.bars{display:flex;align-items:flex-end;gap:3px;height:92px;margin-top:8px;}
+.bars i{display:block;flex:1;background:var(--red);border-radius:2px 2px 0 0;min-height:2px;}
+.bars i.dim{background:#b9a888;}
+.lbl{font-size:11px;color:var(--dim);margin-top:8px;}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+.steps b{display:inline-block;padding:6px 8px;border:1px solid var(--line2);border-radius:4px;font-size:11px;}
+.steps b.on{background:rgba(47,109,51,.15);border-color:var(--lit);color:var(--lit);}
+.steps b.off{background:#efe6d4;color:var(--dim);}
+</style></head>
+<body>
+<div class="fail" id="failb"></div>
+<div class="top"><a href="./">&#9668; WORLD IV &middot; SONIA</a><span>ROOM &middot; the Russian world</span></div>
+
+<header>
+ <h1>CHERNOBYL</h1>
+ <p class="sub">Room: <b>THE WEIRD</b>. One step, <b>x := x(1 + &alpha;)</b>. <b>&alpha; &gt; 0</b> grows. <b>&minus;1 &lt; &alpha; &lt; 0</b> damps. A reported sign is cited and is not re-derived. <b>This page is not the 1986 sequence.</b></p>
+ <p class="src"><span class="tag t-amber">source</span> A reported positive coefficient, cited as a sign and not opened. Ties: <a href="lyapunov-stability.html">lyapunov-stability</a> &middot; <a href="the-ogas.html">the-ogas</a> &middot; <a href="the-aral-sea.html">the-aral-sea</a>.</p>
+</header>
+
+<div class="ocho">
+ <div class="col blue">
+  <div class="teamhdr">&#9703; roots &middot; lineage &middot; the claim</div>
+  <div class="win blue"><span class="no">3</span><h2>A SIGN, AND NOTHING PAST IT</h2>
+<p>The name on this page is a place where a coefficient&rsquo;s sign was later discussed. The panel does not enter that discussion. It repeats a multiplication.</p><p><b>This is not the 1986 sequence.</b> There is no plant here, and no account of what anyone did.</p>
+  </div>
+  <div class="win blue"><span class="no">5</span><h2>THE STEP</h2>
+<p>Start at 1. Replace <b>x</b> by <b>x(1 + &alpha;)</b>, eight times.</p><p>If &alpha; is above 0, the values rise. If &alpha; is between &minus;1 and 0, they fall toward 0 and stay positive. If &alpha; is 0, the value stays 1.</p>
+  </div>
+  <div class="win blue"><span class="no">7</span><h2>WHAT IS CITED <span class="tag t-amber">AMBER</span></h2>
+<p class="small">That a positive coefficient was reported is the cited frame, and this page does not derive it. The witness is only the sign of &alpha; in the step above. The slider stays inside &minus;0.9 to 0.4.</p>
+  </div>
+ </div>
+ <div class="col center">
+  <div class="teamhdr">&#9660; the machine &middot; the check &#9660;</div>
+  <div class="win panel"><span class="no">4</span><h2>DATA IN &mdash; the sign <span class="tag t-in">in &#8595;</span></h2>
+<p>Alpha as hundredths. Positive grows. A small negative damps.</p><div class="row"><label>alpha</label><input id="aSl" type="range" min="-90" max="40" value="10"><span id="av" class="small">0.10</span></div>
+  </div>
+  <div class="flow">&#9660; &nbsp; x := x (1 + alpha) &nbsp; &#9660;</div>
+  <div class="win panel"><span class="no">0</span><h2>&#9635; THE PANEL &mdash; grow or damp <span class="tag t-lit">LIT</span></h2>
+<div class="engine"><div class="readout"><div class="verdict" id="verdict"></div><div class="reason" id="reason"></div><p class="small" id="nums"></p><div id="litbadge"></div></div></div>
+  </div>
+  <div class="flow">&#9660; &nbsp; eight steps &nbsp; &#9660;</div>
+  <div class="win panel"><span class="no">8</span><h2>DATA OUT &mdash; the eight steps <span class="tag t-out">out &#8595;</span></h2>
+<div class="bars" id="bars"></div><p class="small" id="last"></p>
+  </div>
+ </div>
+ <div class="col red">
+  <div class="teamhdr">the audit &middot; the record &#9702;</div>
+  <div class="win red"><span class="no">1</span><h2>WHAT THIS IS NOT <span class="tag t-wall">WALL</span></h2>
+<div class="wall-note"><span class="tag t-wall">not the sequence</span> This page is not the 1986 sequence. One multiplication, repeated. No plant, no instruction, no cause.</div>
+  </div>
+  <div class="win red"><span class="no">2</span><h2>THE GRAVEYARD</h2>
+<p class="grave"><s>&ldquo;A positive alpha damps.&rdquo;</s> <b>Cut.</b> Above 0 the values rise.</p><p class="grave"><s>&ldquo;The page is the sequence.&rdquo;</s> <b>Cut.</b> It is a sign, on a slider.</p>
+  </div>
+  <div class="win red"><span class="no">6</span><h2>THE TAMPER &mdash; say a positive step damps</h2>
+<p>Press it. At alpha 0.10 the values still rise, and the witness turns <b>red</b>.</p><div class="row" style="margin-top:6px"><button id="tamper">&#9888; assert positive damps</button><button id="restore">&#8635; restore</button></div><p class="small" id="tampernote">Above 0 the step grows. Between -1 and 0 it damps.</p>
+  </div>
+ </div>
+</div>
+
+<footer id="foot">CHERNOBYL — World IV · SONIA, room <b>THE WEIRD</b>, in the refined <b>OCHO</b>. The step is x becomes x times (1 plus alpha). Positive alpha grows. Alpha between -1 and 0 damps. This page is not the 1986 sequence. Ties lyapunov-stability, the-ogas, the-aral-sea. David Lee Wise (ROOT0) with AVAN.</footer>
+
+<script>
+"use strict";
+
+function step(x, a){ return x*(1+a); }
+function run(x, a, n){
+ var i, seq=[x];
+ for(i=0;i<n;i++){ x=step(x, a); seq.push(x); }
+ return seq;
+}
+function grows(a){
+ var s=run(1, a, 8);
+ return s[8]>s[0] && s[8]>s[4];
+}
+function damps(a){
+ var s=run(1, a, 8), i;
+ if(!(s[8]>0 && s[8]<s[0])) return false;
+ for(i=1;i<s.length;i++) if(!(s[i]<s[i-1] && s[i]>0)) return false;
+ return true;
+}
+function selfcheck(){
+ var t=function(c,m){ if(!c) throw new Error(m); };
+ var s=run(1, 0, 4);
+ t(grows(0.1) && grows(0.25), "positive grows");
+ t(damps(-0.1) && damps(-0.5), "a small negative damps");
+ t(!damps(0.1) && !grows(-0.1), "the signs do not swap");
+ t(s[4]===1, "zero stays");
+ return true;
+}
+var $=function(id){ return document.getElementById(id); };
+var TAMPER=false;
+function render(){
+ var a=+$("aSl").value/100, seq=run(1, a, 8), i, mx=seq[0], html="", label;
+ $("av").textContent=a.toFixed(2);
+ if(a>0) label="GROWS";
+ else if(a<0) label="DAMPS";
+ else label="HOLDS";
+ $("verdict").textContent=TAMPER?"A POSITIVE STEP GROWS":label;
+ $("verdict").className="verdict "+(TAMPER?"no":"ok");
+ $("reason").textContent=TAMPER?"At 0.10 the eighth value is above the first.":"x becomes x times (1 + alpha)";
+ $("nums").innerHTML="alpha <b>"+a.toFixed(2)+"</b> · after 8 <b>"+seq[8].toFixed(4)+"</b>";
+ $("litbadge").innerHTML="<span class='badge "+(TAMPER?"failb":"pass")+"'>"+(TAMPER?"&#10007; CLAIM REFUTED · positive grows":"&#10003; LIT · the sign holds")+"</span>";
+ for(i=1;i<seq.length;i++) if(seq[i]>mx) mx=seq[i];
+ for(i=0;i<seq.length;i++) html+="<i style='height:"+Math.max(4, Math.round(100*seq[i]/mx))+"%'></i>";
+ $("bars").innerHTML=html;
+ $("last").textContent="first "+seq[0].toFixed(3)+" · last "+seq[8].toFixed(3);
+}
+try{
+ selfcheck();
+ $("aSl").addEventListener("input", render);
+ $("tamper").addEventListener("click", function(){ TAMPER=true; $("tampernote").innerHTML="<b style='color:var(--wall)'>Positive damps, asserted.</b> The values rise."; render(); });
+ $("restore").addEventListener("click", function(){ TAMPER=false; $("tampernote").textContent="Above 0 the step grows. Between -1 and 0 it damps."; render(); });
+ render();
+}catch(e){
+ var fb=$("failb"); fb.style.display="block"; fb.textContent="FAIL-LOUD — the SIGN engine did not check out: "+e.message; throw e;
+}
+
+</script>
+</body></html>
