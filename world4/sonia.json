@@ -10,11 +10,11 @@
   "bridge": "ternary → World III · THE HALLWAY. Russia's unique computing heritage is balanced ternary: SETUN (N. P. Brusentsov & S. L. Sobolev, Moscow State University, 1958) — the only series-produced ternary computer. Ternary is the hinge where Russia and the number three become one gesture; the ternary machinery homes in World III, its history in SONIA.",
   "author": "David Lee Wise / ROOT0 / TriPod LLC — with AVAN",
   "genesis": "c600aecec4d8f5db48efb34696fcd454e40aebd729eb1e273308da62b4358fe4",
-  "sonia_root": "8d0c727a4f6257f72310be887b9af23720e7d9b54da5ed66ccd70359966a1745",
+  "sonia_root": "be3a23b5ed28f141c7603a02fcfc0498c4ac33ae687e879760116b645a92dbfb",
   "counts": {
-    "spheres": 53,
+    "spheres": 58,
     "rooms": 5,
-    "lit": 53,
+    "lit": 58,
     "keepers": 8
   },
   "keepers": [
@@ -759,6 +759,66 @@
       "url": "https://davidwise01.github.io/ud0/world4/uvb-76.html",
       "seal": "be273bf4e69c1594201f05877549ec25f96a89c19f6c9a670186a39ebf2b7623",
       "blurb": "UVB-76, the Buzzer, runnable in THE OCHO with the legends kept at the wall: the single-hop skip distance D = 2h tan(theta) with sec(theta) = f/fc (zero when f <= fc, growing as fc falls, about 700 km at night for 4.625 MHz against fc = 3 MHz and h = 300 km, matching the closed form), and the information in a channel marker - each cycle fixed by the last (zero conditional entropy) while LZ78 complexity ranks marker < marker-with-message < noise. Owner, purpose and messages unconfirmed (WALL); the Dead Hand legend cut. Ties kolmogorov-complexity, the-dyatlov-pass, the-kola-superdeep-borehole. Tamper-provable."
+    },
+    {
+      "slug": "the-friedmann-equation",
+      "title": "THE FRIEDMANN EQUATION",
+      "room": "number",
+      "kicker": "a changing scale, or the density has nowhere to go",
+      "accent": "#c30019",
+      "stamp": "LIT",
+      "source": "A. A. Friedmann, Zeitschrift für Physik 10 (1922)",
+      "url": "https://davidwise01.github.io/ud0/world4/the-friedmann-equation.html",
+      "seal": "6a8db4694e95d90e435ec974706c826c03ead1bec6f5c138f39ea2ed61c985a1",
+      "blurb": "Alexander Friedmann's 1922 equation runnable in THE OCHO in geometric units where 8 pi G / 3 = 1. A flat matter universe scales as t to the 2/3, with H = (2/3)/t and density falling as a to the -3, and H squared equals that density at every sampled epoch. A radiation universe scales as the square root of t and balances the same way with density falling as a to the -4. A static universe, H = 0 with density still positive, does not solve it. No Hubble constant was measured. Ties russian-cosmism, tsiolkovsky, the-kam-theorem. Tamper-provable."
+    },
+    {
+      "slug": "the-nep",
+      "title": "THE NEP",
+      "room": "state",
+      "kicker": "tax the surplus, or take the seed",
+      "accent": "#7a1220",
+      "stamp": "LIT",
+      "source": "Prodrazverstka, 1919-1921; the tax in kind, March 1921",
+      "url": "https://davidwise01.github.io/ud0/world4/the-nep.html",
+      "seal": "ffc6ba20e3b14304ec7b4be170a13ec37ad9fe128627cb2406889e321aa4f53d",
+      "blurb": "The turn from requisition to the tax in kind, runnable in THE OCHO. Harvest Y = 3 times the seed, household need 0.45. Taking 70 percent of the gross, then feeding the household, drives the next seed to zero and keeps it there. Taxing 25 percent of the surplus only, after food and replant are set aside, leaves the seed at 1 for twelve years. The rates are illustrative, not a historical series. Ties gosplan, the-ratchet-effect, gobernet. Tamper-provable."
+    },
+    {
+      "slug": "oblomov",
+      "title": "OBLOMOV",
+      "room": "novel",
+      "kicker": "you cannot arrive without having risen",
+      "accent": "#1d4e79",
+      "stamp": "LIT",
+      "source": "Ivan Goncharov, Oblomov (1859)",
+      "url": "https://davidwise01.github.io/ud0/world4/oblomov.html",
+      "seal": "f4189240a8d32749323d7ddd3f350d4552f0fc78e83c8d3a8537c64464b82539",
+      "blurb": "Goncharov's Oblomov runnable in THE OCHO as five acts in a fixed order, each requiring the one before it: rise, wash, dress, leave, arrive. Over all 32 patterns the score is the length of the true prefix. A later act with an earlier one missing is a gap and does not count as arrival. The day with no acts scores 0. The day with every act scores 5. Ties notes-from-underground, chekhovs-gun, the-anna-karenina-principle. Tamper-provable."
+    },
+    {
+      "slug": "sputnik",
+      "title": "SPUTNIK",
+      "room": "machine",
+      "kicker": "the period from the two altitudes",
+      "accent": "#9a6b12",
+      "stamp": "LIT",
+      "source": "Sputnik 1, 4 October 1957; Korolev, OKB-1",
+      "url": "https://davidwise01.github.io/ud0/world4/sputnik.html",
+      "seal": "6771b8c8afd6a805e8aa608e3f86b60b5a4f23e746c54e94a4abd543410ef13b",
+      "blurb": "Sputnik 1 runnable in THE OCHO as the two-body period T = 2 pi square root of a cubed over mu, with a the mean of the perigee and apogee radii. Specific energy agrees at both ends with minus mu over 2a, perigee is faster than apogee, and raising the apogee lengthens the period. For the cited altitudes 215 km and 939 km the formula lands near 96 minutes. That cited period was not measured here. Ties tsiolkovsky, the-besm, kozyrev. Tamper-provable."
+    },
+    {
+      "slug": "the-aral-sea",
+      "title": "THE ARAL SEA",
+      "room": "weird",
+      "kicker": "a net loss empties it, and it stays empty",
+      "accent": "#5f513a",
+      "stamp": "LIT",
+      "source": "The Aral Sea; river diversions from the 1960s",
+      "url": "https://davidwise01.github.io/ud0/world4/the-aral-sea.html",
+      "seal": "a3611810ad6748855654be66885da34246590693215779b3c7df4cdbf870ecb0",
+      "blurb": "The Aral Sea's water balance runnable in THE OCHO: volume next equals volume plus inflow minus evaporation minus diversion, floored at zero. Inflow 55, evaporation 15, diversion 60 gives a net of -20, so a stock of 1000 is empty at year 50 and stays empty. Diversion 0 gives a net of +40 and the stock rises. Historical surface areas are cited and were not computed. Ties the-yamal-craters, the-kola-superdeep-borehole, gosplan. Tamper-provable."
     }
   ]
 }
